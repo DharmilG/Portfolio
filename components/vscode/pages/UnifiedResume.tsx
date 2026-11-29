@@ -12,11 +12,11 @@ import { resumeDownloadUrl, resumeSetting, resumeUrl } from "@/lib/resume";
 import { smoothScrollTo } from "@/lib/scroll";
 import {
   useStore,
-  type ExperienceAchievement,
-  type ExperiencePhase,
+  type Experience,
   type ProfileContent,
 } from "@/lib/store";
 import Codicon from "../Codicon";
+import ExperienceCard from "./ExperienceCard";
 import SkillIcon from "../SkillIcon";
 import Tooltip from "../Tooltip";
 
@@ -58,8 +58,6 @@ export default function UnifiedResume({
   const isProgrammaticScroll = useRef(false);
   const scrollCancelRef = useRef<(() => void) | null>(null);
 
-  // Experience filter state
-  const [expFilter, setExpFilter] = useState<string>("All");
   // Contact copy states
   const [copiedKind, setCopiedKind] = useState<"email" | "phone" | null>(null);
 
@@ -69,7 +67,9 @@ export default function UnifiedResume({
   const resumeSet = resumeSetting(content?.settings?.resume);
 
   // Work experience
-  const workExp = (content?.experiences ?? []).find((e) => e.kind === "work");
+  const workExperiences = (content?.experiences ?? [])
+    .filter((experience): experience is Experience => experience.kind === "work")
+    .sort((a, b) => a.orders - b.orders);
   const hackathons = (content?.experiences ?? []).filter((e) => e.kind === "hackathon");
   const education = content?.education ?? [];
   const skillGroups = content?.skills ?? [];
@@ -79,29 +79,6 @@ export default function UnifiedResume({
   const location = content?.profile?.location ?? "Ahmedabad, Gujarat, India";
   const availability = String(profileData.availability ?? "Open to full-stack / backend roles");
   const socials = content?.socials ?? [];
-
-  // Extract all 7 deliverables from Northstar Innovations phases
-  const deliverables = useMemo(() => {
-    if (!workExp?.phases) return [];
-    const items: Array<{
-      id: string;
-      lead: string;
-      body: string;
-      tags: string[];
-    }> = [];
-
-    workExp.phases.forEach((phase: ExperiencePhase, phaseIdx: number) => {
-      phase.achievements.forEach((ach: ExperienceAchievement, achIdx: number) => {
-        items.push({
-          id: `${workExp.id}-${phaseIdx}-${achIdx}`,
-          lead: ach.lead,
-          body: ach.body,
-          tags: ach.tags && ach.tags.length > 0 ? ach.tags : phase.tags ?? [],
-        });
-      });
-    });
-    return items;
-  }, [workExp]);
 
   // Programmatic scroll handler to smoothly scroll to a section anchor
   const scrollToAnchor = (slug: string) => {
@@ -411,107 +388,10 @@ export default function UnifiedResume({
             </h2>
           </div>
 
-          {/* Northstar Innovations Company Card + Filter Pills */}
-          <div className="rounded-control border border-vscode-page-border bg-vscode-page-card p-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <div>
-                <h3 className="text-page-lead font-bold text-vscode-fg-active">
-                  {workExp?.company || "Northstar Innovations"}
-                </h3>
-                <p className="mt-0.5 text-page-meta text-vscode-muted">
-                  {workExp?.role || "Full-Stack Developer & QA Engineer"} · {workExp?.period || "Jan 2026 – Present"}
-                </p>
-              </div>
-
-              {workExp?.location ? (
-                <div className="flex items-center gap-1.5 text-page-micro text-vscode-dim">
-                  <Codicon name="location" size={13} />
-                  <span>{workExp.location}</span>
-                </div>
-              ) : null}
-            </div>
-
-            {/* Interactive Stack Filter Pills Bar */}
-            <div className="mt-5 border-t border-vscode-border/50 pt-4">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-page-micro font-medium uppercase tracking-wider text-vscode-dim">
-                  Filter Deliverables by Stack
-                </span>
-                {expFilter !== "All" ? (
-                  <button
-                    type="button"
-                    onClick={() => setExpFilter("All")}
-                    className="text-page-micro text-vscode-quick-match hover:underline"
-                  >
-                    Reset Filter
-                  </button>
-                ) : null}
-              </div>
-
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
-                {["All", "Odoo 19", "JavaScript", "Python", "React Native", "QA"].map((pill) => {
-                  const active = expFilter === pill;
-                  return (
-                    <button
-                      key={pill}
-                      type="button"
-                      onClick={() => setExpFilter(pill)}
-                      className={`flex h-7 items-center gap-1.5 rounded-control border px-3 text-page-micro font-medium transition-colors ${active
-                          ? "border-vscode-filter-active-border bg-vscode-filter-active-bg text-vscode-filter-active-fg font-semibold shadow-xs"
-                          : "border-vscode-page-border bg-vscode-page-chip text-vscode-muted hover:border-vscode-accent/50 hover:text-vscode-fg"
-                        }`}
-                    >
-                      {active && pill !== "All" ? <Codicon name="check" size={11} /> : null}
-                      <span>{pill}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* 7 Deliverables in a Clean 2-Column Responsive Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {deliverables.map((item) => {
-              const matches =
-                expFilter === "All" ||
-                item.tags.some((t) => t.toLowerCase().includes(expFilter.toLowerCase()));
-
-              return (
-                <div
-                  key={item.id}
-                  className={`group relative flex flex-col justify-between rounded-control border bg-vscode-page-card p-4.5 transition-all duration-200 ${matches
-                      ? "border-vscode-page-border opacity-100 hover:border-vscode-accent/50 hover:bg-vscode-page-card-hover"
-                      : "border-vscode-page-border/50 opacity-30 pointer-events-none"
-                    }`}
-                >
-                  <div>
-                    {item.lead ? (
-                      <h4 className="text-page-body font-bold text-vscode-fg-active">
-                        {item.lead}
-                      </h4>
-                    ) : null}
-                    <p className="mt-1.5 text-page-meta leading-relaxed text-vscode-muted">
-                      {item.body}
-                    </p>
-                  </div>
-
-                  {item.tags.length > 0 ? (
-                    <div className="mt-3.5 flex flex-wrap gap-1.5 border-t border-vscode-border/30 pt-2.5">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="inline-flex items-center gap-1 rounded-control border border-vscode-page-border bg-vscode-page-chip px-2 py-0.5 text-page-micro font-medium text-vscode-dim"
-                        >
-                          <SkillIcon name={tag} size={12} />
-                          <span>{tag}</span>
-                        </span>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })}
+          <div className="space-y-3.5">
+            {workExperiences.map((experience) => (
+              <ExperienceCard key={experience.id} experience={experience} />
+            ))}
           </div>
         </section>
 
