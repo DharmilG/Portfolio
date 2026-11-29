@@ -135,60 +135,70 @@ export default function ExpandableCard({
           : "border-vscode-page-border hover:border-vscode-accent/40"
       } ${className}`}
     >
-      <button
-        ref={headerRef}
-        type="button"
-        id={headerId}
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={toggle}
-        className="flex w-full items-start gap-3 p-5 text-left transition-colors hover:bg-vscode-page-card-hover focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
-      >
-        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-vscode-activity-active-bg">
-          <Codicon name={icon} size={18} className={iconClassName} />
-        </span>
-
-        <span className="min-w-0 flex-1">
-          <span className="block text-page-lead font-bold text-vscode-fg-active">
-            {title}
+      <div className="flex items-start gap-3 p-5 transition-colors hover:bg-vscode-page-card-hover">
+        <button
+          ref={headerRef}
+          type="button"
+          id={headerId}
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={toggle}
+          className="flex min-w-0 flex-1 items-start gap-3 text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
+        >
+          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-vscode-activity-active-bg">
+            <Codicon name={icon} size={18} className={iconClassName} />
           </span>
-          {subtitle ? (
-            <span className="mt-0.5 block text-page-meta text-vscode-muted">
-              {subtitle}
-            </span>
-          ) : null}
-          {summary ? (
-            <span className="mt-1.5 hidden text-page-meta leading-relaxed text-vscode-dim sm:block">
-              {summary}
-            </span>
-          ) : null}
 
-          {tags.length > 0 ? (
-            <span className="mt-3 flex flex-wrap gap-1.5">
-              {tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="inline-flex items-center gap-1 rounded-control border border-vscode-page-border bg-vscode-page-chip px-2 py-0.5 text-page-micro font-medium text-vscode-muted"
-                >
-                  <SkillIcon name={tag} size={12} />
-                  <span>{tag}</span>
-                </span>
-              ))}
+          <span className="min-w-0 flex-1">
+            <span className="block text-page-lead font-bold text-vscode-fg-active">
+              {title}
             </span>
-          ) : null}
-        </span>
+            {subtitle ? (
+              <span className="mt-0.5 block text-page-meta text-vscode-muted">
+                {subtitle}
+              </span>
+            ) : null}
+            {summary ? (
+              <span className="mt-1.5 hidden text-page-meta leading-relaxed text-vscode-dim sm:block">
+                {summary}
+              </span>
+            ) : null}
 
-        <span className="ml-auto flex shrink-0 items-center gap-2">
+            {tags.length > 0 ? (
+              <span className="mt-3 flex flex-wrap gap-1.5">
+                {tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center gap-1 rounded-control border border-vscode-page-border bg-vscode-page-chip px-2 py-0.5 text-page-micro font-medium text-vscode-muted"
+                  >
+                    <SkillIcon name={tag} size={12} />
+                    <span>{tag}</span>
+                  </span>
+                ))}
+              </span>
+            ) : null}
+          </span>
+        </button>
+
+        <span className="flex shrink-0 items-center gap-3 self-start pt-0.5">
           {meta}
-          <Codicon
-            name="chevron-down"
-            size={16}
-            className={`text-vscode-dim transition-transform duration-200 ${
-              open ? "rotate-180" : ""
-            }`}
-          />
+          <button
+            type="button"
+            aria-label={open ? "Collapse details" : "Expand details"}
+            aria-controls={panelId}
+            onClick={toggle}
+            className="flex h-6 w-6 items-center justify-center rounded-control text-vscode-dim transition-colors hover:bg-vscode-page-card-hover hover:text-vscode-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
+          >
+            <Codicon
+              name="chevron-down"
+              size={16}
+              className={`transition-transform duration-200 ${
+                open ? "rotate-180" : ""
+              }`}
+            />
+          </button>
         </span>
-      </button>
+      </div>
 
       {open ? (
         <div

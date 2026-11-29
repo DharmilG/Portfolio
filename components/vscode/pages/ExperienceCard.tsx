@@ -88,6 +88,10 @@ export default function ExperienceCard({ experience }: { experience: Experience 
     [experience.tags, groups],
   );
 
+  const linkLabel = experience.url?.includes("theunpluggedwear.com")
+    ? "Check project"
+    : "Visit company";
+
   const matches = (tags: string[]) =>
     filter === "All" ||
     tags.some((tag) => tag.toLowerCase() === filter.toLowerCase());
@@ -114,28 +118,31 @@ export default function ExperienceCard({ experience }: { experience: Experience 
       icon="briefcase"
       iconClassName="text-[#60a5fa]"
       meta={
-        experience.location ? (
-          <span className="hidden items-center gap-1 text-page-micro text-vscode-dim sm:inline-flex">
-            <Codicon name="location" size={13} />
-            <span>{experience.location}</span>
-          </span>
-        ) : null
+        <span className="flex items-center gap-3">
+          {experience.url ? (
+            <a
+              href={experience.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={linkLabel}
+              aria-label={linkLabel}
+              className="inline-flex items-center gap-1 text-page-micro text-vscode-quick-match hover:underline"
+            >
+              <Codicon name="link-external" size={12} />
+              <span className="hidden sm:inline">{linkLabel}</span>
+            </a>
+          ) : null}
+          {experience.location ? (
+            <span className="hidden items-center gap-1 text-page-micro text-vscode-dim sm:inline-flex">
+              <Codicon name="location" size={13} />
+              <span>{experience.location}</span>
+            </span>
+          ) : null}
+        </span>
       }
     >
       <div className="space-y-4">
-        {experience.url ? (
-          <a
-            href={experience.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-page-micro text-vscode-quick-match hover:underline"
-          >
-            <Codicon name="link-external" size={12} />
-            <span>Visit company</span>
-          </a>
-        ) : null}
-
-        <div className="border-t border-vscode-border/50 pt-3">
+        <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-page-micro font-medium uppercase tracking-wider text-vscode-dim">
               Filter projects by stack

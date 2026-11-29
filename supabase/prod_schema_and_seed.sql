@@ -383,7 +383,7 @@ values
     ]::text[],
     array['Odoo 19','Python','JavaScript','QA','React Native']::text[],
     'work',
-    null,
+    'https://nsinn.io',
     'Ahmedabad, India',
     10,
     true
