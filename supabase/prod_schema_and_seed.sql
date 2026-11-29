@@ -424,9 +424,9 @@ values
 update experiences
 set phases = $json$[
   {
-    "label": "Part 01",
-    "title": "Product & storefront",
-    "summary": "Odoo 19 theming, admin tooling and the account experience.",
+    "label": "Project 01",
+    "title": "Odoo 19 storefront theme",
+    "summary": "Custom theme, reusable website editor components, admin tooling and the account experience for a perfume brand.",
     "tags": ["Odoo 19", "Python", "JavaScript"],
     "achievements": [
       {
@@ -452,9 +452,9 @@ set phases = $json$[
     ]
   },
   {
-    "label": "Part 02",
-    "title": "Quality & releases",
-    "summary": "Functional and integration QA across a React Native IoT app.",
+    "label": "Project 02",
+    "title": "React Native IoT app QA",
+    "summary": "Functional and integration testing across the app, BLE/Wi-Fi devices and backend.",
     "tags": ["QA", "React Native"],
     "achievements": [
       {
@@ -480,9 +480,9 @@ where company = 'Northstar Innovations' and kind = 'work';
 update experiences
 set phases = $json$[
   {
-    "label": "Part 01",
-    "title": "Commerce backend",
-    "summary": "Schema, APIs, and order workflows for a production storefront.",
+    "label": "Project 01",
+    "title": "E-commerce backend",
+    "summary": "Schema, APIs, payments and order workflows for a production storefront.",
     "tags": ["Next.js", "PostgreSQL", "REST APIs"],
     "achievements": [
       {
@@ -498,9 +498,9 @@ set phases = $json$[
     ]
   },
   {
-    "label": "Part 02",
-    "title": "Fulfillment & UX",
-    "summary": "Automated print-on-demand operations and refined the buying flow.",
+    "label": "Project 02",
+    "title": "Fulfillment & storefront UX",
+    "summary": "Print-on-demand automation and responsive checkout improvements.",
     "tags": ["Qikink", "E-commerce"],
     "achievements": [
       {

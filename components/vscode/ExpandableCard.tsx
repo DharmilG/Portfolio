@@ -118,6 +118,10 @@ export default function ExpandableCard({
     width: cssValue(width, "100%"),
     maxWidth: "100%",
   } as CSSProperties;
+  const panelStyle =
+    maxHeight === undefined
+      ? undefined
+      : ({ maxHeight: cssValue(maxHeight, "640px") } as CSSProperties);
 
   return (
     <div
@@ -191,8 +195,10 @@ export default function ExpandableCard({
           id={panelId}
           role="region"
           aria-labelledby={headerId}
-          style={{ maxHeight: cssValue(maxHeight, "640px") }}
-          className="overflow-auto border-t border-vscode-border/50 bg-vscode-editor/40 px-5 py-4"
+          style={panelStyle}
+          className={`border-t border-vscode-border/50 bg-vscode-editor/40 px-5 py-4 ${
+            panelStyle ? "overflow-auto" : ""
+          }`}
         >
           {children}
         </div>

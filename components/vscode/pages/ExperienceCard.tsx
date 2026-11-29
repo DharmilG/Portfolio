@@ -102,12 +102,17 @@ export default function ExperienceCard({ experience }: { experience: Experience 
   return (
     <ExpandableCard
       title={experience.company}
-      subtitle={`${experience.role} · ${experience.period}`}
+      subtitle={
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+          <span className="whitespace-nowrap">{experience.role}</span>
+          <span className="text-vscode-dim">·</span>
+          <span className="whitespace-nowrap">{experience.period}</span>
+        </span>
+      }
       summary={experience.summary}
       tags={experience.tags ?? []}
       icon="briefcase"
       iconClassName="text-[#60a5fa]"
-      maxHeight={640}
       meta={
         experience.location ? (
           <span className="hidden items-center gap-1 text-page-micro text-vscode-dim sm:inline-flex">
@@ -133,7 +138,7 @@ export default function ExperienceCard({ experience }: { experience: Experience 
         <div className="border-t border-vscode-border/50 pt-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-page-micro font-medium uppercase tracking-wider text-vscode-dim">
-              Filter highlights by stack
+              Filter projects by stack
             </span>
             {filter !== "All" ? (
               <button
@@ -170,25 +175,27 @@ export default function ExperienceCard({ experience }: { experience: Experience 
 
         {visibleGroups.length === 0 ? (
           <p className="rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-page-meta text-vscode-dim">
-            No highlights match this stack filter.
+            No projects match this stack filter.
           </p>
         ) : (
           visibleGroups.map((group) => (
             <div key={group.id} className="space-y-2.5">
               {group.title ? (
-                <div className="flex flex-wrap items-baseline gap-2">
-                  {group.label ? (
-                    <span className="text-page-micro font-semibold uppercase tracking-wide text-vscode-accent">
-                      {group.label}
-                    </span>
-                  ) : null}
-                  <h3 className="text-page-meta font-semibold text-vscode-fg-active">
-                    {group.title}
-                  </h3>
+                <div className="rounded-control border border-vscode-border/60 bg-vscode-side/70 px-3 py-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {group.label ? (
+                      <span className="rounded-full border border-vscode-accent/40 bg-vscode-accent/15 px-2 py-0.5 text-page-micro font-semibold tracking-wide text-vscode-quick-match">
+                        {group.label}
+                      </span>
+                    ) : null}
+                    <h3 className="text-page-meta font-semibold text-vscode-fg-active">
+                      {group.title}
+                    </h3>
+                  </div>
                   {group.summary ? (
-                    <span className="text-page-micro text-vscode-dim">
-                      · {group.summary}
-                    </span>
+                    <p className="mt-1.5 text-page-micro leading-relaxed text-vscode-dim">
+                      {group.summary}
+                    </p>
                   ) : null}
                 </div>
               ) : null}
