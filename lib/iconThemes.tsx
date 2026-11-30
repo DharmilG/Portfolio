@@ -1,6 +1,3 @@
-// lib/iconThemes.tsx — Centralized icon colors, identity mappings, and brand icons.
-// Uses explicit Tailwind classes and design tokens declared in app/globals.css (@theme)
-// and react-icons for brand glyphs.
 import type { ReactNode } from "react";
 import { FaGithub, FaLinkedin, FaFilePdf } from "react-icons/fa6";
 import { SiGo, SiPython } from "react-icons/si";
