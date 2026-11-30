@@ -1,5 +1,3 @@
--- 0010_storage: public avatars bucket (your logo, bottom-left avatar)
--- Source: DOC/04-data-model.md §3
 
 insert into storage.buckets (id, name, public)
 values ('avatars','avatars', true)
