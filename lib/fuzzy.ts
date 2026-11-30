@@ -1,13 +1,3 @@
-// lib/fuzzy.ts — fuzzy matcher for the Command Palette (Ctrl+P / Ctrl+Shift+P).
-// Pure + dependency-free (dumb-depth: components compute, the store
-// orchestrates). VS Code-style scoring on a budget — case-insensitive
-// subsequence with the signals that matter for file/command lists:
-//   - per-char base 1; bonuses: first char 10, after ./_/-/\<space> 8,
-//     camel-case boundary 7, consecutive run 5, first-match earliness up to 6
-//   - whole-query prefix +12, long-target penalty -0.05/char (keeps a basename
-//     hit above the same chars buried inside a deep path)
-//   - whitespace splits the query into AND terms (each must match)
-// Returns merged match indices (ascending) so callers can highlight.
 
 export type FuzzyMatch = { score: number; indices: number[] };
 
@@ -36,7 +26,6 @@ function matchTerm(term: string, text: string): FuzzyMatch | null {
   return { score, indices };
 }
 
-// null = no match. Empty/whitespace-only query matches everything at 0.
 export function fuzzyScore(query: string, text: string): FuzzyMatch | null {
   const q = query.trim().toLowerCase();
   if (q === "") return { score: 0, indices: [] };
