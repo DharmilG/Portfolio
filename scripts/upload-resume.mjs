@@ -1,9 +1,3 @@
-// scripts/upload-resume.mjs — upload the resume PDF to the public `resumes`
-// bucket and point site_settings.resume at it using @supabase/supabase-js.
-// The PDF never lives in git (private/ is ignored).
-//
-// Usage: node scripts/upload-resume.mjs
-// Reads .env or .env.local (NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY).
 import fs from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
@@ -53,7 +47,6 @@ const supabase = createClient(url, serviceKey, {
   auth: { persistSession: false },
 });
 
-// Remove any other existing files in the bucket to keep it clean
 const { data: existingFiles } = await supabase.storage.from("resumes").list();
 if (existingFiles && existingFiles.length > 0) {
   const oldFiles = existingFiles.map((f) => f.name).filter((name) => name !== objectName);
