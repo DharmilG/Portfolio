@@ -1,7 +1,3 @@
-// TreeRow — list row shared by Explorer-style trees.
-// Features 38px height (+10px from 28px default), 5px top/bottom spacing,
-// 14px font size, and optional active indicator bar.
-// data-path feeds autoReveal scroll (lib/store ancestorKeys + revealNonce).
 import type { ReactNode } from "react";
 
 type TreeRowProps = {
@@ -31,8 +27,6 @@ export default function TreeRow({
   onDoubleClick,
   children,
 }: TreeRowProps) {
-  // Hover is suppressed on the selected row — VS Code keeps the selection
-  // background underneath the pointer.
   const state = selected
     ? `text-vscode-fg-active ${
         focused ? "bg-vscode-list-active" : "bg-vscode-list-inactive"
