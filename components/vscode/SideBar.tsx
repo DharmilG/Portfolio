@@ -1,12 +1,5 @@
 "use client";
 
-// SideBar — panel shell, 280px default (Sash drags it live: session
-// `sidebarPreview` ?? the persisted width; DOC/05 §5).
-// Header shows the view title + the view-level overflow button
-// ("Views and More Actions..."); row/view actions live with their rows.
-// The aside carries group/pane — the whole pane is the hover scope for
-// those row actions, matching VS Code `.pane:hover > .pane-header > .actions`.
-// See DOC/05 §5, skills rounded-workbench + vscode-tokens.
 import type { ReactNode } from "react";
 import { useStore } from "@/lib/store";
 import ViewActionButton from "./ViewActionButton";
@@ -40,8 +33,8 @@ export default function SideBar({
           />
         </div>
       </div>
-      {/* overflow-x hidden: absolutely-positioned tooltips are invisible
-          phantom overflow and must never create a horizontal scrollbar. */}
+      {
+}
       <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         {children}
       </div>
