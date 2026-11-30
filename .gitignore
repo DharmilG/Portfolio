@@ -26,6 +26,8 @@ coverage/
 .DS_Store
 Thumbs.db
 *.tsbuildinfo
+.comment-audit.json
+.comment-audit.csv
 
 # Personal documents (resume PDFs are served from Supabase Storage, not git)
 /private/
