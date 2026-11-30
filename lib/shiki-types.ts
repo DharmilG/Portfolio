@@ -1,4 +1,3 @@
-// Shared, structured-clone-friendly payloads for the Shiki Web Worker.
 export type WorkerTokenStyle = {
   color?: string;
   backgroundColor?: string;
