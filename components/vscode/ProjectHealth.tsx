@@ -113,7 +113,20 @@ export default function ProjectHealth({ projectKey }: { projectKey: string }) {
             className="inline-flex items-center gap-1.5 text-page-micro text-vscode-dim"
           >
             <span className={`h-1.5 w-1.5 rounded-full ${DOT[service.status]}`} />
-            <span>{service.name}</span>
+            {service.url ? (
+              <a
+                href={service.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Open ${service.name}`}
+                className="inline-flex items-center gap-1 transition-colors hover:text-vscode-quick-match hover:underline"
+              >
+                <span>{service.name}</span>
+                <Codicon name="link-external" size={10} />
+              </a>
+            ) : (
+              <span>{service.name}</span>
+            )}
             <span className={TEXT[service.status]}>
               {LABEL[service.status]}
             </span>
