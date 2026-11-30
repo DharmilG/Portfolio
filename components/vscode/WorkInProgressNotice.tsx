@@ -1,8 +1,5 @@
 "use client";
 
-// WorkInProgressNotice — mobile/tablet-only guidance modal. Desktop visitors
-// get the full workbench without interruption; smaller viewports get a centered,
-// highlighted dialog over a blurred backdrop until they dismiss it.
 import {
   useCallback,
   useEffect,
@@ -40,7 +37,6 @@ export default function WorkInProgressNotice() {
     try {
       sessionStorage.setItem(STORAGE_KEY, "true");
     } catch {
-      // Storage quota or private mode fallback
     }
     window.setTimeout(() => {
       setIsDismissed(true);
