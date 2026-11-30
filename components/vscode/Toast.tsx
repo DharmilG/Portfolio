@@ -1,8 +1,5 @@
 "use client";
 
-// Toast — the notification stack (PV-UI-TOAST).
-// Desktop & tablet: VS Code notification toast sliding in from bottom-right
-// above the status bar, styled like native VS Code notification widgets.
 import { useEffect } from "react";
 import { useStore, type ToastKind } from "@/lib/store";
 import Codicon from "./Codicon";
@@ -19,7 +16,6 @@ export default function Toast() {
   const toasts = useStore((s) => s.toasts);
   const dismissToast = useStore((s) => s.dismissToast);
 
-  // Auto-dismiss each toast after LIFETIME
   useEffect(() => {
     if (toasts.length === 0) return;
     const timers = toasts.map((t) =>
