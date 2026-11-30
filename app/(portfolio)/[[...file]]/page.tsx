@@ -1,7 +1,3 @@
-// Server page — loads the public portfolio content before hydration and hands
-// it to the interactive client shell. The optional catch-all also gives each
-// section a real URL (/about, /projects, ...) so metadata and canonical tags
-// can be unique per page.
 import type { Metadata } from "next";
 import PortfolioShell from "@/components/vscode/PortfolioShell";
 import {
@@ -73,7 +69,6 @@ export async function generateMetadata({
     DESCRIPTIONS[page] ??
     `${title} — portfolio of Dharmil Gajjar, full-stack and backend engineer.`;
   return {
-    // The root layout appends the site name through the title template.
     title,
     description,
     alternates: { canonical: page === "about" ? "/" : `/${page}` },
