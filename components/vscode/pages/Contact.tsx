@@ -1,8 +1,5 @@
 "use client";
 
-// Contact — the way to reach me (DOC/04 §1). Email and phone are copied to
-// the clipboard on click; the social links open in a new tab. Availability and
-// location come from the profile, not from hardcoded copy.
 import { useState } from "react";
 import { BrandIcon } from "@/lib/iconThemes";
 import { useStore } from "@/lib/store";
