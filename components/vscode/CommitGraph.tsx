@@ -1,17 +1,11 @@
 "use client";
 
-// CommitGraph — the inline graph rail beside the Source Control commit rows
-// (DOC/05 §7). One compact SVG per row: lanes that reach the row come down
-// from above, lanes that continue leave below, a commit opens a side lane
-// for every extra parent, and the commit itself is the dot. The lane model
-// comes from lib/commitGraph.ts (pure).
 import type { CommitLaneRow } from "@/lib/commitGraph";
 
 const ROW_HEIGHT = 28;
 const RAIL_PAD = 6;
 const LANE_GAP = 7;
 
-// Lane colors follow the workbench palette (accent / modified / added / fg).
 const LANE_COLORS = [
   "var(--color-vscode-accent)",
   "var(--color-vscode-modified)",
