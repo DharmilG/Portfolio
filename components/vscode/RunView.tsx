@@ -1,9 +1,5 @@
 "use client";
 
-// RunView — the Run and Debug pane (DOC/05 §10). Starts the selected
-// project: a project with a `preview_url` opens in the integrated browser
-// (or in a new tab when the embed is not allowed). Projects without a public
-// URL explain that instead of pretending to run.
 import { useStore } from "@/lib/store";
 import Codicon from "./Codicon";
 
