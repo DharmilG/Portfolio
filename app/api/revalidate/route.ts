@@ -1,6 +1,3 @@
-// POST /api/revalidate?repo=owner/name — protected by REVALIDATE_SECRET.
-// Marks one repository's Next.js cache tag stale so the next request refreshes
-// it (DOC/09 §6). Next 16 wants the two-argument revalidateTag.
 import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
