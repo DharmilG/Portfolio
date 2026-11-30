@@ -1,9 +1,5 @@
 "use client";
 
-// PageSurface — editor surface for portfolio pages.
-// The active page receives the server-loaded content as props so its real
-// content is present in the initial HTML (LCP/SEO), while the store still
-// drives all client-side navigation afterward.
 import { useStore, type ProfileContent } from "@/lib/store";
 import BooksPage from "./pages/Books";
 import CertificatesPage from "./pages/Certificates";
