@@ -1,8 +1,5 @@
 "use client";
 
-// PortfolioShell — the interactive workbench chrome. The server page loads
-// profile/projects once and passes them here so the first paint has real
-// content; this client shell owns all keyboard, tab, and pane behavior.
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import Breadcrumb from "@/components/vscode/Breadcrumb";
@@ -22,9 +19,6 @@ import { supabase } from "@/lib/db";
 import { isMarkdownPath } from "@/lib/langs";
 import { useStore, type ProfileContent } from "@/lib/store";
 
-// Lazy editor panes share the same loading surface: MarkdownPreview is loaded
-// by FileViewer on the first Markdown tab, BrowserPreview on the first browser
-// tab (DOC/10 §4/§5).
 function PreviewLoading() {
   return (
     <div className="flex min-h-0 flex-1 items-center justify-center bg-vscode-editor text-xs text-vscode-dim">
@@ -45,8 +39,6 @@ const EditorLoading = () => <PaneLoading label="Loading editor…" />;
 const TerminalLoading = () => <PaneLoading label="Loading terminal…" />;
 const SideViewLoading = () => <PaneLoading label="Loading view…" />;
 
-// Heavy, interaction-only panes are loaded on demand so their parser/editor
-// runtimes are not part of the first page's JavaScript payload.
 const FileViewer = dynamic(() => import("@/components/vscode/FileViewer"), {
   ssr: false,
   loading: EditorLoading,
@@ -76,15 +68,11 @@ const CommandPalette = dynamic(
   { ssr: false, loading: () => null },
 );
 
-// The integrated browser pane (iframe + picker) loads with the first browser
-// tab; one instance is mounted per browser tab and stays alive when hidden
-// (DOC/10 §4 — manual suspend is the way to free its renderer).
 const BrowserPreview = dynamic(
   () => import("@/components/vscode/BrowserPreview"),
   { ssr: false, loading: PreviewLoading },
 );
 
-// Sidebar titles per activity view (VS Code view pane names).
 const VIEW_TITLES: Record<string, string> = {
   explorer: "Explorer",
   search: "Search",
@@ -104,9 +92,6 @@ function loadSections() {
 
 type ProjectsPayload = { projects?: unknown; groups?: unknown };
 
-// Server-rendered data is passed in on first paint; the refresh action and
-// environments without initial data still fall back to the public Route
-// Handlers.
 async function loadProjects(initial?: ProjectsPayload) {
   try {
     let data = initial;
@@ -149,8 +134,6 @@ async function loadProfile(
   }
 }
 
-// <768px the sidebar is an overlay drawer; opening a file from it dismisses
-// the drawer so the editor (full width underneath) is visible.
 function closeSidebarOnNarrow() {
   if (!window.matchMedia("(max-width: 767px)").matches) return;
   const st = useStore.getState();
@@ -197,11 +180,7 @@ export default function PortfolioShell({
   const rowRef = useRef<HTMLDivElement>(null);
   const browserTabs = tabs.filter((t) => t.kind === "browser");
 
-  // Sash max: keep the editor >= 320px in the workspace row
-  // (10px padding + 48px activity rail + 5px gutter + 320px editor = 383px).
   const maxPane = Math.max(170, rowWidth - 383);
-  // Panel: keep >= 120px terminal and >= 200px editor; maximize toggles 60vh
-  // (DOC/10 §1). rowHeight includes the 5px grid padding.
   const maxPanel = rowHeight > 0 ? Math.max(170, rowHeight - 215) : 10000;
   const panelPx = Math.min(panelPreview ?? panelHeight, maxPanel);
   const panelStyle = panelOpen
@@ -226,8 +205,6 @@ export default function PortfolioShell({
   }, []);
 
   useEffect(() => {
-    // Persisted local state hydrates at store module scope (lib/store.ts);
-    // doing it here would run after child effects and lose the snapshot.
     useStore.getState().initTerminal();
     loadSections();
     if (initialProjects) loadProjects(initialProjects);
@@ -237,17 +214,12 @@ export default function PortfolioShell({
     closeSidebarOnNarrow();
   }, []);
 
-  // Phones start with the sidebar collapsed (Ctrl+B / the rail reveal it as
-  // an overlay — the in-flow 280px pane would leave no editor at that width).
   useEffect(() => {
     if (!window.matchMedia("(max-width: 767px)").matches) return;
     const st = useStore.getState();
     if (st.showSidebar) st.toggleSidebar();
   }, []);
 
-  // Ctrl+B — toggle primary sidebar (VS Code default); a dialog owns the
-  // keyboard while it is up (Modal convention). Ctrl+J / Ctrl+` toggle the
-  // bottom Panel (VS Code Toggle Panel / Toggle Terminal defaults).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!(e.ctrlKey && !e.shiftKey && !e.altKey)) return;
@@ -267,8 +239,6 @@ export default function PortfolioShell({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Terminal: Ctrl+Shift+` new terminal, Ctrl+Shift+5 split (VS Code
-  // defaults). xterm releases both chords; a dialog owns the keyboard.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!(e.ctrlKey && e.shiftKey && !e.altKey)) return;
@@ -284,9 +254,6 @@ export default function PortfolioShell({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Markdown: Ctrl+Shift+V toggles preview/source in the active editor tab.
-  // Ignore fields outside the source editor and the terminal: Ctrl+Shift+V is
-  // paste in xterm/SCM, and the palette owns its input while open.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const markdown =
@@ -312,9 +279,6 @@ export default function PortfolioShell({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Ctrl+L — Focus URL Input for the active browser tab (VS Code Browser:
-  // Focus URL Input). Never hijack fields (the URL input itself, xterm, SCM,
-  // the palette); keydown inside the framed page cannot reach us (cross-origin).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!(e.ctrlKey && !e.shiftKey && !e.altKey)) return;
@@ -336,10 +300,7 @@ export default function PortfolioShell({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Menu ids run through the shared command registry (TitleBar MENU_ITEMS
-  // carry command ids); ids without a live command keep the demo console note.
   const handleAction = (action: string) => {
-    // TitleBar browser menu: `browser-tab:<id>` focuses an existing instance.
     if (action.startsWith("browser-tab:")) {
       useStore.getState().setActiveTab(action.slice("browser-tab:".length));
       return;
@@ -380,8 +341,6 @@ export default function PortfolioShell({
     console.info("view action (wires with its feature):", id);
   };
 
-  // Tab menu "Reveal in Explorer" (full parity): show the Explorer view +
-  // sidebar, then expand ancestors + select + scroll (store.revealPath).
   const handleReveal = (path: string) => {
     showView("explorer");
     revealPath(path);
@@ -471,9 +430,8 @@ export default function PortfolioShell({
                     Open a file from the Explorer
                   </div>
                 ) : null}
-                {/* One pane per browser tab, kept alive across tab switches
-                    (display:none, not unmount) — VS Code keeps the page alive
-                    until Suspend. */}
+                {
+}
                 {browserTabs.map((bt) => (
                   <div
                     key={bt.id}
@@ -505,8 +463,8 @@ export default function PortfolioShell({
               ) : null}
             </div>
           ) : null}
-          {/* Kept mounted while closed so xterm scrollback survives (VS Code
-              keeps terminal buffers on panel hide). */}
+          {
+}
           <div
             className={panelOpen ? "shrink-0" : "hidden"}
             style={panelStyle}
