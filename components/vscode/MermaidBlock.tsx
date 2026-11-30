@@ -1,11 +1,5 @@
 "use client";
 
-// MermaidBlock — one fenced ```mermaid block inside MarkdownPreview.
-// Mermaid is deliberately lazy: the multi-megabyte diagram engine is imported
-// only after the first diagram mounts, and never during SSR. Rendering is
-// serialized through a module-level queue (Mermaid's parser/render pipeline is
-// global state), uses sanitized unique ids, and catches errors per block so one
-// bad diagram cannot break the rest of the preview.
 import { useEffect, useId, useRef, useState } from "react";
 
 type MermaidApi = (typeof import("mermaid"))["default"];
@@ -78,7 +72,6 @@ function loadMermaid(): Promise<MermaidApi> {
       return mermaid;
     })
     .catch((error: unknown) => {
-      // Let a later mount retry the lazy import instead of caching the failure.
       mermaidPromise = null;
       throw error;
     });
@@ -131,7 +124,6 @@ export default function MermaidBlock({ code }: MermaidBlockProps) {
         }
       })
       .finally(() => {
-        // Mermaid can leave its temporary measuring node behind on failure.
         document.getElementById(id)?.remove();
         document.getElementById(`d${id}`)?.remove();
       });
