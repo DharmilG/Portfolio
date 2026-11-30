@@ -1,6 +1,3 @@
-// lib/github-blob.ts — cached text blob reads for README previews.
-// Blob SHAs are immutable, so successful README fetches can live in Next's data
-// cache indefinitely and be dropped by tag revalidation when snapshots refresh.
 import { unstable_cache } from "next/cache";
 import { getOctokit } from "@/lib/github";
 import { MAX_BLOB_BYTES } from "@/lib/vfs";
@@ -44,8 +41,6 @@ export function getGithubBlob(
 ): Promise<GithubBlob> {
   if (!isReadme) return fetchGithubBlob(owner, repo, sha);
 
-  // Recreate the cache wrapper per SHA so tags can include the exact blob and
-  // owning repo. The key parts keep the cache entry stable across requests.
   const cachedFetch = unstable_cache(
     () => fetchGithubBlob(owner, repo, sha),
     ["github-readme-blob", owner, repo, sha, path],
