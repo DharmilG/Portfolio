@@ -1,5 +1,3 @@
--- 0005_skills: rendered as skills.json
--- Source: DOC/04-data-model.md §1
 
 create table if not exists skills (
   id uuid primary key default gen_random_uuid(),
