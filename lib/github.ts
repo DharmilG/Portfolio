@@ -1,6 +1,3 @@
-// lib/github.ts — server-only GitHub client.
-// The browser never calls api.github.com; Route Handlers use this PAT client.
-// Keep the token in GITHUB_PAT (fine-grained: Contents + Metadata read).
 import { Octokit } from "@octokit/rest";
 
 let client: Octokit | null = null;
@@ -19,7 +16,6 @@ export function getOctokit(): Octokit {
   return client;
 }
 
-// GitHub/Octokit errors carry a numeric `status`; normalize for Route Handlers.
 export function githubStatus(error: unknown): number {
   if (
     error &&
