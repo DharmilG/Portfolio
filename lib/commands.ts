@@ -1,11 +1,3 @@
-// lib/commands.ts — command registry for the Command Palette (DOC/05 §9),
-// shared with the title-bar menus: ids match TitleBar MENU_ITEMS where both
-// exist, so clicking a menu item runs the same command. Components stay dumb
-// (they emit ids); effects live here + in the store.
-// Flags: `keepOpen` = palette mode switch (Go to File… / Show All Commands)
-// that flips the palette mode without closing it; `confirm` raises the shared
-// Modal (the palette owns the dialog); `keybinding` renders as a chip and
-// mirrors a binding we actually handle; disabled entries show `hint`.
 import { isMarkdownPath } from "./langs";
 import { useStore } from "./store";
 
@@ -20,8 +12,6 @@ export type Command = {
   run: () => void;
 };
 
-// First free tmp name: `first`, else the numbered fallback (moved from the
-// page; shared by the File menu + palette).
 export function nextFreeKey(
   tmpFs: Record<string, string>,
   first: string,
@@ -33,7 +23,6 @@ export function nextFreeKey(
   return numbered(n);
 }
 
-// File: New Text File — create + reveal + open an empty tmp scratch buffer.
 export function newTextFile(): void {
   const st = useStore.getState();
   const path = nextFreeKey(st.tmpFs, "tmp/untitled-1", (n) => `tmp/untitled-${n}`);
@@ -42,8 +31,6 @@ export function newTextFile(): void {
   st.openTab({ kind: "code", path, sha: null });
 }
 
-// The browser instance a command should act on: the active tab when it is a
-// browser, else the first browser tab (Focus URL / Reload semantics).
 function browserTarget(): string | null {
   const st = useStore.getState();
   const active = st.tabs.find((t) => t.id === st.activeTabId);
@@ -52,7 +39,6 @@ function browserTarget(): string | null {
 }
 
 export const COMMANDS: Command[] = [
-  // Meta (VS Code: workbench.action.quickOpen / workbench.action.showCommands).
   {
     id: "quick-open",
     label: "Go to File…",
@@ -68,7 +54,6 @@ export const COMMANDS: Command[] = [
     run: () => useStore.getState().setPaletteMode("commands"),
   },
 
-  // File
   { id: "new-tmp-file", label: "File: New Text File", run: newTextFile },
   {
     id: "save-local",
@@ -83,9 +68,6 @@ export const COMMANDS: Command[] = [
     },
   },
 
-  // Markdown (DOC/10 §5) — preview and source share the same editor tab.
-  // Toggle is the keyboard/action behavior; Open Source is the explicit
-  // palette command for switching a preview back to the editable surface.
   {
     id: "markdown-preview",
     label: "Markdown: Toggle Preview",
@@ -110,7 +92,6 @@ export const COMMANDS: Command[] = [
     },
   },
 
-  // View
   {
     id: "view-explorer",
     label: "View: Explorer",
@@ -160,7 +141,6 @@ export const COMMANDS: Command[] = [
     run: () => useStore.getState().collapseAll(),
   },
 
-  // Terminal (the panel's focused pane; local parser + xterm)
   {
     id: "new-terminal",
     label: "Terminal: New Terminal",
@@ -196,7 +176,6 @@ export const COMMANDS: Command[] = [
     run: () => useStore.getState().clearTerminal(),
   },
 
-  // Edits (the local edits layer; destructive — the palette confirms first).
   {
     id: "discard-edits",
     label: "Edits: Discard All Local Edits",
@@ -208,16 +187,12 @@ export const COMMANDS: Command[] = [
     run: () => useStore.getState().discardEdit(),
   },
 
-  // Developer
   {
     id: "reload-window",
     label: "Developer: Reload Window",
     run: () => window.location.reload(),
   },
 
-  // Browser (integrated browser tabs — DOC/10 §4). The globe/TitleBar menu is
-  // open-or-list; these mirror VS Code's Browser: Open Integrated Browser /
-  // Focus URL Input (Ctrl+L) / Reload.
   {
     id: "open-preview",
     label: "Browser: Open Integrated Browser",
@@ -246,7 +221,6 @@ export const COMMANDS: Command[] = [
     },
   },
 
-  // Preferences / Color Themes
   {
     id: "toggle-theme",
     label: "Preferences: Toggle Light / Dark Theme",
