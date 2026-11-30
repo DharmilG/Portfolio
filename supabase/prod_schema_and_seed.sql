@@ -1,14 +1,7 @@
-﻿-- Production Schema & Seed for Supabase Cloud (Single Run)
--- Generated for Dharmil Gajjar's Portfolio
--- Includes: Complete DDL, RLS Policies, Storage Buckets, and Custom Production Seed
 
 create extension if not exists "pgcrypto";
 
--- ============================================================================
--- 1. TABLES
--- ============================================================================
 
--- Sections (Explorer navigation folders)
 create table if not exists sections (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null check (slug in ('about','resume','certificates','education','experience','projects','skills','hackathons','books','contact')),
@@ -21,7 +14,6 @@ create table if not exists sections (
 );
 create index if not exists idx_sections_orders on sections (orders) where visible = true;
 
--- Project Groups
 create table if not exists project_groups (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
@@ -35,7 +27,6 @@ create table if not exists project_groups (
   created_at timestamptz not null default now()
 );
 
--- Projects
 create table if not exists projects (
   id uuid primary key default gen_random_uuid(),
   repo_owner text not null,
@@ -59,7 +50,6 @@ create index if not exists idx_projects_visible_orders on projects (folder_slug,
 create index if not exists idx_projects_featured on projects (featured) where visible = true and featured = true;
 create index if not exists idx_projects_group on projects (group_slug, orders) where visible = true;
 
--- Profiles
 create table if not exists profiles (
   id uuid primary key default gen_random_uuid(),
   name text not null,
@@ -72,7 +62,6 @@ create table if not exists profiles (
   updated_at timestamptz not null default now()
 );
 
--- Experiences
 create table if not exists experiences (
   id uuid primary key default gen_random_uuid(),
   company text not null,
@@ -91,7 +80,6 @@ create table if not exists experiences (
 );
 create index if not exists idx_experiences_orders on experiences (orders) where visible = true;
 
--- Education
 create table if not exists education (
   id uuid primary key default gen_random_uuid(),
   institution text not null,
@@ -108,7 +96,6 @@ create table if not exists education (
 );
 create index if not exists idx_education_orders on education (orders) where visible = true;
 
--- Certificates
 create table if not exists certificates (
   id uuid primary key default gen_random_uuid(),
   title text not null,
@@ -124,7 +111,6 @@ create table if not exists certificates (
 );
 create index if not exists idx_certificates_orders on certificates (orders) where visible = true;
 
--- Skills
 create table if not exists skills (
   id uuid primary key default gen_random_uuid(),
   category text not null,
@@ -133,7 +119,6 @@ create table if not exists skills (
   visible boolean not null default true
 );
 
--- Social Links
 create table if not exists social_links (
   id uuid primary key default gen_random_uuid(),
   label text not null,
@@ -143,14 +128,12 @@ create table if not exists social_links (
   visible boolean not null default true
 );
 
--- Site Settings
 create table if not exists site_settings (
   key text primary key,
   value jsonb not null,
   updated_at timestamptz not null default now()
 );
 
--- GitHub Cache
 create table if not exists github_cache (
   repo_full_name text primary key,
   branch text not null default 'main',
@@ -163,9 +146,6 @@ create table if not exists github_cache (
 );
 create index if not exists idx_github_cache_expires on github_cache (expires_at);
 
--- ============================================================================
--- 2. ROW LEVEL SECURITY (RLS) POLICIES
--- ============================================================================
 
 alter table sections enable row level security;
 alter table project_groups enable row level security;
@@ -179,7 +159,6 @@ alter table social_links enable row level security;
 alter table site_settings enable row level security;
 alter table github_cache enable row level security;
 
--- Drop existing policies if re-running
 drop policy if exists "public read sections" on sections;
 drop policy if exists "public read project groups" on project_groups;
 drop policy if exists "public read projects" on projects;
@@ -204,9 +183,6 @@ create policy "public read socials" on social_links for select to anon, authenti
 create policy "public read settings" on site_settings for select to anon, authenticated using (true);
 create policy "public read cache" on github_cache for select to anon, authenticated using (true);
 
--- ============================================================================
--- 3. STORAGE BUCKETS & POLICIES
--- ============================================================================
 
 insert into storage.buckets (id, name, public)
 values ('avatars', 'avatars', true)
@@ -231,13 +207,9 @@ create policy "resumes public read" on storage.objects for select to anon, authe
 create policy "owner write resumes" on storage.objects for insert to authenticated with check (bucket_id = 'resumes');
 create policy "owner update resumes" on storage.objects for update to authenticated using (bucket_id = 'resumes');
 
--- ============================================================================
--- 4. CUSTOM PRODUCTION SEED DATA
--- ============================================================================
 
 begin;
 
--- Sections
 insert into sections (slug, title, icon, orders, visible, type)
 values
   ('about', 'About', 'person', 10, true, 'static'),
@@ -257,7 +229,6 @@ on conflict (slug) do update set
   visible = excluded.visible,
   type = excluded.type;
 
--- Profile (About Hero + Contact)
 delete from profiles;
 insert into profiles (name, avatar_url, bio, location, website, data, about)
 values (
@@ -332,7 +303,6 @@ values (
   }$about$::jsonb
 );
 
--- Skills
 delete from skills;
 insert into skills (category, items, orders, visible)
 values
@@ -345,7 +315,6 @@ values
   ('Testing & QA', array['Functional testing','Integration testing','Manual testing','Bug reproduction and retesting','BLE/Wi-Fi device testing','React Native app testing']::text[], 70, true),
   ('Data & ML', array['Machine Learning','LightGBM','Classification','Pandas','Optuna','SHAP','Data processing']::text[], 80, true);
 
--- Experiences
 delete from experiences;
 insert into experiences (company, role, period, summary, highlights, tags, kind, url, location, orders, visible)
 values
@@ -518,7 +487,6 @@ set phases = $json$[
 ]$json$::jsonb
 where company = 'Opal Works' and kind = 'work';
 
--- Education
 delete from education;
 insert into education (institution, degree, field, location, period, score, summary, url, orders, visible)
 values
@@ -547,14 +515,12 @@ values
     true
   );
 
--- Social Links
 delete from social_links;
 insert into social_links (label, url, icon, orders, visible)
 values
   ('GitHub', 'https://github.com/DharmilG', 'github', 10, true),
   ('LinkedIn', 'https://www.linkedin.com/in/dharmil-gajjar-8545982a2/', 'globe', 20, true);
 
--- Project Groups: Composable E-commerce hidden in production (visible = false)
 insert into project_groups (slug, title, description, highlights, icon, orders, visible, featured)
 values (
   'e-commerce',
@@ -566,8 +532,7 @@ values (
   ]::text[],
   'package',
   5,
-  false, -- HIDDEN IN PRODUCTION
-  false
+  false,  false
 )
 on conflict (slug) do update set
   title = excluded.title,
@@ -578,7 +543,6 @@ on conflict (slug) do update set
   visible = excluded.visible,
   featured = excluded.featured;
 
--- Projects: Including Go-Commerce (Visible & Featured), Hiding Composable E-commerce
 insert into projects (
   repo_owner,
   repo_name,
@@ -647,8 +611,7 @@ values
     true,
     'projects',
     15,
-    true, -- VISIBLE & FEATURED
-    true,
+    true,    true,
     array['Go', 'PostgreSQL', 'Docker', 'REST API']::text[]
   ),
   (
@@ -773,7 +736,6 @@ values
     false,
     array['JavaScript', 'Node.js', 'HTML']::text[]
   ),
-  -- Composable E-Commerce Repos: Hidden in production
   (
     'E-Commerce-BDA',
     'storefront-frontend',
@@ -785,8 +747,7 @@ values
     true,
     'projects',
     101,
-    false, -- HIDDEN IN PRODUCTION
-    false,
+    false,    false,
     array['TypeScript', 'CSS', 'JavaScript']::text[]
   ),
   (
@@ -800,8 +761,7 @@ values
     true,
     'projects',
     102,
-    false, -- HIDDEN IN PRODUCTION
-    false,
+    false,    false,
     array[]::text[]
   )
 on conflict (repo_owner, repo_name) do update set
@@ -817,7 +777,6 @@ on conflict (repo_owner, repo_name) do update set
   featured = excluded.featured,
   tags = excluded.tags;
 
--- Site Settings
 insert into site_settings (key, value)
 values
   ('books', '{"sections":[{"category":"Distributed Systems & Systems Craft","books":[{"title":"Designing Data-Intensive Applications","coverUrl":"https://covers.openlibrary.org/b/isbn/9781449373320-L.jpg"},{"title":"Concurrency in Go","coverUrl":"https://covers.openlibrary.org/b/isbn/9781491941195-L.jpg"},{"title":"The Pragmatic Programmer","coverUrl":"https://covers.openlibrary.org/b/isbn/9780135957059-L.jpg"}]},{"category":"Architecture & Engineering Habits","books":[{"title":"Clean Code","coverUrl":"https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg"},{"title":"System Design Interview","coverUrl":"https://covers.openlibrary.org/b/isbn/9798664653403-L.jpg"},{"title":"Atomic Habits","coverUrl":"https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg"}]}]}'::jsonb),
