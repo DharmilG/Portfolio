@@ -1,9 +1,5 @@
 "use client";
 
-// ThemeToggle.tsx — Elegant VS Code-styled Sun/Moon segmented pill toggle.
-// Sits on the header/title bar to the left of Customize Layout.
-// Uses rounded-control (5px radius), VS Code accent blue for the active indicator,
-// seamless sliding transition, and debounced toggling.
 import { trackEvent } from "@/lib/analytics";
 import { useState } from "react";
 import { LuMoon, LuSun } from "react-icons/lu";
@@ -31,7 +27,7 @@ export default function ThemeToggle() {
       title={isLight ? "Active: Light Modern (Click Moon for Dark Modern)" : "Active: Dark Modern (Click Sun for Light Modern)"}
       className="relative flex h-[24px] w-[50px] items-center rounded-control border border-vscode-border bg-vscode-input-bg/40 p-[2px] transition-colors"
     >
-      {/* Seamless sliding active indicator pill with VS Code blue accent */}
+      {}
       <span
         aria-hidden="true"
         className={`absolute top-[2px] bottom-[2px] w-[22px] rounded-control bg-vscode-accent shadow-sm transition-all duration-200 ease-out ${
@@ -39,7 +35,7 @@ export default function ThemeToggle() {
         }`}
       />
 
-      {/* Sun button (Light Theme) */}
+      {}
       <button
         type="button"
         role="radio"
@@ -55,7 +51,7 @@ export default function ThemeToggle() {
         <LuSun size={13} className="shrink-0 transition-transform duration-200" />
       </button>
 
-      {/* Moon button (Dark Theme) */}
+      {}
       <button
         type="button"
         role="radio"
