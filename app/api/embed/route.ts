@@ -1,19 +1,3 @@
-// Read-only view for pages that refuse framing (DOC/10 §4).
-//
-// BrowserPreview's fallback when /api/embed-check reports a refusal: fetch
-// the page server-side, drop active content (scripts, inline handlers, nested
-// frames, meta refresh), keep the markup plus styles/images (loaded from the
-// origin via <base>), and serve the result as an opaque-origin document.
-// Static pages render close to the real thing; JS apps lose interactivity by
-// design. Links are rewritten through this route so the read-only surface
-// stays browseable inside the pane.
-//
-// Safety (on top of the shared guards in lib/net.ts):
-// - the response carries `Content-Security-Policy: sandbox` (unique origin,
-//   no scripts) and the pane mounts it with `sandbox=""`;
-// - scripts/handlers/frames are stripped before the document leaves the
-//   server — defense in depth, not the security boundary;
-// - only HTML documents are proxied; assets come straight from the origin.
 import {
   fetchValidated,
   NetError,
@@ -21,14 +5,11 @@ import {
   validatePublicUrl,
 } from "@/lib/net";
 
-const MAX_BYTES = 3_000_000; // 3 MB of HTML
-const MAX_REDIRECTS = 3;
+const MAX_BYTES = 3_000_000;const MAX_REDIRECTS = 3;
 const TIMEOUT_MS = 8_000;
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
-// No scripts, no plugins, no nested frames; inline styles and remote
-// images/fonts stay so the page keeps its look.
 const DOCUMENT_CSP =
   "sandbox; default-src 'none'; img-src http: https: data:; media-src http: https:; style-src http: https: 'unsafe-inline'; font-src http: https: data:;";
 
@@ -48,8 +29,6 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-// Links inside the read-only document navigate page-by-page through this
-// route instead of escaping to the live site (which would be refused again).
 function rewriteAnchors(html: string, base: URL): string {
   return html.replace(/<a\b[^>]*>/gi, (tag) =>
     tag
@@ -75,8 +54,6 @@ function rewriteAnchors(html: string, base: URL): string {
   );
 }
 
-// Best-effort HTML surgery. The CSP sandbox is the security boundary; these
-// rewrites are cosmetic and deliberately conservative.
 function prepareDocument(html: string, finalUrl: URL): string {
   let out = html;
   out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, "");
