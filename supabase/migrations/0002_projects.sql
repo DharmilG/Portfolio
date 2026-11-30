@@ -1,5 +1,3 @@
--- 0002_projects: allowlisted GitHub repos (1 row = 1 project, no redeploy)
--- Source: DOC/04-data-model.md §1
 
 create table if not exists projects (
   id uuid primary key default gen_random_uuid(),
