@@ -1,6 +1,3 @@
-// lib/vfs.ts — virtual filesystem rules shared by the repo routes.
-// Tree entries are filtered before they reach the Explorer; blobs are capped
-// and binary files are rejected (DOC/06 §3-4).
 export type GitTreeEntry = {
   path: string;
   type: "blob" | "tree";
