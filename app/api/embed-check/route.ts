@@ -1,18 +1,3 @@
-// Pre-flight framing check for the integrated browser (BrowserPreview).
-//
-// Chrome refuses to render a framed page that sends X-Frame-Options or a
-// restrictive frame-ancestors CSP, and the refusal is not observable from
-// page JS. The pane therefore asks this route for a verdict before mounting
-// the iframe, and shows its own branded card instead of the browser error.
-//
-// Verdicts:
-// - blocked: the response refuses framing (reason names the header)
-// - allowed: no framing restrictions in the response headers
-// - unknown: local/private URL (never probed), unreachable target or timeout
-//
-// Only the header block is read; the body is cancelled right after. Headers
-// come from the final redirect target, with every hop validated by
-// lib/net.ts — a redirect into private space ends as "unknown", not a fetch.
 import {
   fetchValidated,
   isPrivateHostname,
@@ -49,26 +34,21 @@ function xfoVerdict(headers: Headers): Verdict | null {
   if (first.startsWith("ALLOW-FROM")) {
     return { verdict: "blocked", reason: "X-Frame-Options: ALLOW-FROM" };
   }
-  return null; // unknown values are ignored by browsers
-}
+  return null;}
 
-// Does one frame-ancestors value admit the pane's own origin?
 function ancestorAllows(value: string, appOrigin: string): boolean {
   const tokens = value.trim().split(/\s+/).filter(Boolean);
-  if (!tokens.length) return false; // frame-ancestors with no value = 'none'
-  for (const token of tokens) {
+  if (!tokens.length) return false;  for (const token of tokens) {
     if (token === "*") return true;
     const source =
       token.startsWith("'") && token.endsWith("'") ? token.slice(1, -1) : token;
-    if (source === "self") continue; // the framed page's own origin
-    try {
+    if (source === "self") continue;    try {
       const candidate = source.includes("://")
         ? new URL(source)
         : new URL(`http://${source}`);
       if (candidate.origin === appOrigin) return true;
     } catch {
-      continue; // wildcards and garbage never match
-    }
+      continue;    }
   }
   return false;
 }
@@ -101,7 +81,6 @@ export async function GET(request: Request): Promise<Response> {
   if (url.protocol !== "http:" && url.protocol !== "https:") {
     return jsonResponse({ verdict: "unknown" });
   }
-  // Local/private targets are never probed; the pane mounts them directly.
   if (isPrivateHostname(url.hostname)) {
     return jsonResponse({ verdict: "unknown" });
   }
