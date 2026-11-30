@@ -1,6 +1,3 @@
-// Shared server-side health checks for project status surfaces. Endpoints are
-// configured in site_settings.project_health, so the same checker and UI work
-// for any project without hardcoding service names or URLs in components.
 import { supabase } from "@/lib/db";
 import { fetchValidated, validatePublicUrl } from "@/lib/net";
 
@@ -10,8 +7,6 @@ export type HealthLink = {
   note?: string;
 };
 
-// Supabase rows evolve faster than deployed bundles, so the stored config is
-// read through a compatible shape and normalized on every request.
 export type StoredHealthConfig = {
   label?: string;
   links?: HealthLink[];
