@@ -1,9 +1,5 @@
 "use client";
 
-// Resume — download only (no embedded viewer). The PDF lives in the public
-// `resumes` bucket; `site_settings.resume` stores its object path, so the same
-// row resolves against the local stack and the cloud project. `?download=`
-// makes the response an attachment.
 import { useStore } from "@/lib/store";
 import {
   resumeDownloadUrl,
