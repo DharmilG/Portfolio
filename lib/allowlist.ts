@@ -1,5 +1,3 @@
-// lib/allowlist.ts — every repo route must prove the repository is a visible
-// project row before spending a GitHub request (DOC/09 §0).
 import { supabase } from "@/lib/db";
 
 export type AllowlistedProject = {
