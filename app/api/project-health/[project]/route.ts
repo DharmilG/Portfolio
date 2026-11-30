@@ -1,6 +1,3 @@
-// GET /api/project-health/:project — live status for one project's configured
-// links. Every URL comes from site_settings, never from the request, and
-// lib/net validates each hop before it is fetched.
 import { NextResponse } from "next/server";
 import { checkLink, getProjectHealthConfig, isServicesMode } from "@/lib/project-health";
 
