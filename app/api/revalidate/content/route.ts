@@ -1,6 +1,3 @@
-// POST /api/revalidate/content — invalidate every cached public content group
-// after a Supabase Studio edit. Protected by REVALIDATE_SECRET; bypassing the
-// five-minute TTL makes content changes visible on the next request.
 import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 
