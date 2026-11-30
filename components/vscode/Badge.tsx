@@ -1,6 +1,3 @@
-// Badge — VS Code count badge, 2025-refresh style: 18px circle that grows
-// into a rounded row for 2+ digits. Layout-agnostic; callers position it
-// (e.g. as an absolute overlay on an activity item).
 export default function Badge({
   count,
   className = "",
