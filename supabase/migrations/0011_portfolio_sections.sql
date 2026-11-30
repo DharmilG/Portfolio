@@ -1,18 +1,11 @@
--- 0011_portfolio_sections: the real section set (About, Resume, Certificates,
--- Experience, Projects, Skills, Contact), the certificates table and the
--- resumes bucket. The tmp scratch folder leaves the workspace.
--- Source: DOC/04-data-model.md §1/§3
 
--- The slug list grew (resume, certificates) and lost the tmp scratch folder.
 alter table sections drop constraint if exists sections_slug_check;
 alter table sections add constraint sections_slug_check
   check (slug in ('about','resume','certificates','experience','projects','skills','contact'));
 
--- Move anything still parked in tmp before the folder disappears.
 update projects set folder_slug = 'projects' where folder_slug = 'tmp';
 delete from sections where slug = 'tmp';
 
--- ============ certificates (Resume + Certificates pages) ============
 create table if not exists certificates (
   id uuid primary key default gen_random_uuid(),
   title text not null,
@@ -34,7 +27,6 @@ alter table certificates enable row level security;
 create policy "public read certificates"
   on certificates for select to anon, authenticated using (visible = true);
 
--- ============ storage: resume PDFs ============
 insert into storage.buckets (id, name, public)
 values ('resumes', 'resumes', true)
 on conflict (id) do update set public = true;
