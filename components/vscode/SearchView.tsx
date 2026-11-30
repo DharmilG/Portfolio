@@ -1,9 +1,5 @@
 "use client";
 
-// SearchView — the Search pane (DOC/05 §10). Filters the loaded repo trees
-// and the tmp scratch files client-side (no GitHub request) and marks the
-// term inside the opened file (FileViewer highlights the occurrences).
-// VS Code-shaped: a search field on top, a result list below, a count line.
 import { useMemo, useRef, useState } from "react";
 import { fileIcon } from "@/lib/fileIcons";
 import { repoTreeKey, useStore } from "@/lib/store";
@@ -18,7 +14,6 @@ type SearchViewProps = {
   onOpenFile?: (path: string, sha?: string | null) => void;
 };
 
-// Split a name around every case-insensitive occurrence of the term.
 function segments(text: string, term: string): { text: string; hit: boolean }[] {
   if (!term) return [{ text, hit: false }];
   const lower = text.toLowerCase();
@@ -48,7 +43,6 @@ export default function SearchView({ onOpenFile }: SearchViewProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [local, setLocal] = useState(searchQuery);
 
-  // Every file the workbench already knows about (loaded trees + tmp).
   const files = useMemo<SearchFile[]>(() => {
     const out: SearchFile[] = [];
     for (const project of projects) {
@@ -74,7 +68,6 @@ export default function SearchView({ onOpenFile }: SearchViewProps) {
   }, [files, needle]);
 
   const open = (file: SearchFile) => {
-    // The term stays in the store, so the viewer marks its occurrences.
     setSearchQuery(needle);
     onOpenFile?.(file.path, file.sha);
     openTab({ kind: "code", path: file.path, sha: file.sha });
