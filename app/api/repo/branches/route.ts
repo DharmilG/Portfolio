@@ -1,7 +1,3 @@
-// GET /api/repo/branches?owner=X&repo=Y
-// Allowlist first, then two GitHub reads: the repository's default branch and
-// the branch list with head SHAs. The status-bar branch picker calls this the
-// first time a project is picked (DOC/09 §2b).
 import { NextRequest, NextResponse } from "next/server";
 import { assertAllowlisted } from "@/lib/allowlist";
 import { getOctokit, githubStatus } from "@/lib/github";
@@ -10,8 +6,6 @@ import { RepoQuery } from "@/lib/validators";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Branch lists are small in practice; the cap keeps one request from
-// fanning out over a fork-heavy repository.
 const PER_PAGE = 100;
 
 function error(status: number, message: string, stale = false) {
@@ -48,7 +42,6 @@ export async function GET(request: NextRequest) {
       octokit.repos.listBranches({ owner, repo, per_page: PER_PAGE }),
     ]);
 
-    // One extra page when the first one came back full.
     let all = branches.data;
     if (all.length === PER_PAGE) {
       const next = await octokit.repos.listBranches({
