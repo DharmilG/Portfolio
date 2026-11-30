@@ -1,11 +1,3 @@
-// Menu — shared dropdown/context menu box + items. Presentational only:
-// callers own triggers (click state, hover wrappers) and placement via className.
-// Densities reproduce today's two menu styles exactly ("menu": title-bar menus,
-// "compact": gear menu) — converge them only with explicit visual sign-off.
-// "tree" density = quick-pick tree rows (breadcrumb pickers): optional leading
-// icon (chevrons for folders, file glyphs for files), `depth` indent, `active`
-// current row (1px accent outline, VS Code focusBorder), truncated labels.
-// Plain menu/compact items render as before.
 import Codicon from "./Codicon";
 
 export type MenuItem =
