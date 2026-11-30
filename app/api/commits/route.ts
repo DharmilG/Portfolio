@@ -1,7 +1,3 @@
-// GET /api/commits?owner=X&repo=Y&branch=main&per_page=16&page=1
-// Allowlist first, then one paginated GitHub history read. `parents[]` rides
-// along so Source Control can draw its inline graph rail without a second
-// request; `hasMore` comes from GitHub's Link header (DOC/09 §4).
 import { NextRequest, NextResponse } from "next/server";
 import { assertAllowlisted } from "@/lib/allowlist";
 import { getOctokit, githubStatus } from "@/lib/github";
@@ -17,8 +13,6 @@ function error(status: number, message: string, stale = false) {
   );
 }
 
-// GitHub paginates with `Link: <...>; rel="next"`. Without the header (or on
-// a truncated page) fall back to "the page came back full".
 function hasNextPage(link: string | undefined, count: number, perPage: number) {
   if (link) return /rel="next"/.test(link);
   return count === perPage;
@@ -48,8 +42,6 @@ export async function GET(request: NextRequest) {
 
   const octokit = getOctokit();
   try {
-    // The client always sends a branch (the status-bar picker knows it);
-    // without one, ask GitHub for the repository's default branch.
     let branch = parsed.data.branch;
     if (!branch) {
       const repoInfo = await octokit.repos.get({ owner, repo });
@@ -91,7 +83,6 @@ export async function GET(request: NextRequest) {
     );
   } catch (cause) {
     const status = githubStatus(cause);
-    // 409 = empty repository (GitHub's answer for a repo without commits).
     if (status === 409) {
       return NextResponse.json(
         {
