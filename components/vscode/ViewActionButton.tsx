@@ -1,9 +1,5 @@
 "use client";
 
-// ViewActionButton — 28px square view action (Explorer root-row actions,
-// header overflow). Fixed construction: 16px glyph centered, control-radius
-// hover; label doubles as tooltip + aria-label. Clicks never bubble to a
-// parent row toggle. Tooltip box is the shared single definition.
 import Codicon from "./Codicon";
 import Tooltip from "./Tooltip";
 
