@@ -1,8 +1,8 @@
 // GET /api/project-health/:project — live status for one project's configured
-// services. Every URL comes from site_settings, never from the request, and
+// links. Every URL comes from site_settings, never from the request, and
 // lib/net validates each hop before it is fetched.
 import { NextResponse } from "next/server";
-import { checkService, getProjectHealthConfig } from "@/lib/project-health";
+import { checkLink, getProjectHealthConfig, isServicesMode } from "@/lib/project-health";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -22,16 +22,14 @@ export async function GET(
     );
   }
 
-  const services = await Promise.all(config.services.map(checkService));
-  const mode =
-    config.mode ?? (config.services.length > 1 ? "services" : "single");
+  const links = await Promise.all(config.links.map(checkLink));
   return NextResponse.json(
     {
       project,
       label: config.label ?? project,
-      mode,
+      mode: isServicesMode(config.links) ? "services" : "single",
       checkedAt: new Date().toISOString(),
-      services,
+      links,
     },
     { headers: NO_STORE },
   );

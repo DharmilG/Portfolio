@@ -1,10 +1,11 @@
 "use client";
 
-// ProjectHealth — reusable live status strip for any project. The endpoint
-// list lives in site_settings.project_health; this component only renders the
-// verdict returned by the server-side checker.
+// ProjectHealth — reusable live status surface for any project. The link list
+// lives in site_settings.project_health, so a database entry is enough to
+// render the right card UI: one link shows status only, several links show
+// named clickable links with their own live status.
 import { useCallback, useEffect, useState } from "react";
-import type { ServiceHealth } from "@/lib/project-health";
+import type { LinkHealth } from "@/lib/project-health";
 import Codicon from "./Codicon";
 
 type HealthResponse = {
@@ -12,24 +13,24 @@ type HealthResponse = {
   label: string;
   mode: "single" | "services";
   checkedAt: string;
-  services: ServiceHealth[];
+  links: LinkHealth[];
 };
 
 type ViewState = "loading" | "ready" | "none" | "error";
 
-const DOT: Record<ServiceHealth["status"], string> = {
+const DOT: Record<LinkHealth["status"], string> = {
   operational: "bg-[#4ade80]",
   down: "bg-[#f48771]",
   unconfigured: "bg-[#f48771]",
 };
 
-const LABEL: Record<ServiceHealth["status"], string> = {
+const LABEL: Record<LinkHealth["status"], string> = {
   operational: "Operational",
   down: "Non-operational",
   unconfigured: "Non-operational",
 };
 
-const TEXT: Record<ServiceHealth["status"], string> = {
+const TEXT: Record<LinkHealth["status"], string> = {
   operational: "text-[#4ade80]",
   down: "text-[#f48771]",
   unconfigured: "text-[#f48771]",
@@ -71,15 +72,27 @@ export default function ProjectHealth({ projectKey }: { projectKey: string }) {
   if (state === "loading" || !data) {
     return (
       <div className="mt-4 rounded-control border border-vscode-page-border bg-vscode-editor/50 px-3 py-2.5">
-        <span className="text-page-micro text-vscode-dim">Checking services…</span>
+        <span className="text-page-micro text-vscode-dim">Checking status…</span>
       </div>
     );
   }
 
-  const allOperational = data.services.every(
-    (service) => service.status === "operational",
+  const allOperational = data.links.every(
+    (link) => link.status === "operational",
   );
   const checkedAt = new Date(data.checkedAt).toLocaleTimeString();
+
+  const refreshButton = (
+    <button
+      type="button"
+      onClick={() => void load()}
+      aria-label="Refresh service status"
+      title="Refresh service status"
+      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-control text-vscode-dim transition-colors hover:bg-vscode-page-card-hover hover:text-vscode-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
+    >
+      <Codicon name="sync" size={12} />
+    </button>
+  );
 
   if (data.mode !== "services") {
     return (
@@ -99,15 +112,7 @@ export default function ProjectHealth({ projectKey }: { projectKey: string }) {
               {allOperational ? "Operational" : "Non-operational"}
             </span>
           </div>
-          <button
-            type="button"
-            onClick={() => void load()}
-            aria-label="Refresh service status"
-            title="Refresh service status"
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-control text-vscode-dim transition-colors hover:bg-vscode-page-card-hover hover:text-vscode-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
-          >
-            <Codicon name="sync" size={12} />
-          </button>
+          {refreshButton}
         </div>
         <p className="mt-2 text-page-micro text-vscode-dim">
           Live check · {checkedAt}
@@ -131,48 +136,38 @@ export default function ProjectHealth({ projectKey }: { projectKey: string }) {
               : "Some systems unavailable"}
           </span>
         </div>
-        <button
-          type="button"
-          onClick={() => void load()}
-          aria-label="Refresh service status"
-          title="Refresh service status"
-          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-control text-vscode-dim transition-colors hover:bg-vscode-page-card-hover hover:text-vscode-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
-        >
-          <Codicon name="sync" size={12} />
-        </button>
+        {refreshButton}
       </div>
 
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
-        {data.services.map((service) => (
+        {data.links.map((link) => (
           <span
-            key={service.name}
-            title={service.note}
+            key={link.name}
+            title={link.note}
             className="inline-flex items-center gap-1.5 text-page-micro text-vscode-dim"
           >
-            <span className={`h-1.5 w-1.5 rounded-full ${DOT[service.status]}`} />
-            {service.url ? (
+            <span className={`h-1.5 w-1.5 rounded-full ${DOT[link.status]}`} />
+            {link.url ? (
               <a
-                href={service.url}
+                href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={`Open ${service.name}`}
+                title={`Open ${link.name}`}
                 className="inline-flex items-center gap-1 transition-colors hover:text-vscode-quick-match hover:underline"
               >
-                <span>{service.name}</span>
+                <span>{link.name}</span>
                 <Codicon name="link-external" size={10} />
               </a>
             ) : (
-              <span>{service.name}</span>
+              <span>{link.name}</span>
             )}
-            <span className={TEXT[service.status]}>
-              {LABEL[service.status]}
-            </span>
+            <span className={TEXT[link.status]}>{LABEL[link.status]}</span>
           </span>
         ))}
       </div>
 
       <p className="mt-2 text-page-micro text-vscode-dim">
-        Live check · {new Date(data.checkedAt).toLocaleTimeString()}
+        Live check · {checkedAt}
       </p>
     </div>
   );

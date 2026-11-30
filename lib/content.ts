@@ -157,6 +157,18 @@ export async function getProjectsContent() {
     throw Object.assign(new Error("projects unavailable"), { status: 502 });
   }
 
+  const { data: healthSetting, error: healthError } = await supabase
+    .from("site_settings")
+    .select("value")
+    .eq("key", "project_health")
+    .maybeSingle();
+  if (healthError) {
+    throw Object.assign(new Error("project health unavailable"), { status: 502 });
+  }
+  const healthKeys = healthSetting?.value
+    ? Object.keys(healthSetting.value as Record<string, unknown>)
+    : [];
+
   const byRepo = new Map(
     (cache ?? []).map((row) => [row.repo_full_name as string, row]),
   );
@@ -196,7 +208,7 @@ export async function getProjectsContent() {
     };
   });
 
-  return { projects, groups: groups ?? [] };
+  return { projects, groups: groups ?? [], healthKeys };
 }
 
 // Public portfolio content changes rarely. These cached variants back the
@@ -215,7 +227,7 @@ export const getProjectsContentCached = unstable_cache(
   getProjectsContent,
   ["projects-content"],
   {
-    tags: ["projects-content", "projects", "github-cache"],
+    tags: ["projects-content", "projects", "github-cache", "site-settings"],
     revalidate: 300,
   },
 );

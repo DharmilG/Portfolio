@@ -4,19 +4,27 @@
 import { supabase } from "@/lib/db";
 import { fetchValidated, validatePublicUrl } from "@/lib/net";
 
-export type HealthService = {
+export type HealthLink = {
   name: string;
   url: string | null;
   note?: string;
 };
 
-export type HealthConfig = {
+// Supabase rows evolve faster than deployed bundles, so the stored config is
+// read through a compatible shape and normalized on every request.
+export type StoredHealthConfig = {
   label?: string;
+  links?: HealthLink[];
+  services?: HealthLink[];
   mode?: "single" | "services";
-  services: HealthService[];
 };
 
-export type ServiceHealth = {
+export type HealthConfig = {
+  label?: string;
+  links: HealthLink[];
+};
+
+export type LinkHealth = {
   name: string;
   url: string | null;
   status: "operational" | "down" | "unconfigured";
@@ -24,6 +32,20 @@ export type ServiceHealth = {
   latencyMs?: number;
   note?: string;
 };
+
+export function normalizeHealthConfig(
+  config: StoredHealthConfig,
+): HealthConfig {
+  const links = (config.links ?? config.services ?? []).filter(
+    (link): link is HealthLink =>
+      Boolean(link) && typeof link.name === "string",
+  );
+  return { label: config.label, links };
+}
+
+export function isServicesMode(links: HealthLink[]): boolean {
+  return links.length > 1;
+}
 
 export async function getProjectHealthConfig(
   projectKey: string,
@@ -35,25 +57,26 @@ export async function getProjectHealthConfig(
     .maybeSingle();
   if (error || !data?.value) return null;
 
-  const configs = data.value as Record<string, HealthConfig>;
-  return configs[projectKey] ?? null;
+  const configs = data.value as Record<string, StoredHealthConfig>;
+  const stored = configs[projectKey];
+  if (!stored) return null;
+
+  return normalizeHealthConfig(stored);
 }
 
-export async function checkService(
-  service: HealthService,
-): Promise<ServiceHealth> {
-  if (!service.url) {
+export async function checkLink(link: HealthLink): Promise<LinkHealth> {
+  if (!link.url) {
     return {
-      name: service.name,
+      name: link.name,
       url: null,
       status: "unconfigured",
-      note: service.note ?? "No health endpoint configured",
+      note: link.note ?? "No endpoint configured",
     };
   }
 
   const started = Date.now();
   try {
-    const url = await validatePublicUrl(service.url);
+    const url = await validatePublicUrl(link.url);
     const { response } = await fetchValidated(
       url,
       {
@@ -71,16 +94,16 @@ export async function checkService(
     if (response.body) await response.body.cancel().catch(() => {});
 
     return {
-      name: service.name,
-      url: service.url,
+      name: link.name,
+      url: link.url,
       status: operational ? "operational" : "down",
       httpStatus: response.status,
       latencyMs,
     };
   } catch (cause) {
     return {
-      name: service.name,
-      url: service.url,
+      name: link.name,
+      url: link.url,
       status: "down",
       latencyMs: Date.now() - started,
       note: cause instanceof Error ? cause.message : "Check failed",

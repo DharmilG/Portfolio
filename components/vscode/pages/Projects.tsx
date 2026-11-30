@@ -5,7 +5,7 @@
 // action row with README.md + View More. The GitHub icon stays as a direct
 // repository link; the live-preview icon appears only when the DB has a URL.
 // Repository code and file-tree browsing stay out of the public project flow.
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { BrandIcon } from "@/lib/iconThemes";
 import {
@@ -26,20 +26,14 @@ type DetailState = {
   view: ProjectDetailView;
 };
 
-const HEALTH_KEYS: Record<string, string> = {
-  "e-commerce-platform": "e-commerce-platform",
-  url_short: "url_short",
-  "Chat-app": "Chat-app",
-  querytohtml: "querytohtml",
-  "harmoniq-music": "harmoniq-music",
-};
-
 function ProjectCard({
   project,
   onOpen,
+  healthKey,
 }: {
   project: Project;
   onOpen: (project: Project, view: ProjectDetailView) => void;
+  healthKey?: string | null;
 }) {
   const title = project.title_override ?? project.repo_name;
   const description = project.description_override ?? project.description;
@@ -114,9 +108,7 @@ function ProjectCard({
         </div>
       ) : null}
 
-      {HEALTH_KEYS[project.repo_name] ? (
-        <ProjectHealth projectKey={HEALTH_KEYS[project.repo_name]} />
-      ) : null}
+      {healthKey ? <ProjectHealth projectKey={healthKey} /> : null}
 
       <div className="mt-auto pt-4">
         <div className="flex items-center gap-2 border-t border-vscode-border/40 pt-3">
@@ -151,6 +143,7 @@ function ProjectCard({
 type ProjectsInitial = {
   projects?: unknown;
   groups?: unknown;
+  healthKeys?: unknown;
 };
 
 export default function ProjectsPage({
@@ -170,6 +163,15 @@ export default function ProjectsPage({
       ? initialProjects.groups
       : storeGroups
   ) as ProjectGroup[];
+  const healthKeys = useMemo(
+    () =>
+      new Set(
+        Array.isArray(initialProjects?.healthKeys)
+          ? (initialProjects.healthKeys as string[])
+          : [],
+      ),
+    [initialProjects],
+  );
   const [detail, setDetail] = useState<DetailState | null>(null);
 
   const openDetail = (project: Project, view: ProjectDetailView) => {
@@ -217,6 +219,11 @@ export default function ProjectsPage({
                       key={project.id}
                       project={project}
                       onOpen={openDetail}
+                      healthKey={
+                        healthKeys.has(project.repo_name)
+                          ? project.repo_name
+                          : null
+                      }
                     />
                   ))}
                 </div>
@@ -234,6 +241,7 @@ export default function ProjectsPage({
                     key={project.id}
                     project={project}
                     onOpen={openDetail}
+                    healthKey={healthKeys.has(project.repo_name) ? project.repo_name : null}
                   />
                 ))}
             </div>
