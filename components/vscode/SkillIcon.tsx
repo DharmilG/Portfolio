@@ -1,5 +1,3 @@
-// components/vscode/SkillIcon.tsx — Authentic branded tech logos with semantic colors.
-// Maps technical skills from database/seed to official SVG logos from react-icons and Codicons.
 import type { ReactNode } from "react";
 import {
   SiGo,
@@ -41,7 +39,6 @@ export default function SkillIcon({
 }): ReactNode {
   const norm = name.toLowerCase().trim();
 
-  // Languages
   if (norm === "go" || norm.startsWith("go ") || norm === "go (golang)") {
     return <SiGo size={size} className="shrink-0 text-[#00add8]" aria-hidden="true" />;
   }
@@ -58,7 +55,6 @@ export default function SkillIcon({
     return <FaDatabase size={size} className="shrink-0 text-[#336791]" aria-hidden="true" />;
   }
 
-  // Frontend
   if (norm === "html" || norm === "html5") {
     return <SiHtml5 size={size} className="shrink-0 text-[#e34f26]" aria-hidden="true" />;
   }
@@ -75,7 +71,6 @@ export default function SkillIcon({
     return <SiTailwindcss size={size} className="shrink-0 text-[#06b6d4]" aria-hidden="true" />;
   }
 
-  // Backend
   if (norm === "node.js" || norm === "nodejs" || norm === "node") {
     return <SiNodedotjs size={size} className="shrink-0 text-[#5fa04e]" aria-hidden="true" />;
   }
@@ -107,7 +102,6 @@ export default function SkillIcon({
     return <Codicon name="sparkle" size={size} className="shrink-0 text-[#38bdf8]" />;
   }
 
-  // Databases
   if (norm === "postgresql" || norm === "postgres") {
     return <SiPostgresql size={size} className="shrink-0 text-[#336791]" aria-hidden="true" />;
   }
@@ -121,7 +115,6 @@ export default function SkillIcon({
     return <SiRedis size={size} className="shrink-0 text-[#dc382d]" aria-hidden="true" />;
   }
 
-  // Cloud & DevOps
   if (norm.includes("aws")) {
     return <FaAws size={size} className="shrink-0 text-[#ff9900]" aria-hidden="true" />;
   }
@@ -144,7 +137,6 @@ export default function SkillIcon({
     return <SiGithubactions size={size} className="shrink-0 text-[#2088ff]" aria-hidden="true" />;
   }
 
-  // Platforms
   if (norm.includes("odoo")) {
     return <SiOdoo size={size} className="shrink-0 text-[#714B67]" aria-hidden="true" />;
   }
@@ -158,7 +150,6 @@ export default function SkillIcon({
     return <Codicon name="table" size={size} className="shrink-0 text-[#38bdf8]" />;
   }
 
-  // Testing & QA
   if (norm === "qa" || norm === "quality assurance" || norm.includes("quality assurance")) {
     return <Codicon name="verified" size={size} className="shrink-0 text-[#4ade80]" />;
   }
@@ -178,7 +169,6 @@ export default function SkillIcon({
     return <Codicon name="broadcast" size={size} className="shrink-0 text-[#38bdf8]" />;
   }
 
-  // Data & ML
   if (norm === "rag" || norm.includes("rag")) {
     return <Codicon name="hubot" size={size} className="shrink-0 text-[#38bdf8]" />;
   }
@@ -204,7 +194,6 @@ export default function SkillIcon({
     return <Codicon name="server-process" size={size} className="shrink-0 text-[#3b82f6]" />;
   }
 
-  // Default fallback
   return <Codicon name="symbol-misc" size={size} className="shrink-0 text-vscode-dim" />;
 }
 
