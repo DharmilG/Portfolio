@@ -14,6 +14,7 @@ import {
   type ProjectGroup,
 } from "@/lib/store";
 import Codicon from "../Codicon";
+import ProjectHealth from "../ProjectHealth";
 import SkillIcon from "../SkillIcon";
 import ProjectDetail, {
   type ProjectDetailView,
@@ -35,7 +36,12 @@ function ProjectCard({
   const title = project.title_override ?? project.repo_name;
   const description = project.description_override ?? project.description;
   const repo = `${project.repo_owner}/${project.repo_name}`;
-  const githubUrl = `https://github.com/${repo}`;
+  const isOrgLink = Boolean(
+    project.preview_url?.startsWith("https://github.com/orgs/"),
+  );
+  const githubUrl = isOrgLink
+    ? project.preview_url!
+    : `https://github.com/${repo}`;
 
   return (
     <article className="group flex h-full flex-col rounded-control border border-vscode-page-border bg-vscode-page-card p-5 transition-colors hover:border-vscode-accent/50">
@@ -45,7 +51,7 @@ function ProjectCard({
             {title}
           </h3>
           <p className="truncate font-mono text-page-micro text-vscode-dim">
-            {project.repo_owner}/{project.repo_name}
+            {isOrgLink ? "E-Commerce-BDA · 16 repositories" : repo}
           </p>
         </div>
 
@@ -54,13 +60,17 @@ function ProjectCard({
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            title="View on GitHub"
-            aria-label={`View ${title} on GitHub`}
+            title={isOrgLink ? "View organization repositories" : "View on GitHub"}
+            aria-label={
+              isOrgLink
+                ? "View E-Commerce-BDA organization repositories"
+                : `View ${title} on GitHub`
+            }
             className="flex h-7 w-7 items-center justify-center rounded-control border border-vscode-page-border bg-vscode-page-chip text-vscode-dim transition-colors hover:border-vscode-accent/60 hover:text-white"
           >
             <BrandIcon name="github" size={14} />
           </a>
-          {project.preview_url ? (
+          {project.preview_url && !isOrgLink ? (
             <a
               href={project.preview_url}
               target="_blank"
@@ -94,6 +104,13 @@ function ProjectCard({
             </span>
           ))}
         </div>
+      ) : null}
+
+      {project.repo_name === "e-commerce-platform" ? (
+        <ProjectHealth projectKey="e-commerce-platform" />
+      ) : null}
+      {project.repo_name === "url_short" ? (
+        <ProjectHealth projectKey="url_short" />
       ) : null}
 
       <div className="mt-auto pt-4">
