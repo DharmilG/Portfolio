@@ -1,7 +1,3 @@
-// lib/fileIcons.ts — filename → codicon map, shared by Explorer / Tabs / breadcrumb / palette.
-// Pure module (no "use client"): safe to import anywhere, incl. server components.
-// Rules: exact basenames first (Dockerfile family, .env.* variants), then
-// lowercase extension lookup, then "file" fallback (never a missing glyph).
 
 export const FILE_ICONS: Record<string, string> = {
   md: "markdown",
