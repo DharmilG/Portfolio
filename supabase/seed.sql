@@ -1,6 +1,5 @@
 ﻿begin;
 
--- Sections
 insert into sections (slug, title, icon, orders, visible, type)
 values
   ('about', 'About', 'person', 10, true, 'static'),
@@ -20,7 +19,6 @@ on conflict (slug) do update set
   visible = excluded.visible,
   type = excluded.type;
 
--- Profile (About Hero + Contact)
 delete from profiles;
 insert into profiles (name, avatar_url, bio, location, website, data, about)
 values (
@@ -95,7 +93,6 @@ values (
   }$about$::jsonb
 );
 
--- Skills
 delete from skills;
 insert into skills (category, items, orders, visible)
 values
@@ -108,7 +105,6 @@ values
   ('Testing & QA', array['Functional testing','Integration testing','Manual testing','Bug reproduction and retesting','BLE/Wi-Fi device testing','React Native app testing']::text[], 70, true),
   ('Data & ML', array['Machine Learning','RAG','LightGBM','Classification','Pandas','Optuna','SHAP','Data processing']::text[], 80, true);
 
--- Experiences
 delete from experiences;
 insert into experiences (company, role, period, summary, highlights, tags, kind, url, location, orders, visible)
 values
@@ -281,7 +277,6 @@ set phases = $json$[
 ]$json$::jsonb
 where company = 'Opal Works' and kind = 'work';
 
--- Education
 delete from education;
 insert into education (institution, degree, field, location, period, score, summary, url, orders, visible)
 values
@@ -310,14 +305,12 @@ values
     true
   );
 
--- Social Links
 delete from social_links;
 insert into social_links (label, url, icon, orders, visible)
 values
   ('GitHub', 'https://github.com/DharmilG', 'github', 10, true),
   ('LinkedIn', 'https://www.linkedin.com/in/dharmil-gajjar-8545982a2/', 'globe', 20, true);
 
--- Project Groups: Composable E-commerce hidden in production (visible = false)
 insert into project_groups (slug, title, description, highlights, icon, orders, visible, featured)
 values (
   'e-commerce',
@@ -329,8 +322,7 @@ values (
   ]::text[],
   'package',
   5,
-  false, -- HIDDEN IN PRODUCTION
-  false
+  false,  false
 )
 on conflict (slug) do update set
   title = excluded.title,
@@ -341,7 +333,6 @@ on conflict (slug) do update set
   visible = excluded.visible,
   featured = excluded.featured;
 
--- Projects: Including Go-Commerce (Visible & Featured), Hiding Composable E-commerce
 insert into projects (
   repo_owner,
   repo_name,
@@ -410,8 +401,7 @@ values
     true,
     'projects',
     15,
-    true, -- VISIBLE & FEATURED
-    true,
+    true,    true,
     array['Go', 'PostgreSQL', 'Docker', 'REST API']::text[]
   ),
   (
@@ -536,7 +526,6 @@ values
     false,
     array['JavaScript', 'Node.js', 'HTML']::text[]
   ),
-  -- Composable E-Commerce Repos: Hidden in production
   (
     'E-Commerce-BDA',
     'storefront-frontend',
@@ -548,8 +537,7 @@ values
     true,
     'projects',
     101,
-    false, -- HIDDEN IN PRODUCTION
-    false,
+    false,    false,
     array['TypeScript', 'CSS', 'JavaScript']::text[]
   ),
   (
@@ -563,8 +551,7 @@ values
     true,
     'projects',
     102,
-    false, -- HIDDEN IN PRODUCTION
-    false,
+    false,    false,
     array[]::text[]
   )
 on conflict (repo_owner, repo_name) do update set
@@ -580,7 +567,6 @@ on conflict (repo_owner, repo_name) do update set
   featured = excluded.featured,
   tags = excluded.tags;
 
--- Site Settings
 insert into site_settings (key, value)
 values
   ('books', '{"sections":[{"category":"Distributed Systems & Systems Craft","books":[{"title":"Designing Data-Intensive Applications","coverUrl":"https://covers.openlibrary.org/b/isbn/9781449373320-L.jpg"},{"title":"Concurrency in Go","coverUrl":"https://covers.openlibrary.org/b/isbn/9781491941195-L.jpg"},{"title":"The Pragmatic Programmer","coverUrl":"https://covers.openlibrary.org/b/isbn/9780135957059-L.jpg"}]},{"category":"Architecture & Engineering Habits","books":[{"title":"Clean Code","coverUrl":"https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg"},{"title":"System Design Interview","coverUrl":"https://covers.openlibrary.org/b/isbn/9798664653403-L.jpg"},{"title":"Atomic Habits","coverUrl":"https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg"}]}]}'::jsonb),
