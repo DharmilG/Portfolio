@@ -1,4 +1,3 @@
--- 0015_resumes_bucket: public resumes bucket for PDF downloads
 insert into storage.buckets (id, name, public)
 values ('resumes', 'resumes', true)
 on conflict (id) do update set public = true;
