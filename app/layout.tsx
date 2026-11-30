@@ -18,7 +18,6 @@ const SITE_NAME = "Dharmil Gajjar";
 const SITE_DESCRIPTION =
   "Portfolio of Dharmil Gajjar — full-stack and backend engineer building with Go, Next.js, PostgreSQL and AWS. Projects, experience, skills and resume.";
 
-// Public GA4 measurement ID. No stream ID is required for gtag.js.
 const GA_MEASUREMENT_ID = "G-X3YG56P9SG";
 
 export const metadata: Metadata = {
@@ -141,8 +140,8 @@ export default function RootLayout({
       </head>
       <body className="bg-vscode-bg font-vscode-ui text-vscode-fg antialiased">
         <ThemeProvider>
-          {/* h-dvh: stable on mobile (URL bar) — the shell never exceeds the
-              viewport, panes own their scrolling (see globals.css). */}
+          {
+}
           <div className="flex h-dvh min-h-0 min-w-0 overflow-hidden">
             {children}
           </div>
