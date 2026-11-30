@@ -1,27 +1,11 @@
 "use client";
 
-// StatusBar — the Dark Modern band, flush below the workbench (DOC/05 §8).
-// Values from VS Code source: 22px tall, #181818 bg, #CCCCCC text, 1px top
-// #3C3C3B hairline, item hover #F1F1F133 + white text. Left: the selected
-// project + its branch (both are pickers — the VS Code status bar owns the
-// repository/branch quick picks), the branch label gains `*` for
-// working-tree changes (the saved-edits layer) and its icon flips to
-// git-branch-changes, then sync (`$(sync) 0↓ k↑` — k = local commits awaiting
-// push; icon-only at zero, exactly like core git) and problem counts. Right:
-// caret Ln/Col (live from the store, pushed by FileViewer), indentation,
-// encoding, EOL, the active file's language (file icon + name), and the
-// notification bell (dummy center: "Cache warmed 2h ago"). Editor items hide
-// when no code tab is open; the full toast stack lands with PV-UI-TOAST.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { fileIcon } from "@/lib/fileIcons";
 import { langLabelFor } from "@/lib/langs";
 import { dirtyCount, projectDescription, useStore, type BranchInfo } from "@/lib/store";
 import Codicon from "./Codicon";
 
-// One status-bar item: full height, real metrics (3px margins + 5px padding;
-// the first/last items drop the margins and use 8px padding), hover =
-// statusBarItem hover background + white text. Buttons are the clickable
-// items (project, branch, bell); the rest are read-only spans.
 function Item({
   edge = false,
   open = false,
@@ -52,7 +36,6 @@ function Item({
   return <span className={cls}>{children}</span>;
 }
 
-// Quick-pick row inside the status-bar popover.
 function PickRow({
   label,
   hint,
@@ -113,8 +96,6 @@ export default function StatusBar() {
   const pickerRef = useRef<HTMLSpanElement>(null);
   const loadingBranches = useRef(new Set<string>());
 
-  // Branches are fetched the first time a project is picked (2 GitHub reads);
-  // the list is cached in the store for the session.
   const loadBranches = async (repo: string) => {
     if (branchInfo[repo] || loadingBranches.current.has(repo)) return;
     const [owner, name] = repo.split("/");
@@ -131,25 +112,19 @@ export default function StatusBar() {
       };
       setBranchInfo(repo, data);
       setRepoMeta(repo, { description: data.description ?? null });
-      // Until the visitor picks one, the repository's default branch is the
-      // selected one.
       if (!branchByRepo[repo] && !treeBranch[repo]) {
         setBranch(repo, data.default_branch);
       }
     } catch {
-      // The picker shows its empty state; the tree still works.
     } finally {
       loadingBranches.current.delete(repo);
     }
   };
 
-  // The active project's branch list loads up front so the label and the
-  // picker are correct before the visitor clicks.
   useEffect(() => {
     if (activeRepo) void loadBranches(activeRepo);
   }, [activeRepo]);
 
-  // Click-away + Esc close (same pattern as the TitleBar menus).
   useEffect(() => {
     if (!bellOpen) return;
     const close = (e: MouseEvent) => {
