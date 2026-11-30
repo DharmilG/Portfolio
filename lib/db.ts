@@ -1,10 +1,5 @@
-// lib/db.ts — Supabase clients.
-// supabase: anon key, safe for client components (public SELECT only, see 0009_rls.sql).
-// supabaseAdmin: service role, SERVER-ONLY. Never import in client components.
 import { createClient } from "@supabase/supabase-js";
 
-// When running in Node.js server-side inside Docker, allow INTERNAL_SUPABASE_URL (e.g. http://host.docker.internal:54321).
-// Browser client components and Vercel production cleanly fall back to NEXT_PUBLIC_SUPABASE_URL.
 const rawUrl =
   (typeof window === "undefined" && process.env.INTERNAL_SUPABASE_URL) ||
   process.env.NEXT_PUBLIC_SUPABASE_URL;
