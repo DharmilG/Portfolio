@@ -1,29 +1,5 @@
 "use client";
 
-// BrowserPreview — the integrated browser pane for one browser tab (DOC/10 §4).
-// A web clone of the VS Code integrated browser (contrib/browserView): navbar =
-// nav toolbar (back/forward/reload) + URL container + actions toolbar. The URL
-// container doubles as the quick-input anchor — focusing it opens the picker
-// (Recents / History / Open Tabs groups, the group label collapsing into the
-// first row, right-aligned) and typing offers the primary action rows
-// ("{text} - Bing Search" and/or the go-to entry, order per the URL-vs-query
-// heuristic) plus history matches. VS Code saves page titles with history; a
-// clone cannot read cross-origin titles, so rows fall back to host + URL (the
-// same fallback the real Recents picker uses for untitled pages).
-// The two chat actions in the real actions toolbar (Add Element to Chat,
-// Comment on Elements) render disabled — no chat engine here — while the ⋯
-// menu carries the real actions (copy URL / open externally / reload / suspend
-// / clear history). Manual suspend unmounts the iframe to free the renderer;
-// the paused card mirrors browser-overlay-paused.
-//
-// Cross-origin walls (no title, no favicon, no page JS) are inherent to a web
-// clone. Framing refusals are not: before an iframe mounts, the pane asks
-// /api/embed-check for a verdict (session-cached per origin) and shows its own
-// blocked card instead of Chrome's error page. Mapped URLs (Google's igu=1
-// search, YouTube /embed/) skip the check — they are known embeddable — and
-// the card offers a read-only view through /api/embed for everything else.
-// Search rows use Bing: it sends no framing block, so results render in-frame.
-// See DOC/10 §4.
 import {
   useEffect,
   useMemo,
@@ -37,21 +13,16 @@ import Codicon from "./Codicon";
 import Menu, { type MenuItem } from "./Menu";
 import Tooltip from "./Tooltip";
 
-// Picker rows: primary actions + Recents/History/Open Tabs entries.
 type Row =
   | { kind: "goto"; label: string; url: string; header?: string }
   | { kind: "search"; label: string; url: string; header?: string }
   | { kind: "visit"; label: string; description: string; header?: string; url: string }
   | { kind: "tab"; label: string; header?: string; tabId: string };
 
-// Search rows use Bing: verified to render its SERP inside the pane (Google
-// and DuckDuckGo refuse framing; typed google.com URLs still map to Google's
-// embeddable igu=1 page).
 function searchUrl(text: string): string {
   return `https://www.bing.com/search?q=${encodeURIComponent(text)}`;
 }
 
-// Plain Enter (picker closed) behaves like the picker's first action row.
 function defaultRow(text: string): Row | null {
   const norm = normalizeBrowserUrl(text);
   if (norm) return { kind: "goto", label: text, url: norm };
@@ -60,8 +31,6 @@ function defaultRow(text: string): Row | null {
   return null;
 }
 
-// Framing verdicts from /api/embed-check, cached per origin for the session:
-// the headers rarely differ per path and the probe is a full round trip.
 type Verdict = { verdict: "allowed" | "blocked" | "unknown"; reason?: string };
 const VERDICT_TTL_MS = 10 * 60_000;
 const verdicts = new Map<string, Verdict & { at: number }>();
@@ -86,7 +55,6 @@ function writeVerdict(url: string, verdict: Verdict): void {
   try {
     verdicts.set(new URL(url).origin, { ...verdict, at: Date.now() });
   } catch {
-    // Unparseable URLs are never cached.
   }
 }
 
@@ -94,22 +62,15 @@ function forgetVerdict(url: string): void {
   try {
     verdicts.delete(new URL(url).origin);
   } catch {
-    // nothing to forget
   }
 }
 
-// Load pipeline for the pane: a new URL starts "checking"; "ready" lets the
-// iframe mount; "loaded" stops the fallback timer; "blocked" pins the card.
-// Every entry carries the URL it belongs to, so a stale verdict never leaks
-// into a freshly typed address.
 type LoadState =
   | { url: string; phase: "checking" }
   | { url: string; phase: "ready" }
   | { url: string; phase: "loaded" }
   | { url: string; phase: "blocked"; reason: string | null };
 
-// Toolbar action button: 28px square, 4px apart (actions-toolbar). Disabled
-// keeps the glyph at 40% and the default cursor (chat actions, no engine).
 function NavButton({
   icon,
   label,
@@ -165,26 +126,19 @@ export default function BrowserPreview({ tabId }: { tabId: string }) {
   const urlWrapRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // The address bar follows the instance URL (typing, back/forward, terminal).
   useEffect(() => {
     setValue(url);
   }, [url]);
 
-  // Iframe sources: known-embeddable mappings for the URL itself (address bar
-  // keeps what the user typed), otherwise the URL, or the read-only view.
   const mappedSrc = useMemo(() => (url ? resolveEmbedSrc(url) : ""), [url]);
   const isMapped = !!url && mappedSrc !== url;
   const proxyActive = !!proxy && proxy.url === url;
   const frameSrc = proxyActive && proxy ? proxy.src : mappedSrc;
 
-  // A stale proxy belongs to an old address.
   useEffect(() => {
     setProxy((current) => (current && current.url === url ? current : null));
   }, [url]);
 
-  // Pre-flight: mapped URLs mount straight away; everything else gets a
-  // session-cached verdict from /api/embed-check before the iframe may mount.
-  // A failed probe degrades to "ready" (best effort, 8s fallback still runs).
   useEffect(() => {
     if (!url || state?.suspended) {
       setLoad(null);
@@ -236,7 +190,6 @@ export default function BrowserPreview({ tabId }: { tabId: string }) {
     };
   }, [url, isMapped, state?.suspended, state?.reloadKey]);
 
-  // Fallback for frames that never fire load (allowed/unknown verdicts).
   const phase = url && !state?.suspended ? (load && load.url === url ? load.phase : "checking") : null;
   useEffect(() => {
     if (phase !== "ready") return;
@@ -250,7 +203,6 @@ export default function BrowserPreview({ tabId }: { tabId: string }) {
     return () => window.clearTimeout(timer);
   }, [phase, url, state?.reloadKey]);
 
-  // "Focus URL Input" (Ctrl+L / palette): focus + select + open the picker.
   useEffect(() => {
     if (!focusNonce) return;
     if (useStore.getState().activeTabId !== tabId) return;
@@ -259,18 +211,15 @@ export default function BrowserPreview({ tabId }: { tabId: string }) {
     setOpen(true);
   }, [focusNonce, tabId]);
 
-  // A fresh tab opens the picker ready for typing (VS Code does the same).
   useEffect(() => {
     const st = useStore.getState();
     if (st.activeTabId === tabId && !st.browser[tabId]?.url) {
       inputRef.current?.focus();
       setOpen(true);
     }
-    // Mount-only: keep-alive tabs keep whatever state they had.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Click-away closes the picker (rows keep focus via mousedown preventDefault).
   useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => {
@@ -296,7 +245,6 @@ export default function BrowserPreview({ tabId }: { tabId: string }) {
     };
   }, [menuOpen]);
 
-  // Explicit reloads drop the cached verdict so the probe runs again.
   const reload = () => {
     forgetVerdict(url);
     useStore.getState().reloadBrowser(tabId);
@@ -318,7 +266,6 @@ export default function BrowserPreview({ tabId }: { tabId: string }) {
         label: `${q} - Bing Search`,
         url: searchUrl(q),
       };
-      // URL-like input: navigation first, search fallback. Query: search only.
       if (norm) out.push({ kind: "goto", label: q, url: norm });
       out.push(search);
       const needle = q.toLowerCase();
@@ -335,8 +282,6 @@ export default function BrowserPreview({ tabId }: { tabId: string }) {
           }),
         );
     } else {
-      // Empty input: the three most recent explicit navigations (Recents),
-      // then the other open browser tabs (Open Tabs).
       history.slice(0, 3).forEach((u, i) =>
         out.push({
           kind: "visit",
@@ -370,8 +315,6 @@ export default function BrowserPreview({ tabId }: { tabId: string }) {
       return;
     }
     if (row.kind === "search") {
-      // Bing renders in-frame, so search results load like any other page.
-      // They open here while the tab is still empty, else in a new tab.
       if (st.browser[tabId]?.url) st.openBrowser(row.url);
       else st.navigateBrowser(tabId, row.url);
       return;
@@ -402,7 +345,6 @@ export default function BrowserPreview({ tabId }: { tabId: string }) {
       return;
     }
     if (e.key === "Escape") {
-      // First Escape closes the picker, a second one leaves the field.
       if (open) setOpen(false);
       else inputRef.current?.blur();
     }
@@ -444,7 +386,7 @@ export default function BrowserPreview({ tabId }: { tabId: string }) {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-vscode-editor">
-      {/* Navbar — 6/8/3 insets, 8px gaps, 4px inside each toolbar */}
+      {}
       <div className="flex shrink-0 items-center gap-2 px-2 pb-[3px] pt-[6px]">
         <div className="flex shrink-0 items-center gap-1">
           <NavButton
@@ -467,7 +409,7 @@ export default function BrowserPreview({ tabId }: { tabId: string }) {
           />
         </div>
 
-        {/* URL container — the picker anchors to it (overlay below) */}
+        {}
         <div ref={urlWrapRef} className="relative min-w-0 flex-1">
           <div
             className={`flex h-[26px] items-center rounded-quick-input border bg-vscode-quick-input-bg px-[6px] ${
@@ -570,7 +512,7 @@ export default function BrowserPreview({ tabId }: { tabId: string }) {
         </div>
       </div>
 
-      {/* Content — inset card; the iframe holds the page (or a state card) */}
+      {}
       <div className="relative min-h-0 flex-1 px-2 pb-2">
         <div className="flex h-full w-full flex-col overflow-hidden rounded-[4px] bg-vscode-editor">
           {proxyActive ? (
