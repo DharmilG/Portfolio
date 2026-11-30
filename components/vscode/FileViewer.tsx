@@ -1,19 +1,5 @@
 "use client";
 
-// FileViewer — editor viewport for code tabs (DOC/05 §6, skill shiki-readonly).
-// Seamless single surface (no read/edit modes): the Shiki-highlighted layer
-// (fine-grained core bundle + JS regex engine — no wasm/bundler config; theme
-// dark-plus) with a sticky 48px number gutter sits below a transparent-text
-// textarea that owns all input — colors stay while typing and the native
-// caret lands exactly where you click. The active line (caret line) gets
-// --color-vscode-line-highlight and its gutter number brightens; the caret
-// (line+col) is pushed to the store for the StatusBar. Keystrokes land in
-// the store as an unsaved buffer (drafts[path] — the tab dot shows live);
-// Ctrl+S promotes the buffer into the saved-edits layer (M badge).
-// Edits stay local (09 §8). Content: drafts[path] ?? edits[path] ??
-// tmpFs[path] ?? repo blob loaded lazily from /api/repo/blob.
-// Markdown opens in preview and toggles to this source surface in the same tab
-// (Ctrl+Shift+V / the tab action); there is no split preview group.
 import dynamic from "next/dynamic";
 import {
   useEffect,
@@ -40,12 +26,8 @@ const MarkdownPreview = dynamic(() => import("./MarkdownPreview"), {
   ),
 });
 
-// Immutable blob content keyed by GitHub SHA. Session-only, like tab buffers;
-// switching tabs does not refetch a file the visitor already opened.
 const repoBlobCache = new Map<string, string>();
 
-// Tokenized output keyed by path + theme + content hash. Worker results are
-// reused when switching back to a tab that was already highlighted.
 const tokenCache = new Map<string, WorkerTokens>();
 
 let requestId = 0;
@@ -65,14 +47,10 @@ type RepoBlob = {
   error?: string;
 };
 
-// The worker converts Shiki's CSS-style keys already; the cast just satisfies
-// React's CSSProperties type without calling Shiki on the main thread.
 function tokenStyle(style: WorkerTokenStyle): CSSProperties {
   return style as CSSProperties;
 }
 
-// Split a token's text around the search term so the occurrences can be
-// marked (VS Code's find-match highlight).
 function markSegments(
   text: string,
   term: string,
@@ -137,7 +115,6 @@ export default function FileViewer() {
         workerRef.current = null;
       };
     } catch {
-      // Worker unavailable: the editor still shows plain text.
       return;
     }
   }, []);
@@ -152,13 +129,10 @@ export default function FileViewer() {
     path !== null && isMarkdownPath(path) && mdViewMode === "preview";
   const [loaded, setLoaded] = useState<RepoBlob | null>(null);
 
-  // Switching tabs resets the caret (active-line highlight + StatusBar Ln/Col).
   useEffect(() => {
     setCaret(0, 0);
   }, [path, setCaret]);
 
-  // Repo files open from the Explorer with the blob SHA from /api/repo/tree.
-  // Fetch lazily; tmp files never hit this route.
   useEffect(() => {
     if (!path || !path.startsWith("Projects/") || !sha) {
       setLoaded(null);
@@ -177,8 +151,6 @@ export default function FileViewer() {
     const owner = parts[1];
     const repo = parts[2];
     const rel = parts.slice(3).join("/");
-    // The blob route verifies the SHA against the cached tree of this
-    // repository — it needs to know which branch the file came from.
     const state = useStore.getState();
     const repoKey = `${owner}/${repo}`;
     const branch = state.branchByRepo[repoKey] ?? state.treeBranch[repoKey];
@@ -217,8 +189,6 @@ export default function FileViewer() {
     return () => controller.abort();
   }, [path, sha]);
 
-  // Unsaved buffer first (it persists until Ctrl+S), then the saved-edits
-  // layer, then tmp scratch, then the immutable repo blob cache.
   const loadedForPath = loaded?.path === path ? loaded : null;
   const cached = loadedForPath?.error
     ? undefined
@@ -271,8 +241,6 @@ export default function FileViewer() {
   const plainLines =
     tokens === null && content !== undefined ? content.split("\n") : null;
 
-  // Caret (line + col) for the active-line highlight and the StatusBar —
-  // synced on caret moves (typing, clicks, arrows).
   const syncCaret = () => {
     const el = textareaRef.current;
     if (!el) return;
@@ -288,9 +256,6 @@ export default function FileViewer() {
     setCaret(line, pos - lineStart);
   };
 
-  // Ctrl+S promotes the buffer into the saved-edits layer. Keystrokes aimed
-  // at other fields (rename, menus) are left alone; a dialog (close
-  // confirmation) owns the keyboard while it is up.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (path === null) return;
@@ -310,9 +275,6 @@ export default function FileViewer() {
     return () => window.removeEventListener("keydown", onKey);
   }, [path, drafts, saveDraft]);
 
-  // Auto-grow the textarea to the content height; the floor (viewport minus
-  // the wrapper's py-2) keeps short files filling the editor (the outer box
-  // scrolls both stacked layers together).
   useEffect(() => {
     const el = textareaRef.current;
     if (!el || content === undefined) return;
@@ -387,8 +349,8 @@ export default function FileViewer() {
               </p>
             ) : (
               <div className="grid w-max min-w-full py-2 pr-4">
-                {/* Painted first; the transparent textarea below-in-DOM sits on
-                    top and owns pointer/keyboard input. */}
+                {
+}
                 <div
                   aria-hidden
                   className="pointer-events-none col-start-1 row-start-1 select-none"
