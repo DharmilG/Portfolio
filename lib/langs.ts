@@ -1,6 +1,3 @@
-// Language map — single source for the editor (shiki language ids) and the
-// chrome (StatusBar display labels). Keep the two in one place so they can
-// never disagree about a path.
 
 const LANG_BY_EXT: Record<string, string> = {
   ts: "ts",
@@ -24,7 +21,6 @@ const LANG_BY_EXT: Record<string, string> = {
   env: "dotenv",
 };
 
-// StatusBar display names (VS Code-style wording).
 const LABEL_BY_LANG: Record<string, string> = {
   ts: "TypeScript",
   tsx: "TypeScript React",
@@ -43,7 +39,6 @@ const LABEL_BY_LANG: Record<string, string> = {
   text: "Plain Text",
 };
 
-// shiki language id for a workspace path ("text" = plain/unhighlighted).
 export function langFor(path: string): string {
   const name = path.split("/").pop() ?? "";
   if (name.startsWith(".env")) return "dotenv";
@@ -52,12 +47,10 @@ export function langFor(path: string): string {
   return LANG_BY_EXT[name.slice(dot + 1).toLowerCase()] ?? "text";
 }
 
-// Human label for the StatusBar (never empty).
 export function langLabelFor(path: string): string {
   return LABEL_BY_LANG[langFor(path)] ?? "Plain Text";
 }
 
-// Markdown-family source files open in preview mode (DOC/10 §5).
 export function isMarkdownPath(path: string): boolean {
   const name = path.split("/").pop() ?? "";
   const dot = name.lastIndexOf(".");
