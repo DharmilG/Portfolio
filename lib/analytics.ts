@@ -1,6 +1,3 @@
-// lib/analytics.ts — typed, production-only wrapper for portfolio events.
-// Sends the same non-identifying payload to Vercel Web Analytics and GA4.
-// Never pass names, emails, search text, file contents, or form values here.
 import { sendGAEvent } from "@next/third-parties/google";
 import { track } from "@vercel/analytics";
 
@@ -33,12 +30,10 @@ export function trackEvent(
   try {
     track(event, clean);
   } catch {
-    // Analytics must never break the UI.
   }
 
   try {
     sendGAEvent("event", event, clean);
   } catch {
-    // GA4 may not be initialized yet; drop the event silently.
   }
 }
