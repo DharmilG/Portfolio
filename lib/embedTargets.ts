@@ -1,15 +1,3 @@
-// Embeddable URL mappings for the integrated browser (DOC/10 §4).
-//
-// A web page cannot force a site that refuses framing into an iframe, but
-// some sites publish dedicated embeddable entry points. The pane rewrites
-// the iframe `src` only — the address bar keeps the URL the user typed.
-// Everything unmapped falls through to /api/embed-check and, when refused,
-// the blocked card. Keep this table small and honest: a wrong mapping is
-// worse than the card.
-//
-// - Google serves its search UI without frame-busting headers when the
-//   `igu=1` parameter is present (the embed signal Google itself uses).
-// - YouTube's watch pages refuse framing; /embed/<id> is the player URL.
 const GOOGLE_HOST = /^(?:www\.)?google\.[a-z]{2,}(?:\.[a-z]{2,})?$/i;
 const YOUTUBE_HOSTS = new Set(["youtube.com", "www.youtube.com", "m.youtube.com"]);
 const VIDEO_ID = /^[\w-]{6,}$/;
@@ -20,8 +8,6 @@ function youtubeEmbed(id: string, start: string | null): string {
   return mapped.href;
 }
 
-// Returns the URL the iframe should load; the input itself when there is
-// no known embeddable variant.
 export function resolveEmbedSrc(raw: string): string {
   let url: URL;
   try {
@@ -38,7 +24,6 @@ export function resolveEmbedSrc(raw: string): string {
       return "https://www.google.com/search?igu=1";
     }
     if (url.pathname === "/search") {
-      // Keep q/tbm/udm/... intact; only add the embed flag.
       const mapped = new URL("https://www.google.com/search");
       url.searchParams.forEach((value, key) => {
         if (key !== "igu") mapped.searchParams.append(key, value);
