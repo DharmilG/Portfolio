@@ -11,7 +11,6 @@
 :root,
 [data-theme="dark"],
 .dark {
-  /* === Core Surfaces & Chrome (VS Code Dark Modern) === */
   --vscode-bg: #1e1e1e;
   --vscode-editor: #121314;
   --vscode-side: #181818;
@@ -23,18 +22,15 @@
   --vscode-statusbar: #181818;
   --vscode-statusbar-hover: #f1f1f133;
 
-  /* === Typography & Hierarchy === */
   --vscode-fg: #cccccc;
   --vscode-fg-active: #ffffff;
   --vscode-dim: #858585;
   --vscode-muted: #9d9d9d;
   --vscode-emphasis: #bfbfbf;
 
-  /* === Brand Accent & Interactive States === */
   --vscode-accent: #0078d4;
   --vscode-accent-hover: #026ec1;
 
-  /* === Git, Status & Diagnostics === */
   --vscode-dot: #e2c08d;
   --vscode-modified: #e5ba7d;
   --vscode-added: #73c991;
@@ -43,7 +39,6 @@
   --vscode-gutter-added: #2ea043;
   --vscode-gutter-modified: #0078d4;
 
-  /* === Lists, Inputs, Command Center & Widgets === */
   --vscode-list-hover: #2a2d2e;
   --vscode-list-active: #04395e;
   --vscode-list-inactive: #37373d;
@@ -53,7 +48,6 @@
   --vscode-widget-bg: #252526;
   --vscode-widget-border: #454545;
 
-  /* === Quick Input / Command Palette === */
   --vscode-quick-bg: #222222;
   --vscode-quick-border: #313131;
   --vscode-quick-input-bg: #313131;
@@ -61,15 +55,11 @@
   --vscode-quick-placeholder: #989898;
   --vscode-quick-match: #2aaaff;
 
-  /* === Keybinding chips === */
   --vscode-keybinding-bg: #8080802b;
   --vscode-keybinding-border: #33333399;
   --vscode-keybinding-border-bottom: #44444499;
 
-  /* === Editor Selection, Line Highlight & Scrollbars === */
   --vscode-selection: #264f78;
-  /* Portfolio-wide text selection: the soft light blue from the single-page
-     sections, used by the global ::selection rule below. */
   --vscode-selection-soft: #add6ff;
   --vscode-selection-soft-fg: #0b1524;
   --vscode-line-highlight: #282828;
@@ -77,7 +67,6 @@
   --vscode-scroll: rgba(255, 255, 255, 0.22);
   --vscode-scroll-hover: rgba(255, 255, 255, 0.36);
 
-  /* === Badges & SCM === */
   --vscode-badge-bg: #0078d4;
   --vscode-badge-fg: #ffffff;
   --vscode-count-bg: #616161;
@@ -90,7 +79,6 @@
   --vscode-term-green: #23d18b;
   --vscode-term-blue: #3b8eea;
 
-  /* === Bottom Panel & Terminal === */
   --vscode-panel-bg: #181818;
   --vscode-panel-fg: #cccccc;
   --vscode-panel-tab-active: #cccccc;
@@ -101,17 +89,14 @@
   --vscode-terminal-cursor: #cccccc;
   --vscode-terminal-selection: #264f78;
 
-  /* === Activity Bar === */
   --vscode-activity-active-bg: #ffffff1a;
   --vscode-activity-hover-bg: #ffffff0d;
 
-  /* === Markdown preview === */
   --vscode-markdown-link: #4daafc;
   --vscode-markdown-code-bg: #1e1e1e;
   --vscode-markdown-inline-code-bg: #ffffff14;
   --vscode-markdown-quote-border: #3c3c3c;
 
-  /* === Portfolio pages (About, Resume, ...) === */
   --vscode-page-card: #1a1b1c;
   --vscode-page-card-hover: #202124;
   --vscode-page-border: #2f3133;
@@ -119,13 +104,11 @@
   --vscode-page-chip: #141516;
   --vscode-page-divider: #232323;
 
-  /* === Availability status badge === */
   --vscode-badge-avail-bg: rgba(6, 78, 59, 0.4);
   --vscode-badge-avail-border: rgba(6, 95, 70, 0.6);
   --vscode-badge-avail-fg: #34d399;
   --vscode-badge-avail-dot: #34d399;
 
-  /* === Filter pill active === */
   --vscode-filter-active-bg: rgba(0, 120, 212, 0.2);
   --vscode-filter-active-border: #0078d4;
   --vscode-filter-active-fg: #ffffff;
@@ -133,7 +116,6 @@
 
 [data-theme="light"],
 .light {
-  /* === Core Surfaces & Chrome (VS Code Light Modern) === */
   --vscode-bg: #f3f3f3;
   --vscode-editor: #ffffff;
   --vscode-side: #f8f8f8;
@@ -145,18 +127,15 @@
   --vscode-statusbar: #f8f8f8;
   --vscode-statusbar-hover: rgba(0, 0, 0, 0.06);
 
-  /* === Typography & Hierarchy (Light Modern) === */
   --vscode-fg: #000000;
   --vscode-fg-active: #000000;
   --vscode-dim: #555555;
   --vscode-muted: #333333;
   --vscode-emphasis: #000000;
 
-  /* === Brand Accent & Interactive States === */
   --vscode-accent: #0078d4;
   --vscode-accent-hover: #026ec1;
 
-  /* === Git, Status & Diagnostics === */
   --vscode-dot: #b8860b;
   --vscode-modified: #895503;
   --vscode-added: #2e8b57;
@@ -165,7 +144,6 @@
   --vscode-gutter-added: #2ea043;
   --vscode-gutter-modified: #0078d4;
 
-  /* === Lists, Inputs, Command Center & Widgets === */
   --vscode-list-hover: #e8e8e8;
   --vscode-list-active: #e8e8e8;
   --vscode-list-inactive: #f2f2f2;
@@ -175,7 +153,6 @@
   --vscode-widget-bg: #ffffff;
   --vscode-widget-border: #e5e5e5;
 
-  /* === Quick Input / Command Palette === */
   --vscode-quick-bg: #ffffff;
   --vscode-quick-border: #e5e5e5;
   --vscode-quick-input-bg: #ffffff;
@@ -183,12 +160,10 @@
   --vscode-quick-placeholder: #767676;
   --vscode-quick-match: #0078d4;
 
-  /* === Keybinding chips === */
   --vscode-keybinding-bg: #dddddd80;
   --vscode-keybinding-border: #cccccc99;
   --vscode-keybinding-border-bottom: #bbbbbb99;
 
-  /* === Editor Selection, Line Highlight & Scrollbars === */
   --vscode-selection: #add6ff;
   --vscode-selection-soft: #add6ff;
   --vscode-selection-soft-fg: #0b1524;
@@ -197,7 +172,6 @@
   --vscode-scroll: rgba(0, 0, 0, 0.2);
   --vscode-scroll-hover: rgba(0, 0, 0, 0.35);
 
-  /* === Badges & SCM === */
   --vscode-badge-bg: #0078d4;
   --vscode-badge-fg: #ffffff;
   --vscode-count-bg: #e5e5e5;
@@ -210,7 +184,6 @@
   --vscode-term-green: #00bc00;
   --vscode-term-blue: #0078d4;
 
-  /* === Bottom Panel & Terminal === */
   --vscode-panel-bg: #f8f8f8;
   --vscode-panel-fg: #000000;
   --vscode-panel-tab-active: #000000;
@@ -221,17 +194,14 @@
   --vscode-terminal-cursor: #000000;
   --vscode-terminal-selection: #add6ff;
 
-  /* === Activity Bar === */
   --vscode-activity-active-bg: rgba(0, 0, 0, 0.08);
   --vscode-activity-hover-bg: rgba(0, 0, 0, 0.04);
 
-  /* === Markdown preview === */
   --vscode-markdown-link: #0078d4;
   --vscode-markdown-code-bg: #f8f8f8;
   --vscode-markdown-inline-code-bg: rgba(0, 0, 0, 0.06);
   --vscode-markdown-quote-border: #cecece;
 
-  /* === Portfolio pages (About, Resume, ...) === */
   --vscode-page-card: #ffffff;
   --vscode-page-card-hover: #f7f7f7;
   --vscode-page-border: #e5e5e5;
@@ -239,20 +209,17 @@
   --vscode-page-chip: #f3f3f3;
   --vscode-page-divider: #e5e5e5;
 
-  /* === Availability status badge (Light) === */
   --vscode-badge-avail-bg: #ecfdf5;
   --vscode-badge-avail-border: #a7f3d0;
   --vscode-badge-avail-fg: #10b981;
   --vscode-badge-avail-dot: #10b981;
 
-  /* === Filter pill active (Light) === */
   --vscode-filter-active-bg: rgba(0, 120, 212, 0.1);
   --vscode-filter-active-border: #0078d4;
   --vscode-filter-active-fg: #0078d4;
 }
 
 @theme {
-  /* === Core Surfaces & Chrome === */
   --color-vscode-bg: var(--vscode-bg);
   --color-vscode-editor: var(--vscode-editor);
   --color-vscode-side: var(--vscode-side);
@@ -264,18 +231,15 @@
   --color-vscode-statusbar: var(--vscode-statusbar);
   --color-vscode-statusbar-hover: var(--vscode-statusbar-hover);
 
-  /* === Typography & Hierarchy === */
   --color-vscode-fg: var(--vscode-fg);
   --color-vscode-fg-active: var(--vscode-fg-active);
   --color-vscode-dim: var(--vscode-dim);
   --color-vscode-muted: var(--vscode-muted);
   --color-vscode-emphasis: var(--vscode-emphasis);
 
-  /* === Brand Accent & Interactive States === */
   --color-vscode-accent: var(--vscode-accent);
   --color-vscode-accent-hover: var(--vscode-accent-hover);
 
-  /* === Git, Status & Diagnostics === */
   --color-vscode-dot: var(--vscode-dot);
   --color-vscode-modified: var(--vscode-modified);
   --color-vscode-added: var(--vscode-added);
@@ -284,7 +248,6 @@
   --color-vscode-gutter-added: var(--vscode-gutter-added);
   --color-vscode-gutter-modified: var(--vscode-gutter-modified);
 
-  /* === Lists, Inputs, Command Center & Widgets === */
   --color-vscode-list-hover: var(--vscode-list-hover);
   --color-vscode-list-active: var(--vscode-list-active);
   --color-vscode-list-inactive: var(--vscode-list-inactive);
@@ -294,7 +257,6 @@
   --color-vscode-widget-bg: var(--vscode-widget-bg);
   --color-vscode-widget-border: var(--vscode-widget-border);
 
-  /* === Quick Input / Command Palette === */
   --color-vscode-quick-bg: var(--vscode-quick-bg);
   --color-vscode-quick-border: var(--vscode-quick-border);
   --color-vscode-quick-input-bg: var(--vscode-quick-input-bg);
@@ -302,12 +264,10 @@
   --color-vscode-quick-placeholder: var(--vscode-quick-placeholder);
   --color-vscode-quick-match: var(--vscode-quick-match);
 
-  /* === Keybinding chips === */
   --color-vscode-keybinding-bg: var(--vscode-keybinding-bg);
   --color-vscode-keybinding-border: var(--vscode-keybinding-border);
   --color-vscode-keybinding-border-bottom: var(--vscode-keybinding-border-bottom);
 
-  /* === Editor Selection, Line Highlight & Scrollbars === */
   --color-vscode-selection: var(--vscode-selection);
   --color-vscode-selection-soft: var(--vscode-selection-soft);
   --color-vscode-selection-soft-fg: var(--vscode-selection-soft-fg);
@@ -316,7 +276,6 @@
   --color-vscode-scroll: var(--vscode-scroll);
   --color-vscode-scroll-hover: var(--vscode-scroll-hover);
 
-  /* === Badges & SCM === */
   --color-vscode-badge-bg: var(--vscode-badge-bg);
   --color-vscode-badge-fg: var(--vscode-badge-fg);
   --color-vscode-count-bg: var(--vscode-count-bg);
@@ -329,7 +288,6 @@
   --color-vscode-term-green: var(--vscode-term-green);
   --color-vscode-term-blue: var(--vscode-term-blue);
 
-  /* === Bottom Panel & Terminal === */
   --color-vscode-panel-bg: var(--vscode-panel-bg);
   --color-vscode-panel-fg: var(--vscode-panel-fg);
   --color-vscode-panel-tab-active: var(--vscode-panel-tab-active);
@@ -340,17 +298,14 @@
   --color-vscode-terminal-cursor: var(--vscode-terminal-cursor);
   --color-vscode-terminal-selection: var(--vscode-terminal-selection);
 
-  /* === Activity Bar === */
   --color-vscode-activity-active-bg: var(--vscode-activity-active-bg);
   --color-vscode-activity-hover-bg: var(--vscode-activity-hover-bg);
 
-  /* === Markdown preview === */
   --color-vscode-markdown-link: var(--vscode-markdown-link);
   --color-vscode-markdown-code-bg: var(--vscode-markdown-code-bg);
   --color-vscode-markdown-inline-code-bg: var(--vscode-markdown-inline-code-bg);
   --color-vscode-markdown-quote-border: var(--vscode-markdown-quote-border);
 
-  /* === Portfolio pages === */
   --color-vscode-page-card: var(--vscode-page-card);
   --color-vscode-page-card-hover: var(--vscode-page-card-hover);
   --color-vscode-page-border: var(--vscode-page-border);
@@ -358,18 +313,15 @@
   --color-vscode-page-chip: var(--vscode-page-chip);
   --color-vscode-page-divider: var(--vscode-page-divider);
 
-  /* === Availability status badge === */
   --color-vscode-badge-avail-bg: var(--vscode-badge-avail-bg);
   --color-vscode-badge-avail-border: var(--vscode-badge-avail-border);
   --color-vscode-badge-avail-fg: var(--vscode-badge-avail-fg);
   --color-vscode-badge-avail-dot: var(--vscode-badge-avail-dot);
 
-  /* === Filter pill active === */
   --color-vscode-filter-active-bg: var(--vscode-filter-active-bg);
   --color-vscode-filter-active-border: var(--vscode-filter-active-border);
   --color-vscode-filter-active-fg: var(--vscode-filter-active-fg);
 
-  /* === Icon & Tech Identity Colors === */
   --color-icon-ts: #3178c6;
   --color-icon-js: #f7df1e;
   --color-icon-go: #00add8;
@@ -393,27 +345,19 @@
   --color-icon-previews: #38bdf8;
   --color-brand-linkedin: #0a66c2;
 
-  /* === Radii, Fonts & Elevation === */
   --radius-control: 5px;
   --radius-tab: 6px;
   --radius-section: 8px;
   --radius-quick: 12px;
-  /* quick-input widget (cornerRadius-xLarge) */
   --radius-quick-input: 6px;
-  /* quick-input field (cornerRadius-medium) */
   --radius-quick-row: 3px;
-  /* quick-input list rows */
   --radius-keybinding: 3px;
-  /* keybinding chips (keybindingLabel.css) */
   --radius-scm: 4px;
-  /* SCM editor + Commit button (scm.css / button.css) */
   --radius-scrollbar: 4px;
-  /* scrollbar thumb (rounded pill) */
   --font-vscode-ui: "Manrope", "Segoe WPC", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-vscode-code: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
   --font-vscode-term: "Fira Code", "Cascadia Code", Consolas, "Courier New", monospace;
 
-  /* === Portfolio page type scale (content only — workbench chrome stays 11–13px) === */
   --text-page-micro: 13px;
   --text-page-micro--line-height: 1.5;
   --text-page-meta: 14.5px;
@@ -433,14 +377,11 @@
     0 18px 52px -18px rgb(0 120 212 / 0.55);
 }
 
-/* Code editor + terminal font utilities (single source: the tokens above).
-   font-code = Cascadia Code for the editor/file preview; font-term = Fira Code. */
 @utility font-code {
   font-family: var(--font-vscode-code);
   font-size: 14px;
   line-height: 1.6;
   font-variant-ligatures: none;
-  /* metric parity between stacked editor layers */
 }
 
 @utility font-term {
@@ -449,10 +390,6 @@
   line-height: 1.5;
 }
 
-/* The workbench owns the viewport: only panes scroll (DOC/05). Without this,
-   the shell's min-content width turned narrow windows into document-level
-   h-scroll (which in turn stole 15px of height and produced a stray v-scroll),
-   and mobile browsers shrink-to-fit the enlarged layout. */
 html,
 body {
   height: 100%;
@@ -460,11 +397,6 @@ body {
   overscroll-behavior: none;
 }
 
-/* === Bottom Panel / xterm (DOC/10 §1) ===
-   Source-true VS Code terminal.css: 20px left gutter
-   (--vscode-spacing-size200), the scrollable element offsets by the same
-   amount so the scrollbar reaches the card edge, and the grid bottom-aligns
-   in the panel. FitAddon measures the session host, not `.xterm`. */
 .terminal-xterm .xterm {
   position: absolute;
   bottom: 0;
@@ -482,20 +414,11 @@ body {
   background-color: transparent !important;
 }
 
-/* === Portfolio-wide text selection ===
-   Every selectable surface uses the same soft light-blue selection that the
-   single-page sections use. The editor textarea opts back out of the
-   foreground color (its text is transparent above the Shiki layer). */
 ::selection {
   background-color: var(--color-vscode-selection-soft);
   color: var(--color-vscode-selection-soft-fg);
 }
 
-/* === Scrollbars (every scrollable surface) ===
-   VS Code-style: a slim, rounded, slightly transparent white thumb that is
-   invisible until the pointer is over the scroller, then fades in. The
-   track, the corner and the arrow buttons stay invisible; the thumb is a
-   pill (2px transparent border + padding-box clip) with the theme radius. */
 *::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -520,8 +443,6 @@ body {
   transition: background-color 120ms ease;
 }
 
-/* The thumb brightens under the pointer; the rule below (same specificity,
-   later) keeps the revealed color while the scroller is hovered. */
 *::-webkit-scrollbar-thumb:hover {
   background-color: var(--color-vscode-scroll-hover);
 }
@@ -530,9 +451,6 @@ body {
   background-color: var(--color-vscode-scroll);
 }
 
-/* Firefox has no webkit pseudo-elements: the same behaviour through the
-   standard properties. The guard keeps Chromium on the rules above (setting
-   scrollbar-color there would switch it to the native bar). */
 @supports not selector(::-webkit-scrollbar) {
   * {
     scrollbar-width: thin;
@@ -544,10 +462,6 @@ body {
   }
 }
 
-/* === Markdown preview (DOC/10 §5) ===
-   Scoped to .markdown-body so the workbench chrome is never affected. All
-   colors come from the Dark Modern tokens above; Mermaid colors are injected
-   from those same tokens by MermaidBlock. */
 .markdown-body {
   color: var(--color-vscode-fg);
   font-family: var(--font-vscode-ui);
@@ -816,7 +730,6 @@ body {
   margin: 0;
 }
 
-/* === Work in Progress Notification Animations === */
 @keyframes vscode-slide-in-right {
   from {
     transform: translateX(calc(100% + 32px));
