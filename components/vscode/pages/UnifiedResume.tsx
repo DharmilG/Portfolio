@@ -1,10 +1,5 @@
 "use client";
 
-// UnifiedResume — continuous single-page scroll resume canvas.
-// Integrates About, Resume, Experience, Education, Skills, Hackathons, and Contact
-// into one continuous-scroll editor surface (max-width: 860px, padding: 40px 36px 72px,
-// space-y-16 with subtle #232323 horizontal dividers).
-// Synchronizes scroll-spy with the Explorer sidebar and handles smooth cubic easing.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { BrandIcon } from "@/lib/iconThemes";
@@ -58,15 +53,12 @@ export default function UnifiedResume({
   const isProgrammaticScroll = useRef(false);
   const scrollCancelRef = useRef<(() => void) | null>(null);
 
-  // Contact copy states
   const [copiedKind, setCopiedKind] = useState<"email" | "phone" | null>(null);
 
-  // Resume data
   const resumeDownload = resumeDownloadUrl(content?.settings?.resume);
   const resumeHref = resumeUrl(content?.settings?.resume);
   const resumeSet = resumeSetting(content?.settings?.resume);
 
-  // Work experience
   const workExperiences = (content?.experiences ?? [])
     .filter((experience): experience is Experience => experience.kind === "work")
     .sort((a, b) => a.orders - b.orders);
@@ -80,12 +72,10 @@ export default function UnifiedResume({
   const availability = String(profileData.availability ?? "Open to full-stack / backend roles");
   const socials = content?.socials ?? [];
 
-  // Programmatic scroll handler to smoothly scroll to a section anchor
   const scrollToAnchor = (slug: string) => {
     const container = containerRef.current;
     if (!container) return;
 
-    // Cancel any active animation
     if (scrollCancelRef.current) scrollCancelRef.current();
 
     isProgrammaticScroll.current = true;
@@ -110,7 +100,6 @@ export default function UnifiedResume({
     const containerRect = container.getBoundingClientRect();
     const targetRect = targetEl.getBoundingClientRect();
     const currentRelativeTop = targetRect.top - containerRect.top;
-    // Keep 20px padding above the section heading so it remains comfortably in view
     const targetTop = Math.max(0, container.scrollTop + currentRelativeTop - 20);
 
     scrollCancelRef.current = smoothScrollTo(container, targetTop, 550, () => {
@@ -120,20 +109,17 @@ export default function UnifiedResume({
     });
   };
 
-  // Consume scrollTargetSection from external triggers (Explorer sidebar, etc.)
   useEffect(() => {
     if (scrollTargetSection) {
       scrollToAnchor(scrollTargetSection);
     }
   }, [scrollTargetSection]);
 
-  // Scroll-spy listener: calculates active section during manual user scrolling
   const handleScroll = () => {
     if (isProgrammaticScroll.current) return;
     const container = containerRef.current;
     if (!container) return;
 
-    // When scrolled to or very near the bottom of the scrollable container, lock to the last section
     const isAtBottom =
       container.scrollTop + container.clientHeight >= container.scrollHeight - 40;
 
@@ -187,11 +173,11 @@ export default function UnifiedResume({
       className="relative min-h-0 flex-1 overflow-y-auto bg-vscode-editor selection:bg-vscode-quick-match/30"
     >
       <div className="mx-auto w-full max-w-[860px] px-6 py-10 pb-20 sm:px-9 space-y-16">
-        {/* ================================================================= */}
-        {/* 1. ABOUT SECTION                                                  */}
-        {/* ================================================================= */}
+        {}
+        {}
+        {}
         <section id="sec-about" className="scroll-mt-6 space-y-6">
-          {/* Section Header */}
+          {}
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-vscode-activity-active-bg text-[#38bdf8]">
@@ -210,7 +196,7 @@ export default function UnifiedResume({
             ) : null}
           </div>
 
-          {/* Profile Hero Card */}
+          {}
           <div className="rounded-control border border-vscode-page-border bg-vscode-page-card p-6 shadow-sm sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex items-center gap-4">
@@ -252,7 +238,7 @@ export default function UnifiedResume({
               </div>
             </div>
 
-            {/* Narrative Story / Intro in 2 paragraphs */}
+            {}
             <div className="mt-6 space-y-4 border-t border-vscode-border/50 pt-5 text-page-body leading-relaxed text-vscode-fg">
               <p>
                 I am Dharmil Gajjar, a final year ICT student at Adani University
@@ -272,7 +258,7 @@ export default function UnifiedResume({
             </div>
           </div>
 
-          {/* 4 Quick Navigation Cards */}
+          {}
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             <button
               type="button"
@@ -372,12 +358,12 @@ export default function UnifiedResume({
           </div>
         </section>
 
-        {/* Subtle Horizontal Divider */}
+        {}
         <div className="h-px w-full bg-vscode-page-divider" />
 
-        {/* ================================================================= */}
-        {/* 2. EXPERIENCE SECTION                                             */}
-        {/* ================================================================= */}
+        {}
+        {}
+        {}
         <section id="sec-experience" className="scroll-mt-6 space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-vscode-activity-active-bg text-[#60a5fa]">
@@ -395,12 +381,12 @@ export default function UnifiedResume({
           </div>
         </section>
 
-        {/* Subtle Horizontal Divider */}
+        {}
         <div className="h-px w-full bg-vscode-page-divider" />
 
-        {/* ================================================================= */}
-        {/* 3. EDUCATION SECTION                                              */}
-        {/* ================================================================= */}
+        {}
+        {}
+        {}
         <section id="sec-education" className="scroll-mt-6 space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-vscode-activity-active-bg text-[#c084fc]">
@@ -412,7 +398,7 @@ export default function UnifiedResume({
           </div>
 
           <div className="relative pl-8 sm:pl-10">
-            {/* Vertical timeline track */}
+            {}
             <div
               aria-hidden
               className="absolute left-[5px] sm:left-[7px] top-6 bottom-6 w-[2px] bg-vscode-border"
@@ -420,13 +406,13 @@ export default function UnifiedResume({
             <div className="space-y-6">
               {education.map((row) => (
                 <div key={row.id} className="relative">
-                  {/* Circular blue timeline node */}
+                  {}
                   <span
                     aria-hidden
                     className="absolute -left-[33px] sm:-left-[39px] top-6 h-3 w-3 rounded-full border-2 border-vscode-accent bg-vscode-editor ring-4 ring-vscode-editor"
                   />
 
-                  {/* Education Card */}
+                  {}
                   <div className="rounded-control border border-vscode-page-border bg-vscode-page-card p-5 sm:p-6 transition-colors hover:border-vscode-accent/40">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <div className="flex flex-wrap items-baseline gap-2">
@@ -474,12 +460,12 @@ export default function UnifiedResume({
           </div>
         </section>
 
-        {/* Subtle Horizontal Divider */}
+        {}
         <div className="h-px w-full bg-vscode-page-divider" />
 
-        {/* ================================================================= */}
-        {/* 4. SKILLS SECTION                                                 */}
-        {/* ================================================================= */}
+        {}
+        {}
+        {}
         <section id="sec-skills" className="scroll-mt-6 space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-vscode-activity-active-bg text-[#4ade80]">
@@ -521,12 +507,12 @@ export default function UnifiedResume({
           </div>
         </section>
 
-        {/* Subtle Horizontal Divider */}
+        {}
         <div className="h-px w-full bg-vscode-page-divider" />
 
-        {/* ================================================================= */}
-        {/* 5. HACKATHONS SECTION                                             */}
-        {/* ================================================================= */}
+        {}
+        {}
+        {}
         <section id="sec-hackathons" className="scroll-mt-6 space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-vscode-activity-active-bg text-[#fb923c]">
@@ -622,12 +608,12 @@ export default function UnifiedResume({
           </div>
         </section>
 
-        {/* Subtle Horizontal Divider */}
+        {}
         <div className="h-px w-full bg-vscode-page-divider" />
 
-        {/* ================================================================= */}
-        {/* 6. CONTACT SECTION                                                */}
-        {/* ================================================================= */}
+        {}
+        {}
+        {}
         <section id="sec-contact" className="scroll-mt-6 space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-vscode-activity-active-bg text-[#facc15]">
@@ -639,7 +625,7 @@ export default function UnifiedResume({
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            {/* Email & Phone Card */}
+            {}
             <div className="rounded-control border border-vscode-page-border bg-vscode-page-card p-5">
               <div className="text-page-micro font-medium text-vscode-dim">Email</div>
               {email ? (
@@ -702,7 +688,7 @@ export default function UnifiedResume({
               ) : null}
             </div>
 
-            {/* Elsewhere Links Card */}
+            {}
             <div className="rounded-control border border-vscode-page-border bg-vscode-page-card p-5">
               <div className="text-page-micro font-medium text-vscode-dim">Elsewhere</div>
               <div className="mt-3 space-y-2">
@@ -754,7 +740,7 @@ export default function UnifiedResume({
             </div>
           </div>
 
-          {/* Low-Contrast Developer Tools Hint */}
+          {}
           <div className="border-t border-vscode-border/40 pt-5 text-center">
             <p className="font-mono text-page-micro text-vscode-dim leading-relaxed">
               Prefer developer tools? You can optionally toggle the integrated terminal (
