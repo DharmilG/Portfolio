@@ -1,7 +1,5 @@
 "use client";
 
-// About — visual profile hero, core capability pillars, and quick navigation.
-// Exclusively consumes global font tokens (--text-page-*).
 import { resumeDownloadUrl, resumeUrl } from "@/lib/resume";
 import { useStore } from "@/lib/store";
 import Codicon from "../Codicon";
@@ -59,12 +57,12 @@ export default function AboutPage() {
       }
     >
       <div className="space-y-6">
-        {/* 1. Profile Hero Card */}
+        {}
         <section
           aria-label="Profile overview"
           className="rounded-control border border-vscode-page-border bg-vscode-page-card p-6 shadow-sm sm:p-7"
         >
-          {/* Header: Avatar, Name, Location & Quick Action Buttons */}
+          {}
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full bg-vscode-accent text-page-lead font-bold tracking-tight text-white shadow-sm">
@@ -102,7 +100,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Narrative Story / Intro in 2 paragraphs */}
+          {}
           <div className="mt-6 space-y-4 border-t border-vscode-border/50 pt-5 text-page-body leading-relaxed text-vscode-fg">
             <p>
               I am Dharmil Gajjar, a final year ICT student at Adani University
@@ -122,7 +120,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 2. 4 Quick Navigation Cards */}
+        {}
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           <button
             type="button"
