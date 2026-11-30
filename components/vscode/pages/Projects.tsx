@@ -31,6 +31,7 @@ const HEALTH_KEYS: Record<string, string> = {
   url_short: "url_short",
   "Chat-app": "Chat-app",
   querytohtml: "querytohtml",
+  "harmoniq-music": "harmoniq-music",
 };
 
 function ProjectCard({
