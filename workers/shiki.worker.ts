@@ -1,6 +1,3 @@
-/// <reference lib="webworker" />
-// Shiki highlighting runs here so tokenization never blocks React rendering or
-// typing in FileViewer. The highlighter is created once per worker lifetime.
 import { createHighlighterCore, getTokenStyleObject } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import darkPlus from "shiki/themes/dark-plus.mjs";
@@ -64,8 +61,6 @@ function plainLines(content: string): WorkerToken[][] {
 
 ctx.onmessage = async (event) => {
   const { id, content, lang, theme } = event.data;
-  // Plain text and unsupported grammar ids stay unhighlighted; that is a
-  // normal editor state, not a worker failure.
   if (lang === "text") {
     ctx.postMessage({ id, ok: true, fg: "", lines: plainLines(content) });
     return;
