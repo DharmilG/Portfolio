@@ -1,15 +1,5 @@
 "use client";
 
-// Breadcrumb — 22px path strip in the editor card, under the tab strip.
-// Crumbs follow the Explorer hierarchy (Projects/<owner>/<repo> collapses to
-// the repo row's label; tmp scratch mirrors its tree) with the same rename
-// keys. Clicking any crumb opens a quick-pick tree of that level's siblings
-// (VS Code: "dropdown with that level's siblings"): the clicked node
-// auto-expands in place, folder rows toggle like the Explorer (▸/▾ chevrons,
-// file glyphs — an icon on every row), the focused row carries the accent
-// outline. Picking a file opens it + the Explorer auto-reveals/selects it
-// (lib/store autoReveal). The file crumb's symbols picker waits for a symbol
-// provider (lands with/after FileViewer). See DOC/05 §6.
 import { Fragment, useEffect, useRef, useState } from "react";
 import { fileIcon } from "@/lib/fileIcons";
 import {
@@ -31,8 +21,7 @@ type BreadcrumbProps = {
 };
 
 type Crumb = {
-  key: string; // cumulative path — rename key + picker/drill key
-  label: string;
+  key: string;  label: string;
   file: boolean;
 };
 
@@ -43,7 +32,6 @@ type PickerItem = {
   icon?: string;
 };
 
-// Crumb list for a tab path — same rows/rename keys the Explorer renders.
 function crumbsFor(
   path: string,
   sections: Section[],
@@ -53,8 +41,6 @@ function crumbsFor(
   const parts = path.split("/");
   const crumbs: Crumb[] = [];
 
-  // Projects › <repo row> › …repo-relative segments (owner/repo collapse to
-  // the single repo node, exactly like the tree).
   if (parts[0] === "Projects" && parts.length >= 3) {
     const title =
       sections.find((s) => s.slug === "projects")?.title ?? "Projects";
@@ -87,7 +73,6 @@ function crumbsFor(
     return crumbs;
   }
 
-  // tmp scratch (local-only): tmp › [dir] › file.
   if (parts[0] === "tmp") {
     crumbs.push({ key: "tmp", label: "tmp", file: parts.length === 1 });
     for (let i = 1; i < parts.length; i++) {
@@ -101,7 +86,6 @@ function crumbsFor(
     return crumbs;
   }
 
-  // Generic: plain segments, the first resolved against section titles.
   for (let i = 0; i < parts.length; i++) {
     const key = parts.slice(0, i + 1).join("/");
     const title =
@@ -115,9 +99,6 @@ function crumbsFor(
   return crumbs;
 }
 
-// One level of picker items for a browsing key — "" is the root level
-// (pinned tmp + sections, the same order the tree renders), dirs first.
-// null = nothing to pick (empty folder / no client tree) → click is a no-op.
 function childrenOf(
   path: string,
   sections: Section[],
@@ -155,7 +136,6 @@ function childrenOf(
     });
   }
 
-  // tmp scratch: straight from tmpFs (same rows as the tree).
   if (path === "tmp" || path.startsWith("tmp/")) {
     const prefix = path === "tmp" ? "tmp/" : `${path}/`;
     const rels = Object.keys(tmpFs)
@@ -184,7 +164,6 @@ function childrenOf(
     return items.length > 0 ? items : null;
   }
 
-  // Repo tree: children = next path segment under the crumb's path.
   if (path.startsWith("Projects/")) {
     const parts = path.split("/");
     if (parts.length < 3) return null;
@@ -232,8 +211,6 @@ function childrenOf(
 
 type PickerRow = PickerItem & { depth: number };
 
-// Flatten the browsed level into tree rows — expanded folders inline their
-// children right below (Explorer-style); depth drives the row indent.
 function rowsFor(
   level: string,
   expanded: Record<string, boolean>,
@@ -309,8 +286,6 @@ export default function Breadcrumb({ onOpenFile, initialPage }: BreadcrumbProps)
   const setScrollTargetSection = useStore((s) => s.setScrollTargetSection);
   const selectPath = useStore((s) => s.selectPath);
 
-  // Open picker: list = level browsed ("" = root), crumb anchors the dropdown,
-  // focus = outlined row, expanded = in-place open folders (tree rows).
   const [picker, setPicker] = useState<{
     crumb: string;
     list: string;
@@ -319,12 +294,10 @@ export default function Breadcrumb({ onOpenFile, initialPage }: BreadcrumbProps)
   } | null>(null);
   const stripRef = useRef<HTMLElement>(null);
 
-  // Tab switch swaps the path — any open picker's crumbs are gone.
   useEffect(() => {
     setPicker(null);
   }, [activeTabId]);
 
-  // Outside-click + Escape close — same pattern as the TitleBar menus.
   useEffect(() => {
     if (!picker) return;
     const close = (e: MouseEvent) => {
@@ -341,7 +314,6 @@ export default function Breadcrumb({ onOpenFile, initialPage }: BreadcrumbProps)
     };
   }, [picker]);
 
-  // Bring the focused row into view when a picker opens (deep repo files).
   useEffect(() => {
     stripRef.current
       ?.querySelector("[data-active]")
@@ -349,7 +321,6 @@ export default function Breadcrumb({ onOpenFile, initialPage }: BreadcrumbProps)
   }, [picker?.crumb]);
 
   const tab = tabs.find((t) => t.id === activeTabId);
-  // Browser tabs hold URLs (previews) — no crumb surface for those.
   if (!tab || tab.kind === "browser") return null;
 
   const UNIFIED_TITLES: Record<string, string> = {
@@ -409,7 +380,6 @@ export default function Breadcrumb({ onOpenFile, initialPage }: BreadcrumbProps)
       return;
     }
 
-    // No children (empty folder / non-tree section) = no-op, like VS Code.
     if (
       !childrenOf(
         list,
@@ -424,7 +394,6 @@ export default function Breadcrumb({ onOpenFile, initialPage }: BreadcrumbProps)
     ) {
       return;
     }
-    // The clicked node becomes the focused row and auto-expands (folder).
     const expandable =
       childrenOf(
         crumbKey,
@@ -455,8 +424,6 @@ export default function Breadcrumb({ onOpenFile, initialPage }: BreadcrumbProps)
     const row = rows.find((r) => r.key === id);
     if (!row) return;
     if (row.folder) {
-      // In-place expand/collapse like the Explorer; childless folders just
-      // take focus.
       const expandable =
         childrenOf(
           id,
