@@ -1,7 +1,3 @@
-// GET /api/cron/sync — nightly GitHub snapshot for every visible project
-// (DOC/09 §6). Protected by CRON_SECRET; Vercel calls it on the schedule in
-// vercel.json. It writes only server-side snapshots (github_cache + the
-// project's last_synced_at) — never anything a visitor typed (rule 03).
 import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/db";
@@ -12,7 +8,6 @@ import { filterTree, type GitTreeEntry } from "@/lib/vfs";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// github_cache rows live 48h (DOC/09 §0).
 const CACHE_TTL_HOURS = 48;
 
 function isReadme(path: string): boolean {
@@ -59,8 +54,6 @@ export async function GET(request: NextRequest) {
       const branch = repoInfo.data.default_branch || "main";
       const languages = await octokit.repos.listLanguages({ owner, repo });
 
-      // An empty repository (409) or a branch without files (404) is a valid
-      // snapshot with an empty tree.
       let entries: GitTreeEntry[] = [];
       let treeSha: string | null = null;
       try {
@@ -88,9 +81,7 @@ export async function GET(request: NextRequest) {
       } catch (cause) {
         const status = githubStatus(cause);
         if (status === 409) {
-          // Empty repository — nothing to snapshot.
         } else if (status === 404) {
-          // The branch may exist and simply hold no files.
           await octokit.repos.getBranch({ owner, repo, branch });
         } else {
           throw cause;
@@ -98,9 +89,6 @@ export async function GET(request: NextRequest) {
       }
       const filtered = filterTree(entries);
 
-      // The README is the description surface (DOC/05 §5). Prefer the
-      // shallowest README (root README.md wins) and ignore dependency folders
-      // via filterTree above.
       let readme: string | null = null;
       const readmeEntry = filtered.entries
         .filter((e) => e.type === "blob" && isReadme(e.path))
@@ -121,7 +109,6 @@ export async function GET(request: NextRequest) {
               Buffer.from(blob.data.content, "base64").toString("utf8"),
             ) || null;
         } catch {
-          // A missing README only costs the description.
         }
       }
 
@@ -134,7 +121,6 @@ export async function GET(request: NextRequest) {
         forks: repoInfo.data.forks_count ?? 0,
         language: repoInfo.data.language ?? null,
         languages: languages.data ?? {},
-        // Tags come from the repository languages.
         tags: Object.keys(languages.data ?? {}),
         default_branch: branch,
         homepage: repoInfo.data.homepage ?? null,
@@ -171,8 +157,6 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  // Nightly sync changes github_cache and project metadata; drop the cached
-  // server loaders so the next page/API request observes the new snapshot.
   if (synced.length > 0) {
     revalidateTag("github-cache", "max");
     revalidateTag("projects-content", "max");
