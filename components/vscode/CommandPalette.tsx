@@ -1,20 +1,5 @@
 "use client";
 
-// CommandPalette — Ctrl+P quick open / Ctrl+Shift+P / F1 commands (DOC/05 §9).
-// Real 2026 quick input (quickInput.css + quickInputController.ts): widget
-// min(62vw, 600px), top = 36px titlebar offset, aligned under the Command
-// Center pill (falls back to viewport center when the pill is hidden), radius 12px,
-// #222222 bg + 1px #313131 (widget.border); header pad 6/6/4/6; input 26px,
-// 6px radius, #313131/#3C3C3C (no focus ring); list cap min(40vh, 440px)
-// (= min(0.4×height, 20×22px)), rows 22px / 3px radius / 6+6 insets, icon
-// 16+6, rows ml 5px; focus row #04395E + white, hover #2A2D2E, matches bold
-// #2AAAFF, keybindingLabel chips; list pb 7px.
-// Lists: files = open tabs (tab order) then tmp scratch + loaded repo trees
-// A–Z; commands = lib/commands registry. `>` prefix switches mode (backspace
-// past it returns); ↑↓ wrap; Enter runs & closes; Esc / click-away close.
-// Shortcuts match quickAccess.ts: the same shortcut while open keeps the
-// palette (query selected, typing replaces); the other one switches mode and
-// preserves the query suffix. Destructive commands confirm via shared Modal.
 import {
   Fragment,
   useEffect,
@@ -38,7 +23,6 @@ type FileRow = {
   dir: string;
   open: boolean;
   score: number;
-  /** match indices into `path` (split into name/dir at render) */
   indices: number[];
 };
 
@@ -49,7 +33,6 @@ type CommandRow = {
   indices: number[];
 };
 
-// Portfolio pages (About, Resume, ...) open as `page` tabs.
 type PageRow = {
   kind: "page";
   slug: string;
@@ -61,8 +44,6 @@ type PageRow = {
 
 type Row = FileRow | CommandRow | PageRow;
 
-// Bold #2AAAFF (list.highlightForeground) on matched chars. Guard: indices
-// are computed on the lower-cased text — skip if a case fold changed length.
 function Highlight({ text, indices }: { text: string; indices: number[] }) {
   if (indices.length === 0 || text.toLowerCase().length !== text.length) {
     return <>{text}</>;
@@ -83,9 +64,6 @@ function Highlight({ text, indices }: { text: string; indices: number[] }) {
   );
 }
 
-// KeybindingLabel chips (keybindingLabel.css): 11px/10px keys, 3px radius,
-// 3px/5px padding, mx 2px, "+" separators; on the focused/hover row the chip
-// bg clears and the border becomes currentColor @30%.
 function Keybinding({ keys, selected }: { keys: string; selected: boolean }) {
   return (
     <span className="ml-2 mr-[8px] flex shrink-0 items-center text-[11px] leading-[10px]">
@@ -200,8 +178,6 @@ export default function CommandPalette() {
   const open = mode !== null;
   const query = (value.startsWith(">") ? value.slice(1) : value).trim();
 
-  // Fresh open: empty field (prefix only in commands mode). Mode switch while
-  // open: keep the query suffix, swap the prefix (quickAccess.ts rewrite).
   useEffect(() => {
     const wasOpen = prevMode.current !== null;
     prevMode.current = mode;
@@ -217,10 +193,6 @@ export default function CommandPalette() {
     inputRef.current?.focus();
   }, [mode]);
 
-  // The Command Center is not viewport-centered: its left menu group is wider
-  // than the right controls, so mx-auto shifts it right. Anchor the quick input
-  // to the pill's measured center so it opens directly beneath it; clamp to the
-  // viewport and fall back to center when the pill is hidden (<640px).
   useLayoutEffect(() => {
     if (!open) return;
     const box = boxRef.current;
@@ -239,8 +211,6 @@ export default function CommandPalette() {
       );
       box.style.left = `${Math.round(left)}px`;
       box.style.transform = "none";
-      // Tailwind v4's -translate-x-1/2 uses the standalone `translate`
-      // property, so `transform: none` alone leaves the -50% shift in place.
       box.style.setProperty("translate", "none");
     };
     place();
@@ -255,9 +225,6 @@ export default function CommandPalette() {
     };
   }, [open]);
 
-  // Global shortcuts (the palette owns its keys). Same shortcut while open:
-  // keep the palette, select the query (real adjustValueSelection). Other
-  // shortcut: switch mode (or open). Dialogs keep the keyboard to themselves.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (document.querySelector('[role="dialog"]')) return;
@@ -282,7 +249,6 @@ export default function CommandPalette() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Click-away closes (VS Code hides the quick input on outside mousedown).
   useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => {
@@ -307,8 +273,6 @@ export default function CommandPalette() {
         .filter((r): r is CommandRow => r !== null)
         .sort((a, b) => b.score - a.score);
     }
-    // Files: open tabs (tab order) + loaded repo trees. The portfolio pages
-    // ride along as their own rows; the local scratchpad stays hidden.
     const codeTabs = tabs.filter((t) => t.kind === "code");
     const tabOrder = new Map(codeTabs.map((t, i) => [t.path, i]));
     const paths = [
@@ -338,7 +302,6 @@ export default function CommandPalette() {
         },
       ];
     });
-    // The portfolio pages are workspace items too — they open as page tabs.
     const pageRows: PageRow[] = sections
       .filter(
         (section) =>
@@ -362,7 +325,6 @@ export default function CommandPalette() {
         ];
       });
     if (query === "") {
-      // Open tabs first (tab order), then everything else A–Z.
       return [
         ...scored.sort((a, b) => {
           const ao = tabOrder.get(a.path) ?? Number.POSITIVE_INFINITY;
@@ -380,12 +342,10 @@ export default function CommandPalette() {
     ];
   }, [open, mode, query, tabs, trees, projects, branchByRepo, treeBranch, sections]);
 
-  // Keep the selection in range (filters can shrink the list).
   useEffect(() => {
     if (index >= rows.length) setIndex(0);
   }, [index, rows.length]);
 
-  // Scroll the focused row into view (keyboard walk).
   useEffect(() => {
     if (rows.length === 0) return;
     const el = scrollerRef.current?.children[index] as HTMLElement | undefined;
