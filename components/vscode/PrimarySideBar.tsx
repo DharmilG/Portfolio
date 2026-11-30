@@ -1,8 +1,5 @@
 "use client";
 
-// PrimarySideBar — ActivityBar + SideBar fused into ONE rounded workbench
-// section (2026-10 refresh). The rail keeps its border-r as the internal
-// divider; there is no gutter between rail and pane. Forwards all props.
 import type { ComponentProps, ReactNode } from "react";
 import ActivityBar from "./ActivityBar";
 import Section from "./Section";
