@@ -1,25 +1,13 @@
-// lib/terminal/parser.ts — pure terminal command parser (DOC/10 §2-3).
-// Zero React/DOM/store/fetch imports: parse(input, ctx) -> output + effects;
-// the caller applies effects against the zustand store (and performs the one
-// async effect, CURL, through /api/proxy). ANSI SGR codes are part of the
-// output — xterm renders them with the Dark Modern ANSI palette.
-// Deviation from DOC/10: `cd` reports the new cwd and `curl`/`open --preview`
-// ride extra effect kinds; DOC/10 §2 is rewritten to as-built.
 import type { LocalCommit, RealCommit } from "../localGit";
 
 export type TerminalShell = "bash" | "pwsh";
 
 export type TerminalCtx = {
-  cwd: string; // display path: "~", "~/Projects/acme/site"
-  shell: TerminalShell;
-  vfs: string[]; // workspace-relative file paths (no "~")
-  dirs: string[]; // workspace-relative directory paths (no "~")
-  localEdits: Record<string, string>;
+  cwd: string;  shell: TerminalShell;
+  vfs: string[];  dirs: string[];  localEdits: Record<string, string>;
   localCommits: LocalCommit[];
   tmpFs: Record<string, string>;
-  cached?: Record<string, string>; // blob cache (backend milestone)
-  realCommits?: RealCommit[]; // /api/commits cache (backend milestone)
-  branch?: string;
+  cached?: Record<string, string>;  realCommits?: RealCommit[];  branch?: string;
 };
 
 export type Effect =
@@ -38,13 +26,8 @@ export type Effect =
 export type ParseResult = {
   output: string;
   effects: Effect[];
-  cwd?: string; // present when `cd` moved the session
-};
+  cwd?: string;};
 
-// ---------------------------------------------------------------------------
-// ANSI (Dark Modern terminal palette: ansiGreen #0DBC79, ansiBlue #2472C8,
-// brightBlue #3B8EEA, ansiRed #CD3131, brightRed #F14C4C, brightBlack #666666)
-// ---------------------------------------------------------------------------
 const ESC = "\x1b[";
 const RESET = `${ESC}0m`;
 
@@ -75,10 +58,6 @@ export function stripAnsi(s: string): string {
   return s.replace(/\x1b\[[0-9;]*m/g, "");
 }
 
-// ---------------------------------------------------------------------------
-// Paths — cwd is the display path with "~" for the workspace root; the store
-// and vfs use workspace-relative paths without it.
-// ---------------------------------------------------------------------------
 function normalizeParts(s: string): string {
   const out: string[] = [];
   for (const part of s.split("/")) {
@@ -165,10 +144,6 @@ function listEntries(ctx: TerminalCtx, dir: string): Entry[] {
   );
 }
 
-// ---------------------------------------------------------------------------
-// Prompt (DOC/10 §1): green user@portfolio, blue cwd, main* when dirty.
-// bash gets `$`, pwsh gets the `PS>` glyph.
-// ---------------------------------------------------------------------------
 export function renderPrompt(
   cwd: string,
   dirty: boolean,
@@ -181,9 +156,6 @@ export function renderPrompt(
   return `${user}:${dir}${flag}$ `;
 }
 
-// ---------------------------------------------------------------------------
-// Tab completion (DOC/10 §1): commands, then vfs + tmpFs paths.
-// ---------------------------------------------------------------------------
 export const TERMINAL_COMMANDS = [
   "help",
   "ls",
@@ -211,8 +183,6 @@ export const TERMINAL_COMMANDS = [
   "pull",
 ] as const;
 
-// `git <sub>` only accepts real git verbs (plus help); bare commands are the
-// documented convenience form.
 const GIT_SUBCOMMANDS = new Set([
   "help",
   "status",
@@ -255,7 +225,6 @@ export function complete(
     return { line, cursor: start + candidates[0].length };
   }
 
-  // Longest common prefix, like readline's first Tab.
   let prefix = candidates[0];
   for (const c of candidates) {
     while (prefix && !c.toLowerCase().startsWith(prefix.toLowerCase())) {
@@ -272,9 +241,6 @@ export function complete(
   return { line, cursor: start + (prefix.length > token.length ? prefix.length : token.length), listing };
 }
 
-// ---------------------------------------------------------------------------
-// Commands
-// ---------------------------------------------------------------------------
 function err(msg: string): ParseResult {
   return { output: red(msg), effects: [] };
 }
@@ -486,9 +452,6 @@ function rmCmd(ctx: TerminalCtx, args: string[]): ParseResult {
 }
 
 function openCmd(ctx: TerminalCtx, args: string[]): ParseResult {
-  // `open --preview <url>` retargets the integrated browser tab (DOC/10 §4);
-  // a plain `open <path>` opens a file tab. The URL is normalized by the
-  // effect layer (the parser stays store-free).
   if (args[0] === "--preview" || args[0] === "-p") {
     const raw = args.slice(1).join(" ");
     if (!raw) return err("open: --preview requires a URL");
@@ -637,7 +600,6 @@ function curlCmd(args: string[]): ParseResult {
     }
     if (options && arg.startsWith("-") && arg !== "-") {
       if (CURL_NOOP_FLAGS.has(arg)) continue;
-      // Accept the common combined short flags we treat as no-ops (-sL).
       if (/^-[a-zA-Z]+$/.test(arg) && arg.length > 2) {
         const known = [...arg.slice(1)].every((ch) => "lsSL".includes(ch));
         if (known) continue;
@@ -652,7 +614,6 @@ function curlCmd(args: string[]): ParseResult {
 
   const raw = urls[0].replace(/^\/\//, "");
   const scheme = raw.match(/^([a-z][a-z0-9+.-]*):/i);
-  // `example.com:8080` is a host + port, not a scheme.
   const hostPort = scheme
     ? /^\d+(?:[/?#]|$)/.test(raw.slice(scheme[0].length))
     : false;
@@ -736,7 +697,6 @@ function neofetchCmd(ctx: TerminalCtx): ParseResult {
   );
 }
 
-// ---------------------------------------------------------------------------
 export function parse(input: string, ctx: TerminalCtx): ParseResult {
   const raw = input.trim();
   if (!raw) return ok("");
