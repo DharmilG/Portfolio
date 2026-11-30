@@ -1,15 +1,3 @@
-// Read-only text proxy for the browser terminal's `curl` command.
-//
-// The terminal is a browser-only demo, so it cannot open a socket itself.
-// This route fetches public http(s) URLs and returns a small text body.
-//
-// Safety model lives in lib/net.ts (shared with /api/embed-check and
-// /api/embed): public http(s) only, no credentials, DNS-checked hosts, and
-// manually followed redirects with every hop validated again. This route
-// adds the text-only rules and the 20 KB response cap.
-//
-// DNS is checked before `fetch`; a determined DNS-rebinding attack could
-// still race the resolver. This is a portfolio demo, not a general proxy.
 import {
   fetchValidated,
   NetError,
