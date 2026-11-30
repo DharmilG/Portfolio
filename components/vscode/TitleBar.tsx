@@ -1,10 +1,5 @@
 "use client";
 
-// TitleBar — menu row + command center + layout/window controls.
-// Menus are data (MENU_ITEMS); the component only emits action ids.
-// The globe is open-or-list: with no browser tabs it opens one, with tabs it
-// lists them + New Integrated Browser Tab (VS Code browser.openOrListAction).
-// See DOC/05 §3, skills vscode-tokens + dumb-depth.
 import { useEffect, useRef, useState } from "react";
 import { browserTabLabel, useStore } from "@/lib/store";
 import IconButton from "@/components/vscode/IconButton";
@@ -205,13 +200,13 @@ export default function TitleBar({
         <i className="codicon codicon-search" aria-hidden="true" />
         <span className="truncate">Portfolio</span>
       </button>
-      {/* Theme switcher: Sun and Moon debounced toggle with VS Code blue accent */}
+      {}
       <div className="flex items-center mr-1">
         <ThemeToggle />
       </div>
 
-      {/* Decorative layout actions drop below tablet; the sidebar and panel
-          toggles stay (they are the only layout controls that do anything). */}
+      {
+}
       <div className="hidden items-center md:flex">
         <IconButton
           icon="layout"
