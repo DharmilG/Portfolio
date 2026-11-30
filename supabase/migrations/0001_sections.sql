@@ -1,5 +1,3 @@
--- 0001_sections: Explorer folders (About, Experience, Projects, Skills, Contact, tmp)
--- Source: DOC/04-data-model.md §1
 
 create extension if not exists "pgcrypto";
 
