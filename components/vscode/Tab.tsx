@@ -1,20 +1,12 @@
 "use client";
 
-// Tab — one editor tab tile (editor chrome). Presentational: the parent owns
-// select/close behavior. File-type glyph + truncated name + trailing zone:
-// `dirty` swaps the close x for a status dot (hover swaps back to x for
-// closing); `status` colors the dot + name (--color-vscode-modified amber for
-// edited files, --color-vscode-added green for new tmp files) and shows the M
-// badge just left of the dot/close button. Corners use --radius-tab (top only
-// — the tile sits on the editor group header band). See DOC/05 §6.
 import { fileIcon } from "@/lib/fileIcons";
 import { getFileIconColor, getSectionIconColor } from "@/lib/iconThemes";
 import Codicon from "./Codicon";
 
 type TabProps = {
   name: string;
-  icon?: string; // explicit glyph — browser tabs pass the globe
-  active?: boolean;
+  icon?: string;  active?: boolean;
   dirty?: boolean;
   status?: "new" | "modified" | null;
   onSelect?: () => void;
