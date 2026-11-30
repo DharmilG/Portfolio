@@ -1,17 +1,3 @@
-// Shared network guards for server-side fetches.
-//
-// Used by the terminal's read-only text proxy (/api/proxy), the integrated
-// browser's pre-flight framing check (/api/embed-check) and its read-only
-// view (/api/embed). All three share one safety model:
-//
-// - GET only, http(s) only, no credentials in the URL.
-// - Loopback, private, link-local, CGNAT, multicast, documentation and
-//   metadata addresses are rejected, both as literals and after DNS lookup.
-// - Redirects are followed manually and every hop is validated again.
-// - Callers cap bodies; DNS and request deadlines live with the caller.
-//
-// DNS is checked before `fetch`; a determined DNS-rebinding attack could
-// still race the resolver. This is a portfolio demo, not a general proxy.
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
 
@@ -42,8 +28,6 @@ function ipv4ToInt(ip: string): number | null {
   if (parts.length !== 4) return null;
   let value = 0;
   for (const part of parts) {
-    // Reject leading zeros and shorthand forms; WHATWG URL normally
-    // normalizes them, but fail closed if an odd literal slips through.
     if (!/^(?:0|[1-9]\d{0,2})$/.test(part)) return null;
     const octet = Number(part);
     if (octet > 255) return null;
@@ -119,9 +103,6 @@ function isBlockedIpv6(raw: string): boolean {
   let ip = raw.toLowerCase().split("%")[0];
   if (ip === "::" || ip === "::1") return true;
 
-  // Catch dotted-quad embeddings such as ::ffff:127.0.0.1. Check the
-  // embedded IPv4 first, then keep the IPv6 prefix checks below intact:
-  // fe80::8.8.8.8 is still link-local even though 8.8.8.8 is public.
   const dotted = /(?:^|:)(\d{1,3}(?:\.\d{1,3}){3})$/.exec(ip);
   if (dotted) {
     if (isBlockedIpv4(dotted[1])) return true;
@@ -134,7 +115,6 @@ function isBlockedIpv6(raw: string): boolean {
   const groups = expandIpv6(ip);
   if (!groups) return true;
 
-  // IPv4-mapped addresses in hex form: ::ffff:7f00:1.
   if (
     groups.slice(0, 5).every((group) => group === 0) &&
     groups[5] === 0xffff
@@ -146,18 +126,8 @@ function isBlockedIpv6(raw: string): boolean {
   }
 
   const first = groups[0];
-  if ((first & 0xfe00) === 0xfc00) return true; // fc00::/7 unique local
-  if ((first & 0xffc0) === 0xfe80) return true; // fe80::/10 link local
-  if ((first & 0xffc0) === 0xfec0) return true; // fec0::/10 site local
-  if ((first & 0xff00) === 0xff00) return true; // ff00::/8 multicast
-  if (first === 0x2001 && groups[1] === 0x0db8) return true; // documentation
-  if (first === 0x2001 && groups[1] === 0x0000) return true; // Teredo
-  if (first === 0x2002) return true; // 6to4
-  if (first === 0x0100 && groups[1] === 0) return true; // discard-only
-
+  if ((first & 0xfe00) === 0xfc00) return true;  if ((first & 0xffc0) === 0xfe80) return true;  if ((first & 0xffc0) === 0xfec0) return true;  if ((first & 0xff00) === 0xff00) return true;  if (first === 0x2001 && groups[1] === 0x0db8) return true;  if (first === 0x2001 && groups[1] === 0x0000) return true;  if (first === 0x2002) return true;  if (first === 0x0100 && groups[1] === 0) return true;
   if (first === 0x0064 && groups[1] === 0xff9b) {
-    // 64:ff9b::/96 embeds a public IPv4 address in the last 32 bits.
-    // 64:ff9b:1::/48 is the local-use NAT64 prefix and is not routable.
     if (groups.slice(2, 6).some((group) => group !== 0)) return true;
     const embedded = `${groups[6] >>> 8}.${groups[6] & 0xff}.${
       groups[7] >>> 8
@@ -180,9 +150,6 @@ function isBlockedHostname(host: string): boolean {
   );
 }
 
-// Literal-only check (no DNS): is this hostname a private/local name or IP?
-// /api/embed-check uses it to return "unknown" without ever probing a local
-// service; validatePublicUrl does the full DNS-backed check for fetches.
 export function isPrivateHostname(host: string): boolean {
   const bare =
     host.startsWith("[") && host.endsWith("]") ? host.slice(1, -1) : host;
@@ -277,9 +244,6 @@ export async function validatePublicUrl(raw: string): Promise<URL> {
   return url;
 }
 
-// Follow redirects by hand so every hop is re-validated (fetch's own
-// `follow` would not be). Bodies of redirect hops are cancelled; the caller
-// owns the final response body.
 export async function fetchValidated(
   start: URL,
   init: RequestInit & { signal: AbortSignal },
@@ -320,8 +284,6 @@ export function charsetFrom(contentType: string): string {
   return /charset\s*=\s*"?([^";\s]+)/i.exec(contentType)?.[1] ?? "utf-8";
 }
 
-// Read at most `maxBytes` of a text response, decoded with the response
-// charset. Cancels the rest of the body.
 export async function readCapped(
   response: Response,
   maxBytes: number,
