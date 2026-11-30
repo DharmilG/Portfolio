@@ -1,8 +1,5 @@
 "use client";
 
-// RenameInput — shared inline-rename field (Explorer folder/project renames;
-// future tree renames). Fixed VS Code styling; Enter/blur commits
-// (empty clears to null), Escape cancels.
 type RenameInputProps = {
   defaultValue: string;
   label: string;
