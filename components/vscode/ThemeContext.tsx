@@ -1,8 +1,5 @@
 "use client";
 
-// ThemeContext.tsx — Global React Context managing VS Code Dark Modern & Light Modern themes.
-// Synchronizes with Zustand store (lib/store.ts mode slice, persisted in localStorage),
-// applies data-theme and class attributes to <html>, and updates the mobile theme-color meta tag.
 import {
   createContext,
   useCallback,
@@ -31,7 +28,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const setMode = useStore((s) => s.setMode);
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Synchronize DOM attributes whenever theme changes
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute("data-theme", mode);
@@ -43,14 +39,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       root.classList.remove("light");
     }
 
-    // Update browser theme-color meta tag (top bar on mobile & PWA)
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
       meta.setAttribute("content", mode === "light" ? "#f8f8f8" : "#191a1b");
     }
   }, [mode]);
 
-  // Debounced theme setter to protect against rapid double-clicks
   const setThemeDebounced = useCallback(
     (newMode: ThemeMode) => {
       if (debounceTimerRef.current) {
