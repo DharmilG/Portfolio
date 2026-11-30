@@ -1,13 +1,5 @@
 "use client";
 
-// TerminalPanel — bottom Panel card hosting xterm (DOC/10 §1-3).
-// Source-true chrome: 35px panel title (11px uppercase TERMINAL tab + 1px
-// accent underline), 22px terminal tab strip (1px accent left border on the
-// active tab), toolbar hover #5a5d5e50, #181818 surface. One xterm instance
-// per session keeps scrollback across tab switches and panel hides.
-// Input is a line editor on top of xterm (no pty): the pure parser returns
-// output + effects; this component applies them to the zustand store and
-// performs the single async effect (curl via /api/proxy).
 import "@xterm/xterm/css/xterm.css";
 import { useEffect, useRef, useState } from "react";
 import type { Terminal as XTerm } from "@xterm/xterm";
@@ -51,7 +43,6 @@ type LineState = {
   busy: boolean;
 };
 
-// Dark Modern terminal palette — terminalColorRegistry.ts (DOC/10 §1).
 const TERM_THEME = {
   background: "#181818",
   foreground: "#CCCCCC",
@@ -76,7 +67,6 @@ const TERM_THEME = {
   brightWhite: "#e5e5e5",
 } as const;
 
-// Light Modern terminal palette — official VS Code Light colors.
 const TERM_THEME_LIGHT = {
   background: "#f8f8f8",
   foreground: "#000000",
@@ -124,16 +114,10 @@ function capOutput(s: string): string {
   return `${s.slice(0, 20000)}\r\n\x1b[2m... output truncated at 20 KB\x1b[0m`;
 }
 
-// --- Virtual FS context -----------------------------------------------------
-// Sections map to folders (the `projects` slug is the capitalised Projects
-// namespace), project trees become Projects/<owner>/<repo>/..., and saved
-// edits + tmp scratch overlay on top (DOC/10 §3).
 function buildCtx(session: TerminalSession): TerminalCtx {
   const st = useStore.getState();
   const vfs = new Set<string>();
   const dirs = new Set<string>();
-  // Canonical namespaces exist even before data loads (the terminal's `ls`
-  // never looks broken on a fresh session).
   dirs.add("Projects");
   dirs.add("tmp");
 
@@ -171,7 +155,6 @@ function buildCtx(session: TerminalSession): TerminalCtx {
   };
 }
 
-// --- Prompt / line editor ---------------------------------------------------
 function drawPrompt(h: Handle, ed: LineState): void {
   const st = useStore.getState();
   const session = st.sessions.find((s) => s.id === h.sessionId);
@@ -248,7 +231,6 @@ function historyNext(h: Handle, ed: LineState): void {
   drawPrompt(h, ed);
 }
 
-// --- Effects ----------------------------------------------------------------
 async function runCurl(term: XTerm, url: string): Promise<void> {
   term.write(`\x1b[2mGET ${url}\x1b[0m\r\n`);
   const controller = new AbortController();
@@ -258,8 +240,6 @@ async function runCurl(term: XTerm, url: string): Promise<void> {
       signal: controller.signal,
     });
     if (!res.ok) {
-      // Only trust the body for errors this proxy generated; an upstream 404
-      // may be a whole HTML page, not a useful one-line message.
       const detail =
         res.headers.get("x-proxy-error") === "1"
           ? (await res.text()).replace(/\s+/g, " ").trim().slice(0, 200)
@@ -270,7 +250,6 @@ async function runCurl(term: XTerm, url: string): Promise<void> {
       return;
     }
     const raw = await res.text();
-    // Text only: drop ANSI/control sequences from the remote body.
     const text = raw
       .replace(/\x1b\[[0-9;?]*[A-Za-z]/g, "")
       .replace(/\x1b/g, "")
@@ -293,8 +272,6 @@ async function runCurl(term: XTerm, url: string): Promise<void> {
   }
 }
 
-// The browser instance a terminal effect should hit: the active browser tab,
-// else the first one (null = no browser tab open yet).
 function browserTargetId(): string | null {
   const st = useStore.getState();
   const active = st.tabs.find((t) => t.id === st.activeTabId);
@@ -307,8 +284,6 @@ async function applyEffects(effects: Effect[], term: XTerm): Promise<void> {
   for (const fx of effects) {
     switch (fx.kind) {
       case "OPEN_TAB": {
-        // Markdown opens as a normal source tab; the side preview is a bound
-        // split (DOC/10 §5), not a tab kind, so it never duplicates tabs.
         st.openTab({ kind: "code", path: fx.path, sha: null });
         break;
       }
@@ -339,8 +314,6 @@ async function applyEffects(effects: Effect[], term: XTerm): Promise<void> {
         term.clear();
         break;
       case "PREVIEW": {
-        // `open --preview <url>` (DOC/10 §4): retarget the browser tab when
-        // one is open (the dev-preview workflow), else open a new instance.
         const url = normalizeBrowserUrl(fx.url);
         if (!url) {
           term.write(
@@ -533,7 +506,6 @@ function handleData(h: Handle, ed: LineState, data: string): void {
       continue;
     }
 
-    // Printable run: insert once, then redraw (cleaner for paste + IME).
     let end = i;
     while (end < clean.length) {
       const code = clean.charCodeAt(end);
@@ -547,7 +519,6 @@ function handleData(h: Handle, ed: LineState, data: string): void {
   }
 }
 
-// --- Chrome helpers ---------------------------------------------------------
 function PanelAction({
   icon,
   label,
@@ -631,12 +602,10 @@ export default function TerminalPanel() {
   const [previewLeft, setPreviewLeft] = useState<number | null>(null);
   const [panesWidth, setPanesWidth] = useState(0);
 
-  // Seed pwsh + bash once (history replays from vscode-term-hist).
   useEffect(() => {
     initTerminal();
   }, [initTerminal]);
 
-  // Synchronize live xterm session themes with active light / dark theme
   useEffect(() => {
     const activeTheme = mode === "light" ? TERM_THEME_LIGHT : TERM_THEME;
     for (const [, h] of handles.current) {
@@ -644,7 +613,6 @@ export default function TerminalPanel() {
     }
   }, [mode]);
 
-  // xterm is client-only: dynamic import keeps SSR clean (Next 16 docs).
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -667,9 +635,6 @@ export default function TerminalPanel() {
 
   const sessionKey = sessions.map((s) => `${s.id}:${s.shell}`).join("|");
 
-  // Create/dispose one xterm per session; move its layer into the pane that
-  // currently shows it. Panes share the tab pool, so a session can move
-  // between left/right without losing scrollback.
   useEffect(() => {
     const libs = libsRef.current;
     const left = leftHostRef.current;
@@ -721,9 +686,6 @@ export default function TerminalPanel() {
 
       term.attachCustomKeyEventHandler((e) => {
         if (e.type !== "keydown") return true;
-        // Workbench chords stay with the window handler: xterm would otherwise
-        // consume Ctrl+J as LF / Ctrl+B as ^B and swallow the toggle. The
-        // split/new-terminal chords are panel commands, not shell input.
         if (e.ctrlKey && !e.altKey) {
           if (
             !e.shiftKey &&
@@ -742,8 +704,6 @@ export default function TerminalPanel() {
           }
           return true;
         }
-        // Ctrl+C copies a selection instead of cancelling the line (VS Code's
-        // terminal copySelection binding); without a selection xterm emits \x03.
         if (
           e.ctrlKey &&
           !e.shiftKey &&
@@ -763,8 +723,6 @@ export default function TerminalPanel() {
             .catch(() => {});
           return false;
         }
-        // Ctrl+Enter: submit explicitly (xterm otherwise flattens it to \r;
-        // same commit behavior, but this keeps the intent explicit).
         if (e.ctrlKey && !e.shiftKey && !e.altKey && e.key === "Enter") {
           void submit(h, ed);
           return false;
@@ -785,8 +743,6 @@ export default function TerminalPanel() {
       );
     }
 
-    // Attach each visible session to its pane; hide the rest (tabs keep the
-    // xterm buffer alive, exactly like switching tabs did before).
     for (const [id, h] of handles.current) {
       const pane =
         id === activeSessionId
@@ -821,7 +777,6 @@ export default function TerminalPanel() {
         try {
           h.fit.fit();
         } catch {
-          // zero-size while hidden — ResizeObserver refits on open
         }
       }
       if (panelOpen && focusId) handles.current.get(focusId)?.term.focus();
@@ -836,8 +791,6 @@ export default function TerminalPanel() {
     panelOpen,
   ]);
 
-  // Refit both panes on panel/split/sash/viewport resize. Observing the pane
-  // hosts (not just the panel) keeps the split live while the sash moves.
   useEffect(() => {
     if (!ready) return;
     let raf = 0;
@@ -857,7 +810,6 @@ export default function TerminalPanel() {
           try {
             h.fit.fit();
           } catch {
-            // ignore transient zero-size layouts
           }
         }
       });
@@ -866,7 +818,6 @@ export default function TerminalPanel() {
     if (leftHostRef.current) ro.observe(leftHostRef.current);
     if (rightHostRef.current) ro.observe(rightHostRef.current);
     window.addEventListener("resize", refit);
-    // Fira Code may settle after first paint; refit once fonts are ready.
     void document.fonts?.ready.then(refit);
     return () => {
       ro.disconnect();
@@ -875,8 +826,6 @@ export default function TerminalPanel() {
     };
   }, [ready, splitSessionId, panelOpen]);
 
-  // Split geometry (left fraction persisted for the session). The sash needs
-  // pixel widths; while unsplit there is no second pane to measure.
   useEffect(() => {
     if (!splitSessionId) {
       setPanesWidth(0);
@@ -892,7 +841,6 @@ export default function TerminalPanel() {
     return () => ro.disconnect();
   }, [splitSessionId, panelOpen]);
 
-  // Menus close on an outside press or Esc.
   useEffect(() => {
     if (!menu && !context) return;
     const dismiss = (e: MouseEvent) => {
@@ -914,7 +862,6 @@ export default function TerminalPanel() {
     };
   }, [menu, context]);
 
-  // Terminal: Clear (menu command) → clear the focused pane's session.
   useEffect(() => {
     if (clearNonce === lastClear.current) return;
     lastClear.current = clearNonce;
@@ -931,7 +878,6 @@ export default function TerminalPanel() {
     drawPrompt(h, ed);
   }, [clearNonce]);
 
-  // Dispose every xterm on unmount.
   useEffect(
     () => () => {
       for (const h of handles.current.values()) h.term.dispose();
@@ -1062,7 +1008,7 @@ export default function TerminalPanel() {
       aria-label="Terminal"
       className="flex h-full min-h-0 flex-col overflow-hidden rounded-section border border-vscode-border bg-vscode-panel-bg"
     >
-      {/* Panel title — 35px, composite tab + title actions */}
+      {}
       <div className="flex h-[35px] shrink-0 items-center justify-between border-b border-vscode-panel-tab-border pl-1 pr-1">
         <div
           role="tablist"
@@ -1096,7 +1042,7 @@ export default function TerminalPanel() {
         </div>
       </div>
 
-      {/* Terminal instance tabs — 22px; the same tab pool feeds both panes */}
+      {}
       <div
         role="tablist"
         aria-label="Terminal sessions"
@@ -1258,8 +1204,8 @@ export default function TerminalPanel() {
         </div>
       </div>
 
-      {/* xterm panes — one absolute session layer per shell; the sash is only
-          mounted while split so single-pane widths stay pixel-identical. */}
+      {
+}
       <div ref={panesRef} className="relative flex min-h-0 flex-1">
         <div
           ref={leftHostRef}
