@@ -1,16 +1,5 @@
 "use client";
 
-// Tabs — editor tab strip (editor chrome). Maps store tabs -> Tab tiles;
-// hidden when no tabs. Labels follow uiRenames (resolveName) — browser tabs
-// fall back to the host + globe glyph instead (DOC/10 §4); the status dot
-// follows unsaved buffers + local edits (hasChanges — green for new tmp files,
-// amber modified) with the M badge once edits are saved. Closing a tab with an
-// unsaved buffer asks first (Modal: Save / Don't Save / Cancel). Right: pinned
-// actions rail (stays put while the tab run scrolls) — `...` menu: Copy path /
-// Copy URL (browser) / Reveal in Explorer / Open raw (repo file ->
-// raw.githubusercontent.com/<owner>/<repo>/HEAD/<path>); Markdown sources add
-// an Open Preview / Open Source action that switches the same tab (DOC/10 §5).
-// See DOC/05 §6.
 import { useEffect, useRef, useState } from "react";
 import { isMarkdownPath } from "@/lib/langs";
 import {
@@ -25,7 +14,6 @@ import Modal from "./Modal";
 import Tab from "./Tab";
 import ViewActionButton from "./ViewActionButton";
 
-// Projects/<owner>/<repo>/<rest> -> GitHub raw URL (HEAD = default branch).
 function rawUrlFor(path: string): string | null {
   const parts = path.split("/");
   if (parts[0] !== "Projects" || parts.length < 4) return null;
@@ -34,7 +22,6 @@ function rawUrlFor(path: string): string | null {
 }
 
 type TabsProps = {
-  // Reveal in Explorer — the page owns sidebar visibility + active view.
   onReveal?: (path: string) => void;
   initialPage?: string;
 };
@@ -42,8 +29,6 @@ type TabsProps = {
 export default function Tabs({ onReveal, initialPage }: TabsProps) {
   const storeTabs = useStore((s) => s.tabs);
   const storeActiveTabId = useStore((s) => s.activeTabId);
-  // Before the mount effect opens the initial tab, render the same chrome so
-  // hydration does not shift the editor content down.
   const initialTabs: EditorTab[] = initialPage
     ? [{ id: `page:${initialPage}`, kind: "page", path: initialPage, sha: null }]
     : [];
@@ -82,7 +67,6 @@ export default function Tabs({ onReveal, initialPage }: TabsProps) {
 
   if (tabs.length === 0) return null;
 
-  // Per-tab decorations: new tmp files tint green, saved edits tint amber.
   const statusFor = (path: string): "new" | "modified" | null =>
     path.startsWith("tmp/")
       ? "new"
@@ -90,8 +74,6 @@ export default function Tabs({ onReveal, initialPage }: TabsProps) {
         ? "modified"
         : null;
 
-  // Closing a tab with an unsaved buffer asks first (Modal below); locally
-  // saved edits survive in the store, so they close silently.
   const requestClose = (id: string) => {
     const t = tabs.find((x) => x.id === id);
     if (t && drafts[t.path] !== undefined) setPendingClose(id);
@@ -153,7 +135,6 @@ export default function Tabs({ onReveal, initialPage }: TabsProps) {
       >
         {tabs.map((t) => {
           const browser = t.kind === "browser";
-          // Portfolio pages carry their section title + glyph.
           const section =
             t.kind === "page"
               ? sections.find((s) => s.slug === t.path)
