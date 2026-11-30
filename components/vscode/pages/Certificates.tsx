@@ -1,7 +1,5 @@
 "use client";
 
-// Certificates — the credentials table (DOC/04 §1). Each card carries the
-// issuer, the date, the credential id and a link to the issuer's page.
 import { useStore, type ProfileContent } from "@/lib/store";
 import Codicon from "../Codicon";
 import { PageCard, PageShell } from "./PageShell";
