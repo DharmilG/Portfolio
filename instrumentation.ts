@@ -1,5 +1,3 @@
-// instrumentation.ts — server-side observability. Registered once per server
-// instance; production-only so local development stays quiet.
 import { registerOTel } from "@vercel/otel";
 
 export function register() {
