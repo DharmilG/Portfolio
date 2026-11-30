@@ -1,10 +1,5 @@
 "use client";
 
-// IconButton — shared icon action for the workbench chrome.
-// Sizes: sm = title-bar control (p-1, 16px glyph, styled tooltip),
-// md = rail footer gear (32px box, 24px glyph), lg = activity item
-// (40px box, active pill bg, badge slot via children). "off" = native title.
-// The styled box comes from shared Tooltip (single definition chrome-wide).
 import type { ReactNode } from "react";
 import Codicon from "./Codicon";
 import Tooltip from "./Tooltip";
