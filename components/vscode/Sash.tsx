@@ -1,12 +1,5 @@
 "use client";
 
-// Sash — drag grip between workbench regions (DOC/05 §3/§5). The 5px gutter
-// between two floating cards carries an always-visible grip (three 3px dots,
-// new VS Code UI); drag to resize the neighbour region — the dots brighten on
-// hover and keep that emphasis through the drag (no accent state).
-// Vertical (default) resizes width left/right; horizontal resizes the bottom
-// panel's height up/down. Live size goes to onPreview (cheap re-render), the
-// released size to onCommit (caller persists).
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
 type SashProps = {
@@ -46,7 +39,6 @@ export default function Sash({
       size: value,
       cursor: document.body.style.cursor,
     };
-    // Cursor follows hit-testing, not pointer capture — pin it for the drag.
     document.body.style.cursor = horizontal ? "row-resize" : "col-resize";
     setDragging(true);
   };
