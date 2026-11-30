@@ -1,10 +1,5 @@
 "use client";
 
-// Modal — VS Code-style center dialog (widget surface, no backdrop dim,
-// Esc cancels, primary button focused). Buttons render left-to-right in the
-// caller's order; `primary` gets the accent fill. First user: the tab
-// close-confirmation (Tabs.tsx); later: discard-edit + commit confirmations.
-// See DOC/05 §6.
 import { useEffect } from "react";
 
 type ModalButton = {
