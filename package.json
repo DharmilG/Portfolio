@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "comments:audit": "node scripts/comment-audit.mjs",
+    "comments:baseline:init": "node scripts/comment-ratchet.mjs init",
+    "comments:baseline:update": "node scripts/comment-ratchet.mjs update",
+    "lint:comments": "node scripts/comment-ratchet.mjs check"
   },
   "dependencies": {
     "@fontsource/cascadia-code": "5.3.0",
