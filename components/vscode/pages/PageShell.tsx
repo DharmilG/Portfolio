@@ -1,9 +1,5 @@
 "use client";
 
-// PageShell — the shared chrome of the portfolio pages (About, Resume,
-// Certificates, Experience, Skills, Contact). Every page is a designed
-// surface in the editor: a header (glyph + title + subtitle), the body and
-// a quiet footer. All colors come from the theme tokens.
 import type { ReactNode } from "react";
 import Codicon from "../Codicon";
 
@@ -66,7 +62,6 @@ export function PageShell({
   );
 }
 
-// A titled block inside a page.
 export function PageSection({
   title,
   hint,
@@ -94,7 +89,6 @@ export function PageSection({
   );
 }
 
-// A small pill (skill, tag, status).
 export function PageChip({
   children,
   tone = "default",
@@ -117,7 +111,6 @@ export function PageChip({
   );
 }
 
-// A card surface (project, certificate, ...).
 export function PageCard({
   onClick,
   children,
