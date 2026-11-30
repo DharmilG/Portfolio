@@ -1,5 +1,3 @@
--- 0008_github_cache: persistent GitHub snapshot fallback (48h TTL, commits live in Redis only)
--- Source: DOC/04-data-model.md §1 + §6
 
 create table if not exists github_cache (
   repo_full_name text primary key,
