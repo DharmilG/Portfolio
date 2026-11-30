@@ -1,9 +1,5 @@
 "use client";
 
-// Hackathons — rapid builds, event achievements, and technology stack.
-// Matches reference layout: 2-column card grid, preview action button,
-// event and location details, blue bullet points, and branded skill badges.
-// Strictly uses global font tokens (--text-page-*).
 import { useStore } from "@/lib/store";
 import Codicon from "../Codicon";
 import SkillIcon from "../SkillIcon";
@@ -35,9 +31,9 @@ export default function HackathonsPage() {
                 key={event.id}
                 className="flex flex-col justify-between rounded-section border border-vscode-page-border bg-vscode-page-card p-6 transition-colors hover:border-vscode-accent/40"
               >
-                {/* Top content */}
+                {}
                 <div>
-                  {/* Title & Preview Button */}
+                  {}
                   <div className="flex items-start justify-between gap-3">
                     <h2 className="text-page-lead font-bold text-vscode-fg-active">
                       {event.role}
@@ -55,12 +51,12 @@ export default function HackathonsPage() {
                     ) : null}
                   </div>
 
-                  {/* Event Subtitle */}
+                  {}
                   <div className="mt-1 text-page-body font-medium text-vscode-muted">
                     {event.company}
                   </div>
 
-                  {/* Period & Location */}
+                  {}
                   <div className="mt-1.5 flex flex-wrap items-center gap-2 text-page-micro text-vscode-dim">
                     <span>{event.period}</span>
                     {event.location ? (
@@ -74,14 +70,14 @@ export default function HackathonsPage() {
                     ) : null}
                   </div>
 
-                  {/* Summary */}
+                  {}
                   {event.summary ? (
                     <p className="mt-4 text-page-meta font-medium text-vscode-fg">
                       {event.summary}
                     </p>
                   ) : null}
 
-                  {/* Highlight Bullets with Accent Dots */}
+                  {}
                   {event.highlights.length > 0 ? (
                     <ul className="mt-4 space-y-2.5">
                       {event.highlights.map((line) => (
@@ -97,7 +93,7 @@ export default function HackathonsPage() {
                   ) : null}
                 </div>
 
-                {/* Bottom Stack Chips with Authentic Branded Logos */}
+                {}
                 {event.tags.length > 0 ? (
                   <div className="mt-6 flex flex-wrap gap-2">
                     {event.tags.map((tag) => (
