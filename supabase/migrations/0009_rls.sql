@@ -1,5 +1,3 @@
--- 0009_rls: public portfolio reads, owner-only writes (dashboard / service-role)
--- Source: DOC/04-data-model.md §2
 
 alter table sections enable row level security;
 alter table projects enable row level security;
@@ -33,6 +31,3 @@ on site_settings for select to anon, authenticated using (true);
 
 create policy "public read cache"
 on github_cache for select to anon, authenticated using (true);
-
--- No public INSERT/UPDATE/DELETE policies: writes only via dashboard (owner)
--- or SUPABASE_SERVICE_ROLE_KEY in cron / Route Handlers.
