@@ -1,6 +1,3 @@
-// GET /api/repo/tree?owner=X&repo=Y&branch=main
-// Allowlist first, then the cached snapshot (github_cache, 48h) or one
-// recursive GitHub tree request (DOC/06 §3, DOC/09 §2).
 import { NextRequest, NextResponse } from "next/server";
 import { assertAllowlisted } from "@/lib/allowlist";
 import { supabase } from "@/lib/db";
@@ -35,8 +32,6 @@ export async function GET(request: NextRequest) {
     return error(status === 404 ? 404 : 503, status === 404 ? "repo not allowlisted" : "project lookup failed");
   }
 
-  // Cached snapshot first: the cron keeps one fresh tree per repository for
-  // 48h, so a visitor never spends a GitHub request on a known tree.
   const requested = parsed.data.branch;
   const full = `${project.repo_owner}/${project.repo_name}`;
   const { data: cached } = await supabase
@@ -105,11 +100,7 @@ export async function GET(request: NextRequest) {
     try {
       result = await readTree(branch);
     } catch (cause) {
-      // A requested branch should surface as 404; the default branch can fall
-      // back to master for older repositories.
       if (githubStatus(cause) === 404 && !parsed.data.branch) {
-        // GitHub answers 404 for a recursive tree without entries — the
-        // branch can exist and simply be empty. Confirm before giving up.
         try {
           await octokit.repos.getBranch({ owner, repo, branch });
           return emptyTree(branch);
@@ -150,7 +141,6 @@ export async function GET(request: NextRequest) {
   } catch (cause) {
     const status = githubStatus(cause);
     if (status === 409) {
-      // GitHub reports an empty repository as 409; the Explorer shows No files.
       return NextResponse.json(
         {
           full_name: `${project.repo_owner}/${project.repo_name}`,
