@@ -1,10 +1,5 @@
 "use client";
 
-// ProjectDetail — the documentation-first project surface. Projects.tsx opens
-// this dialog for "View More" (Overview) and "README.md" (Readme). The README
-// is fetched lazily through the existing repo tree/blob routes and rendered
-// read-only with the same Markdown surface as the editor preview. No file tree
-// or editable code surface is exposed to the public project flow.
 import dynamic from "next/dynamic";
 import GithubSlugger from "github-slugger";
 import {
@@ -120,8 +115,6 @@ async function fetchProjectReadme(
       ? { status: "empty", path }
       : { status: "ready", path, content };
 
-  // The sync job stores the canonical README path + SHA. Use it directly when
-  // available so opening a README costs one request instead of tree + blob.
   if (project.readme_path && project.readme_sha) {
     try {
       const content = await fetchBlob(project.readme_path, project.readme_sha);
@@ -129,8 +122,6 @@ async function fetchProjectReadme(
       readmeCache.set(key, result);
       return result;
     } catch (cause) {
-      // A stale cached SHA (e.g. a force push) falls back to a fresh tree
-      // lookup below. A large file or abort must surface immediately.
       if (signal.aborted) throw cause;
       if (cause instanceof Error && cause.message.includes("too large")) {
         throw cause;
@@ -189,8 +180,6 @@ function errorText(cause: unknown): string {
   return "Could not load README.md.";
 }
 
-// Build the same slugs rehype-slug generates so the TOC can jump directly to
-// headings rendered by MarkdownPreview. Fenced code blocks are skipped.
 function buildReadmeToc(markdown: string): ReadmeHeading[] {
   const slugger = new GithubSlugger();
   const headings: ReadmeHeading[] = [];
