@@ -1,8 +1,5 @@
 "use client";
 
-// Skills — grouped technical capabilities and tooling stack.
-// Styled to match the reference layout: category cards with item counters,
-// grid of individual skill chips featuring authentic brand logos and semantic colors.
 import { useStore } from "@/lib/store";
 import SkillIcon from "../SkillIcon";
 import Tooltip from "../Tooltip";
