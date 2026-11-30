@@ -1,8 +1,5 @@
 "use client";
 
-// ExtensionsView — the Extensions pane (DOC/05 §10). Static cards for the
-// two extensions the workbench pretends to have; "Install" is a dummy that
-// only raises a toast (PV-UI-TOAST).
 import { useState } from "react";
 import { useStore } from "@/lib/store";
 import Codicon from "./Codicon";
