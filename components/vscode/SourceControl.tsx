@@ -1,18 +1,5 @@
 "use client";
 
-// SourceControl — SCM view (DOC/05 §7). Source-true metrics from VS Code
-// 1.142: scm.css (input inset 11px, editor 1px #3C3C3C / #313131, radius 4,
-// focus outline #0078D4 offset -1, single-line commit input), button.css (26px,
-// 4px/8px padding, 12px/16px, radius 4, #0078D4 → #026EC1, disabled 0.4),
-// countBadge.css (18px, 3px/5px, radius 11, 11px), git-repository.ts
-// (placeholder `Message (Ctrl+Enter to commit on "main")`, discard prompt).
-// Input font is the UI font (scm.inputFontFamily default), not monospace.
-// Product layer (DOC/02 #10): LOCAL lane with accent line + dots (top dot
-// pulses).
-// Real history: the project + branch picked in the status bar, 16 commits per
-// page, read-only, with the inline graph rail (lib/commitGraph.ts).
-// Deferred: diff peek (no diff viewer), toast (PV-UI-TOAST), staging, split
-// button.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { buildCommitLanes, commitLaneCount } from "@/lib/commitGraph";
 import { fileIcon } from "@/lib/fileIcons";
@@ -32,7 +19,6 @@ type CommitPage = {
   hasMore: boolean;
 };
 
-// 16 commits per page (DOC/09 §4) — "View more" appends the next page.
 const PAGE_SIZE = 16;
 
 function timeAgo(iso: string): string {
@@ -51,7 +37,6 @@ function timeAgo(iso: string): string {
   return `${Math.floor(mo / 12)}y ago`;
 }
 
-// Edits are keyed by workspace path; SCM shows the repo-relative name + dir.
 function splitPath(path: string): { name: string; dir: string } {
   const parts = path.split("/");
   const name = parts[parts.length - 1] ?? path;
@@ -120,8 +105,6 @@ export default function SourceControl({ onOpenFile }: SourceControlProps) {
   const discardEdit = useStore((s) => s.discardEdit);
 
   const dirty = dirtyCount(edits);
-  // VS Code lists resources with compareFileNames (case-insensitive, name
-  // first) then by path — so app/globals.css precedes README.md.
   const files = Object.keys(edits).sort((a, b) => {
     const an = splitPath(a).name.toLowerCase();
     const bn = splitPath(b).name.toLowerCase();
@@ -146,7 +129,6 @@ export default function SourceControl({ onOpenFile }: SourceControlProps) {
 
   const msgRef = useRef<HTMLInputElement>(null);
 
-  // The project + branch the status bar points at drive the history.
   const repo =
     projects.find(
       (p) => `${p.repo_owner}/${p.repo_name}` === activeRepo,
@@ -159,8 +141,6 @@ export default function SourceControl({ onOpenFile }: SourceControlProps) {
   const toggle = (key: keyof typeof open) =>
     setOpen((o) => ({ ...o, [key]: !o[key] }));
 
-  // Real history: page 1 when a repo is linked; switching project or branch
-  // reloads it from scratch.
   useEffect(() => {
     setReal([]);
     setPage(1);
@@ -208,14 +188,12 @@ export default function SourceControl({ onOpenFile }: SourceControlProps) {
       .catch(() => setHistoryState("error"));
   };
 
-  // Graph rail lanes for the loaded history.
   const lanes = useMemo(() => buildCommitLanes(real), [real]);
   const laneCount = useMemo(() => commitLaneCount(lanes), [lanes]);
 
   const commit = () => {
     if (dirty === 0) return;
     if (commitMsg.trim() === "") {
-      // git-commands.ts `git.commit`: "Please provide a commit message".
       setShowError(true);
       msgRef.current?.focus();
       return;
@@ -238,7 +216,7 @@ export default function SourceControl({ onOpenFile }: SourceControlProps) {
 
   return (
     <div className="text-[13px]">
-      {/* Commit input: 5px vertical row padding, 11px left inset, 12px right. */}
+      {}
       <div className="pl-[11px] pr-3 pt-[5px]">
         <input
           ref={msgRef}
@@ -270,7 +248,7 @@ export default function SourceControl({ onOpenFile }: SourceControlProps) {
         ) : null}
       </div>
 
-      {/* Action button row: 36px tall (28 + 8), 26px button, 11px inset. */}
+      {}
       <div className="relative flex h-9 items-center pl-[11px] pr-3">
         <button
           type="button"
@@ -286,7 +264,7 @@ export default function SourceControl({ onOpenFile }: SourceControlProps) {
         {announce}
       </p>
 
-      {/* CHANGES */}
+      {}
       {dirty > 0 ? (
         <>
           <GroupRow
@@ -356,8 +334,8 @@ export default function SourceControl({ onOpenFile }: SourceControlProps) {
         </div>
       )}
 
-      {/* LOCAL (not pushed) — product lane; hidden while empty (VS Code hides
-          empty groups). Top dot pulses; reduced motion is handled in CSS. */}
+      {
+}
       {localCommits.length > 0 ? (
         <>
           <GroupRow
@@ -407,8 +385,8 @@ export default function SourceControl({ onOpenFile }: SourceControlProps) {
         </>
       ) : null}
 
-      {/* COMMITS — real history (read-only, opens on GitHub). The graph rail
-          sits inline with the rows, not in a separate section. */}
+      {
+}
       <GroupRow
         label="Commits"
         open={open.commits}
