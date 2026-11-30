@@ -1,7 +1,5 @@
 "use client";
 
-// ExperienceCard — the experience-specific content shown inside the reusable
-// ExpandableCard surface. Phase achievements render as reusable detail cards.
 import { useMemo } from "react";
 import type { Experience } from "@/lib/store";
 import Codicon from "../Codicon";
