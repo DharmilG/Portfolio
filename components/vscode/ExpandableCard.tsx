@@ -1,9 +1,5 @@
 "use client";
 
-// ExpandableCard — reusable VS Code-style disclosure surface. It is just the
-// chrome: a button header and an inline, scrollable panel. Content is supplied
-// by the caller, so the same surface can be used for experience, skills, docs,
-// or any other summary/detail pair.
 import {
   useCallback,
   useEffect,
