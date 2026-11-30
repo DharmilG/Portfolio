@@ -1,6 +1,3 @@
-// lib/localGit.ts — local-only edit/commit model (pure, zero deps).
-// Real GitHub history stays server-side; pseudo-commits live in the browser.
-// See DOC/09 §8, rule 03-local-only, skill local-git.
 
 export type LocalEdit = {
   path: string;
@@ -22,7 +19,6 @@ export type RealCommit = {
   author: string;
   date: string;
   url: string;
-  // Parent SHAs — the inline graph rail needs the DAG edges (DOC/09 §4).
   parents: string[];
   local?: false;
 };
