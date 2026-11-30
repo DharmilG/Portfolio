@@ -1,10 +1,5 @@
 "use client";
 
-// Projects — visual projects showcase grid for recruiters & hiring managers.
-// Each card is summary-first: title, repo, description, stack, and a single
-// action row with README.md + View More. The GitHub icon stays as a direct
-// repository link; the live-preview icon appears only when the DB has a URL.
-// Repository code and file-tree browsing stay out of the public project flow.
 import { useMemo, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { BrandIcon } from "@/lib/iconThemes";
@@ -231,7 +226,7 @@ export default function ProjectsPage({
             );
           })}
 
-          {/* Any ungrouped projects */}
+          {}
           {projects.filter((p) => !p.group_slug).length > 0 ? (
             <div className="grid gap-4 xl:grid-cols-2">
               {projects
