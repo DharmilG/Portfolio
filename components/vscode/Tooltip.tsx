@@ -1,6 +1,3 @@
-// Tooltip — shared VS Code hover tooltip. Wrap any trigger; the styled box
-// is defined once so every tooltip renders pixel-identical chrome-wide.
-// <Tooltip text="Views and More Actions..." position="bottom" align="end">
 import type { ReactNode } from "react";
 
 type TooltipProps = {
