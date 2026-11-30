@@ -1,9 +1,5 @@
 "use client";
 
-// ProjectHealth — reusable live status surface for any project. The link list
-// lives in site_settings.project_health, so a database entry is enough to
-// render the right card UI: one link shows status only, several links show
-// named clickable links with their own live status.
 import { useCallback, useEffect, useState } from "react";
 import type { LinkHealth } from "@/lib/project-health";
 import Codicon from "./Codicon";
