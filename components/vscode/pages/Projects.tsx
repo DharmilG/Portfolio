@@ -26,6 +26,13 @@ type DetailState = {
   view: ProjectDetailView;
 };
 
+const HEALTH_KEYS: Record<string, string> = {
+  "e-commerce-platform": "e-commerce-platform",
+  url_short: "url_short",
+  "Chat-app": "Chat-app",
+  querytohtml: "querytohtml",
+};
+
 function ProjectCard({
   project,
   onOpen,
@@ -106,11 +113,8 @@ function ProjectCard({
         </div>
       ) : null}
 
-      {project.repo_name === "e-commerce-platform" ? (
-        <ProjectHealth projectKey="e-commerce-platform" />
-      ) : null}
-      {project.repo_name === "url_short" ? (
-        <ProjectHealth projectKey="url_short" />
+      {HEALTH_KEYS[project.repo_name] ? (
+        <ProjectHealth projectKey={HEALTH_KEYS[project.repo_name]} />
       ) : null}
 
       <div className="mt-auto pt-4">

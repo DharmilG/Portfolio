@@ -488,7 +488,7 @@ values
     'Real-time web chat messaging application powered by WebSockets.',
     null,
     array[]::text[],
-    null,
+    'https://chat-app-3190.onrender.com/',
     true,
     'projects',
     60,
@@ -585,7 +585,7 @@ insert into site_settings (key, value)
 values
   ('books', '{"sections":[{"category":"Distributed Systems & Systems Craft","books":[{"title":"Designing Data-Intensive Applications","coverUrl":"https://covers.openlibrary.org/b/isbn/9781449373320-L.jpg"},{"title":"Concurrency in Go","coverUrl":"https://covers.openlibrary.org/b/isbn/9781491941195-L.jpg"},{"title":"The Pragmatic Programmer","coverUrl":"https://covers.openlibrary.org/b/isbn/9780135957059-L.jpg"}]},{"category":"Architecture & Engineering Habits","books":[{"title":"Clean Code","coverUrl":"https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg"},{"title":"System Design Interview","coverUrl":"https://covers.openlibrary.org/b/isbn/9798664653403-L.jpg"},{"title":"Atomic Habits","coverUrl":"https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg"}]}]}'::jsonb),
   ('resume', '{"path":"Dharmil_Gajjar_Resume.pdf","label":"Dharmil_Gajjar_Resume.pdf","updated_at":"2026-11-30"}'::jsonb),
-  ('project_health', '{"e-commerce-platform":{"label":"E-Commerce Platform","services":[{"name":"Storefront","url":"https://storefront-frontend-red.vercel.app/"},{"name":"Admin app","url":"https://admin-app-seven-teal.vercel.app/"},{"name":"Backend","url":null,"note":"Health endpoint not configured"}]},"url_short":{"label":"URL Shortener","services":[{"name":"URL Shortener","url":"https://url-shortner.dharmilgajjar0.workers.dev/"}]}}'::jsonb),
+  ('project_health', '{"e-commerce-platform":{"label":"E-Commerce Platform","mode":"services","services":[{"name":"Storefront","url":"https://storefront-frontend-red.vercel.app/"},{"name":"Admin app","url":"https://admin-app-seven-teal.vercel.app/"},{"name":"Backend","url":null,"note":"Health endpoint not configured"}]},"url_short":{"label":"URL Shortener","mode":"single","services":[{"name":"URL Shortener","url":"https://url-shortner.dharmilgajjar0.workers.dev/"}]},"Chat-app":{"label":"Chat App","mode":"single","services":[{"name":"Chat App","url":"https://chat-app-3190.onrender.com/"}]},"querytohtml":{"label":"Query to HTML","mode":"single","services":[{"name":"Query to HTML","url":"https://querytohtml.onrender.com/"}]}}'::jsonb),
   ('theme', '{"mode":"dark","accent":"#0078d4"}'::jsonb)
 on conflict (key) do update set value = excluded.value;
 

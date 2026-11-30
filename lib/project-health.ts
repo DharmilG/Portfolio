@@ -12,6 +12,7 @@ export type HealthService = {
 
 export type HealthConfig = {
   label?: string;
+  mode?: "single" | "services";
   services: HealthService[];
 };
 

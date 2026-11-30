@@ -23,10 +23,13 @@ export async function GET(
   }
 
   const services = await Promise.all(config.services.map(checkService));
+  const mode =
+    config.mode ?? (config.services.length > 1 ? "services" : "single");
   return NextResponse.json(
     {
       project,
       label: config.label ?? project,
+      mode,
       checkedAt: new Date().toISOString(),
       services,
     },
