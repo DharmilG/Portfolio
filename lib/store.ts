@@ -1,9 +1,3 @@
-// lib/store.ts — single zustand store for the workbench.
-// Orchestration lives here; computation delegates to lib/localGit.ts (dumb-depth).
-// Only edits/commits/renames/tmpFs/mode/sidebarWidth/browserHistory persist
-// (localStorage vscode-local-v1); drafts/expanded/selection/view/sidebar/
-// palette stay session-only (VS Code buffers).
-// See DOC/03 (state), rule 03-local-only, skill local-git.
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import {
@@ -18,9 +12,6 @@ import {
 import { isMarkdownPath } from "./langs";
 import type { TerminalShell } from "./terminal/parser";
 
-// Persist is a browser concern only. During SSR the store is seeded with
-// public content for the initial HTML; a no-op Storage keeps zustand from
-// trying to write to a non-existent localStorage in that environment.
 const noopStorage: Storage = {
   getItem: () => null,
   setItem: () => {},
@@ -36,8 +27,6 @@ export type TabKind = "code" | "markdown" | "browser" | "page";
 
 export type MarkdownViewMode = "preview" | "source";
 
-// Portfolio page content (GET /api/profile) — the About / Resume /
-// Certificates / Experience / Skills / Contact pages read from it.
 export type ExperienceAchievement = {
   lead: string;
   body: string;
@@ -106,7 +95,6 @@ export type ProfileContent = {
   settings: Record<string, unknown>;
 };
 
-// Toast kinds map to the codicons the toast host shows.
 export type ToastKind = "info" | "success" | "warning";
 
 export type Toast = {
@@ -115,11 +103,8 @@ export type Toast = {
   kind: ToastKind;
 };
 
-// Activity views (ActivityBar icons) — the page, palette and commands share
-// this union (ActivityBar re-exports it for its props).
 export type ActivityId = "explorer" | "search" | "scm" | "run" | "extensions";
 
-// Command palette mode; the palette's `>` prefix maps to "commands".
 export type PaletteMode = "files" | "commands";
 
 export type EditorTab = {
@@ -161,7 +146,6 @@ export type Project = {
   featured: boolean;
 };
 
-// A platform folder above several repositories (Projects > group > repos).
 export type ProjectGroup = {
   id: string;
   slug: string;
@@ -180,20 +164,16 @@ export type TreeEntry = {
   size?: number;
 };
 
-// Branch list for one repository (GET /api/repo/branches).
 export type BranchInfo = {
   default_branch: string;
   branches: { name: string; sha: string }[];
   fetched_at?: string;
 };
 
-// Trees are cached per branch: "owner/repo@branch".
 export function repoTreeKey(repo: string, branch?: string | null): string {
   return branch ? `${repo}@${branch}` : repo;
 }
 
-// The one-line project description: owner-written copy wins, then the README
-// excerpt, then the GitHub repository description.
 export function projectDescription(
   s: {
     readmes: Record<string, string>;
@@ -215,11 +195,8 @@ export type TerminalSession = {
   hist: string[];
   cwd: string;
   shell: TerminalShell;
-  name?: string; // user rename; the shell name is the fallback label
-};
+  name?: string;};
 
-// Terminal history survives reloads on its own key (DOC/10 §1); the panel and
-// sessions themselves are session-only, like VS Code buffers.
 const TERM_HIST_KEY = "vscode-term-hist";
 
 function readTermHistory(): string[] {
@@ -243,33 +220,17 @@ function writeTermHistory(hist: string[]): void {
       JSON.stringify(hist.slice(-100)),
     );
   } catch {
-    // Private mode / quota — history is a convenience, never fatal.
   }
 }
 
-// ---------------------------------------------------------------------------
-// Integrated browser (DOC/10 §4): one editor tab per browser instance. Each
-// instance keeps its own URL, address-bar back/forward stack, reload key and
-// manual suspend flag (session-only, like the tab strip); only the visited
-// history persists — VS Code keeps 200 entries (browser.maxHistoryEntries).
-// ---------------------------------------------------------------------------
 
 export type BrowserTabState = {
-  url: string; // last explicitly entered URL ("" = new tab)
-  hist: string[]; // address-bar navigation stack
-  idx: number; // cursor into hist (-1 = nothing yet)
-  reloadKey: number; // bump to remount the iframe (Reload)
-  suspended: boolean; // manual suspend — unmounts the iframe (frees RAM)
-};
+  url: string;  hist: string[];  idx: number;  reloadKey: number;  suspended: boolean;};
 
 const BROWSER_HISTORY_CAP = 200;
 
 let browserSeq = 0;
 
-// Tab title + picker row label. VS Code titles browser tabs and history rows
-// with the page title/favicon; a web clone cannot read those cross-origin, so
-// it falls back to the host (the same fallback the real Recents picker uses
-// for untitled pages).
 export function browserTabLabel(url: string): string {
   if (!url) return "Browser";
   try {
@@ -279,10 +240,6 @@ export function browserTabLabel(url: string): string {
   }
 }
 
-// Address-bar input → embeddable URL (http/https only), or null when it reads
-// as a search query instead. Bare hosts get https://, except localhost,
-// loopback and bare IPs which get http:// (dev servers). The scheme test
-// deliberately requires "://": "localhost:3000" is a host + port, not a scheme.
 export function normalizeBrowserUrl(raw: string): string | null {
   const t = raw.trim();
   if (!t || /\s/.test(t)) return null;
@@ -314,14 +271,10 @@ type State = {
   setTree: (repo: string, branch: string, tree: TreeEntry[]) => void;
   setExplorerLoading: (b: boolean) => void;
 
-  // Portfolio page content (About, Resume, ... — GET /api/profile).
   profile: ProfileContent | null;
   setProfile: (p: ProfileContent) => void;
 
 
-  // Repo selection (session-only): the project the workbench points at, the
-  // branch picked per project, the cached branch list, and the branch each
-  // loaded tree belongs to (DOC/05 §7 Source Control + §8 StatusBar).
   activeRepo: string | null;
   branchByRepo: Record<string, string>;
   branchInfo: Record<string, BranchInfo>;
@@ -331,21 +284,14 @@ type State = {
   setBranchInfo: (repo: string, info: BranchInfo) => void;
   setTreeBranch: (repo: string, branch: string) => void;
 
-  // Project descriptions (session-only): the README excerpt wins over the
-  // GitHub repository description.
   readmes: Record<string, string>;
   repoMeta: Record<string, { description: string | null }>;
   setReadme: (repo: string, text: string) => void;
   setRepoMeta: (repo: string, meta: { description: string | null }) => void;
 
-  sidebarWidth: number; // layout pref (sash, DOC/05 §3/§5) — persisted
-  sidebarPreview: number | null; // live sash drag width — session-only
-  setSidebarWidth: (w: number) => void;
+  sidebarWidth: number;  sidebarPreview: number | null;  setSidebarWidth: (w: number) => void;
   setSidebarPreview: (w: number | null) => void;
 
-  // UI shell (session-only): active activity view + primary-sidebar
-  // visibility (ActivityBar icon, Ctrl+B, View menu, palette commands) and
-  // the command palette (paletteMode doubles as the open flag; null = closed).
   view: ActivityId;
   showSidebar: boolean;
   paletteMode: PaletteMode | null;
@@ -362,21 +308,16 @@ type State = {
   setActiveSection: (section: string) => void;
   scrollTargetSection: string | null;
   setScrollTargetSection: (target: string | null) => void;
-  // `activate: false` opens a tab in the background (README auto-open).
   openTab: (t: Omit<EditorTab, "id">, activate?: boolean) => void;
   closeTab: (id: string) => void;
   setActiveTab: (id: string | null) => void;
 
-  caret: { line: number; col: number }; // editor Ln/Col, 0-based — session-only
-  setCaret: (line: number, col: number) => void;
+  caret: { line: number; col: number };  setCaret: (line: number, col: number) => void;
 
-  // Toast notifications (session-only): the "Saved locally" / "Committed
-  // locally" stack (PV-UI-TOAST).
   toasts: Toast[];
   pushToast: (message: string, kind?: ToastKind) => void;
   dismissToast: (id: string) => void;
 
-  // Search term of the Search view — the FileViewer marks its occurrences.
   searchQuery: string;
   setSearchQuery: (q: string) => void;
 
@@ -393,10 +334,8 @@ type State = {
   commits: LocalCommit[];
   renames: Record<string, string>;
   tmpFs: Record<string, string>;
-  commitMsg: string; // SCM message box — session-only, survives view switches
-  setCommitMsg: (msg: string) => void;
-  drafts: Record<string, string>; // unsaved editor buffers (session-only)
-  saveEdit: (path: string, content: string) => void;
+  commitMsg: string;  setCommitMsg: (msg: string) => void;
+  drafts: Record<string, string>;  saveEdit: (path: string, content: string) => void;
   setDraft: (path: string, content: string) => void;
   saveDraft: (path: string) => void;
   discardDraft: (path: string) => void;
@@ -408,13 +347,9 @@ type State = {
 
   sessions: TerminalSession[];
   activeSessionId: string | null;
-  // Terminal groups capped at two panes (VS Code split terminal, v1): the
-  // left pane always follows activeSessionId, the right pane follows
-  // splitSessionId. Tabs are the shared pool; the focused pane owns tab picks.
   splitSessionId: string | null;
   focusedPane: TerminalPane;
-  splitRatio: number; // left pane fraction while split (0.2–0.8)
-  initTerminal: () => void;
+  splitRatio: number;  initTerminal: () => void;
   setActiveSession: (id: string) => void;
   setFocusedPane: (pane: TerminalPane) => void;
   spawnSession: (shell?: TerminalShell) => void;
@@ -426,8 +361,6 @@ type State = {
   pushHist: (id: string, line: string) => void;
   setCwd: (id: string, cwd: string) => void;
 
-  // Bottom panel (terminal today, preview group later). Session-only: closed
-  // by default like VS Code; 280px tall, maximize toggles 60vh (DOC/10 §1).
   panelOpen: boolean;
   panelHeight: number;
   panelPreview: number | null;
@@ -440,11 +373,8 @@ type State = {
   termClearNonce: number;
   clearTerminal: () => void;
 
-  // Integrated browser instances, keyed by editor tab id (session-only).
   browser: Record<string, BrowserTabState>;
-  browserHistory: string[]; // newest first — persisted (Recents + History)
-  browserFocusNonce: number; // Ctrl+L / Focus URL Input request
-  openBrowser: (url?: string) => string;
+  browserHistory: string[];  browserFocusNonce: number;  openBrowser: (url?: string) => string;
   navigateBrowser: (id: string, url: string) => void;
   browserBack: (id: string) => void;
   browserForward: (id: string) => void;
@@ -453,9 +383,6 @@ type State = {
   focusBrowserUrl: () => void;
   clearBrowserHistory: () => void;
 
-  // Markdown view mode (session-only, keyed by tab path). Markdown opens in
-  // preview; Ctrl+Shift+V / the tab action toggles the same editor surface
-  // between preview and source.
   mdViewMode: Record<string, MarkdownViewMode>;
   setMdViewMode: (path: string, mode: MarkdownViewMode) => void;
   toggleMdView: (path: string) => void;
@@ -464,12 +391,8 @@ type State = {
   setMode: (m: "dark" | "light") => void;
 };
 
-// Static workspace root — always present, never renamed, never dirty.
 export const ROOT_NAME = "Dharmil Gajjar";
 
-// autoReveal (DOC/05 §5) — ancestor expansion keys for a file path:
-// root → section → repo/tmp dirs. Repo-dir keys are emitted ahead of nested
-// rows (PV-UI-REPOTREE) so reveal works unchanged when they land.
 function ancestorKeys(path: string): string[] {
   const parts = path.split("/");
   const keys = [ROOT_NAME];
@@ -489,7 +412,6 @@ function ancestorKeys(path: string): string[] {
   return keys;
 }
 
-// One set() per action: merge ancestor expansion + selection + scroll nonce.
 function revealed(
   s: {
     expanded: Record<string, boolean>;
@@ -504,7 +426,6 @@ function revealed(
 } {
   const expanded = { ...s.expanded };
   for (const k of ancestorKeys(path)) expanded[k] = true;
-  // Repositories inside a project group: open the group folder too.
   const parts = path.split("/");
   if (parts[0] === "Projects" && parts.length >= 3) {
     const repo = `${parts[1]}/${parts[2]}`;
@@ -525,8 +446,6 @@ export const useStore = create<State>()(
       trees: {},
       explorerLoading: false,
       setSections: (sections) => set({ sections }),
-      // The first visible project becomes the workbench's active repository
-      // (status-bar pickers + Source Control follow it).
       setProjects: (projects) =>
         set((s) => ({
           projects,
@@ -547,7 +466,6 @@ export const useStore = create<State>()(
       setProfile: (profile) => set({ profile }),
 
 
-      // Repo selection — session-only (never persisted).
       activeRepo: null,
       branchByRepo: {},
       branchInfo: {},
@@ -568,15 +486,12 @@ export const useStore = create<State>()(
         set((s) => ({ repoMeta: { ...s.repoMeta, [repo]: meta } })),
 
       sidebarWidth: 280,
-      sidebarPreview: null, // not in partialize: the drag preview never persists
-      setSidebarWidth: (sidebarWidth) => set({ sidebarWidth }),
+      sidebarPreview: null,      setSidebarWidth: (sidebarWidth) => set({ sidebarWidth }),
       setSidebarPreview: (sidebarPreview) => set({ sidebarPreview }),
 
-      // UI shell defaults; none of these persist (absent from partialize).
       view: "explorer",
       showSidebar: true,
       paletteMode: null,
-      // Icon semantics: the active icon toggles the sidebar, others switch + show.
       selectView: (id) =>
         set((s) =>
           id === s.view
@@ -595,23 +510,15 @@ export const useStore = create<State>()(
       setActiveSection: (activeSection) => set({ activeSection }),
       scrollTargetSection: null,
       setScrollTargetSection: (scrollTargetSection) => set({ scrollTargetSection }),
-      // Default-open roots (mirrors Explorer ROOT_NAME) + tmp scratch.
-      // Session-only: expanded is intentionally absent from persist
-      // partialize below.
       expanded: { [ROOT_NAME]: true },
       openTab: (t, activate = true) =>
         set((s) => {
           const id = `${t.kind}:${t.path}`;
           const tab = { ...t, id };
-          // autoReveal: opening a file reveals + selects it in the Explorer
-          // (browser previews hold URLs — nothing to reveal). A background
-          // open (README auto-open) leaves the current editor alone.
           const reveal =
             activate && t.kind === "code"
               ? revealed(s, t.path)
               : {};
-          // First open of a Markdown source starts in preview mode; a mode the
-          // visitor explicitly chose for an already-open tab is preserved.
           const mdViewMode =
             t.kind === "code" &&
             isMarkdownPath(t.path) &&
@@ -638,8 +545,6 @@ export const useStore = create<State>()(
             s.activeTabId === id
               ? (tabs[tabs.length - 1]?.id ?? null)
               : s.activeTabId;
-          // Drop the per-tab view mode once the last tab for that path is
-          // gone, so reopening a Markdown file starts from preview again.
           let mdViewMode = s.mdViewMode;
           if (
             closed?.kind === "code" &&
@@ -649,7 +554,6 @@ export const useStore = create<State>()(
             mdViewMode = { ...s.mdViewMode };
             delete mdViewMode[closed.path];
           }
-          // A browser instance dies with its tab (history stays persisted).
           const browser = { ...s.browser };
           delete browser[id];
           return { tabs, activeTabId, mdViewMode, browser };
@@ -659,14 +563,11 @@ export const useStore = create<State>()(
           const tab = s.tabs.find((x) => x.id === activeTabId);
           return {
             activeTabId,
-            // Tab clicks reveal too (VS Code autoReveal on active change).
             ...(tab && tab.kind !== "browser" ? revealed(s, tab.path) : {}),
           };
         }),
-      caret: { line: 0, col: 0 }, // absent from partialize: session-only
-      setCaret: (line, col) => set({ caret: { line, col } }),
+      caret: { line: 0, col: 0 },      setCaret: (line, col) => set({ caret: { line, col } }),
 
-      // Toasts + search term — session-only, never persisted.
       toasts: [],
       pushToast: (message, kind = "info") =>
         set((s) => ({
@@ -685,13 +586,9 @@ export const useStore = create<State>()(
         })),
       collapseAll: () => set({ expanded: {} }),
 
-      // Explorer selection + autoReveal scroll trigger (session-only, like
-      // expanded — intentionally absent from persist partialize).
       selectedPath: null,
       revealNonce: 0,
       selectPath: (selectedPath) => set({ selectedPath }),
-      // Full reveal (tab menu "Reveal in Explorer"): expand ancestors + select
-      // + scroll trigger, without touching tabs.
       revealPath: (path) => set((s) => revealed(s, path)),
 
       edits: {},
@@ -707,7 +604,6 @@ export const useStore = create<State>()(
       drafts: {},
       setDraft: (path, content) =>
         set((s) => ({ drafts: { ...s.drafts, [path]: content } })),
-      // Ctrl+S: promote the buffer into the saved-edits layer; buffer clears.
       saveDraft: (path) => {
         const content = useStore.getState().drafts[path];
         set((s) => {
@@ -766,8 +662,6 @@ export const useStore = create<State>()(
       splitSessionId: null,
       focusedPane: "left",
       splitRatio: 0.5,
-      // Mount seed: pwsh first, bash active (DOC/10 §1), history replayed from
-      // the flat vscode-term-hist array. StrictMode-safe: only seeds once.
       initTerminal: () =>
         set((s) => {
           if (s.sessions.length) return {};
@@ -791,9 +685,6 @@ export const useStore = create<State>()(
             focusedPane: "left",
           };
         }),
-      // Tabs are shared by both panes. Clicking a tab that is already shown
-      // focuses its pane; any other tab replaces the focused pane's session
-      // (the previous one stays alive in the tab strip).
       setActiveSession: (id) =>
         set((s) => {
           if (!s.sessions.some((x) => x.id === id)) return {};
@@ -847,7 +738,6 @@ export const useStore = create<State>()(
             cwd: "~",
             shell,
           };
-          // No sessions: seed one instead of opening an empty pair.
           if (!s.sessions.length) {
             return {
               sessions: [session],
@@ -857,8 +747,6 @@ export const useStore = create<State>()(
               panelOpen: true,
             };
           }
-          // Two panes max: a second split behaves like New Terminal in the
-          // focused pane (the split button disables in the panel chrome).
           if (s.splitSessionId) {
             const target: TerminalPane = s.focusedPane;
             return {
@@ -892,7 +780,6 @@ export const useStore = create<State>()(
         set((s) => {
           const sessions = s.sessions.filter((x) => x.id !== id);
           if (!sessions.length) {
-            // Killing the last shell closes the panel (DOC/10 §1).
             return {
               sessions,
               activeSessionId: null,
@@ -948,7 +835,6 @@ export const useStore = create<State>()(
       togglePanel: () =>
         set((s) => {
           if (s.panelOpen) return { panelOpen: false };
-          // Reopen after the last shell was trashed: bash comes back.
           if (s.sessions.length) return { panelOpen: true };
           const id = `term-${Date.now()}`;
           return {
@@ -976,8 +862,6 @@ export const useStore = create<State>()(
       browser: {},
       browserHistory: [],
       browserFocusNonce: 0,
-      // New instance = new editor tab (multiple browser tabs are supported);
-      // the globe uses open-or-list, the terminal retargets (DOC/10 §4).
       openBrowser: (url) => {
         const target = url ? normalizeBrowserUrl(url) : null;
         const id = `browser:${++browserSeq}`;
@@ -1009,7 +893,6 @@ export const useStore = create<State>()(
           if (!st) return {};
           const target = normalizeBrowserUrl(url);
           if (!target) return {};
-          // Vanilla stack semantics: a new navigation truncates forward entries.
           const hist = [...st.hist.slice(0, st.idx + 1), target];
           return {
             browser: {
@@ -1023,7 +906,6 @@ export const useStore = create<State>()(
               },
             },
             browserHistory: pushBrowserHistory(s.browserHistory, target),
-            // The tab label follows the URL (host fallback).
             tabs: s.tabs.map((t) => (t.id === id ? { ...t, path: target } : t)),
           };
         }),
@@ -1108,22 +990,15 @@ export const useStore = create<State>()(
   ),
 );
 
-// Hydrate at module scope on the client — before any component effect runs.
-// Children's effects fire before the page's (TerminalPanel calls initTerminal),
-// and a pre-hydration `set` would otherwise persist the default empty
-// edits/commits/renames/tmpFs over the saved snapshot (DOC/03).
 if (typeof window !== "undefined") {
   void useStore.persist.rehydrate();
 }
 
-// Pure selectors (delegate to localGit).
 export const isDirty = (
   edits: Record<string, string>,
   path: string,
 ): boolean => isEdited(path, edits);
 
-// Changes = unsaved buffer (drafts) or locally-saved edits — drives the tab
-// dot and the Explorer decorations (DOC/05 §5/§6).
 export const hasChanges = (
   path: string,
   edits: Record<string, string>,
