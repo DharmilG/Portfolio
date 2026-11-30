@@ -1,10 +1,5 @@
 "use client";
 
-// MarkdownPreview — the read-only Markdown view mode inside the editor tab
-// (DOC/10 §5). FileViewer passes the same content it shows in source (repo
-// blob / drafts / edits / tmp), so toggling modes never refetches or loses a
-// buffer. GFM + Mermaid fences render here; there is no split group or second
-// tab strip.
 import {
   Children,
   isValidElement,
@@ -43,8 +38,6 @@ function textOf(node: ReactNode): string {
   return "";
 }
 
-// react-markdown gives <pre> a <code> child. Mermaid is kept out of
-// rehype-highlight via plainText, so its text is still intact here.
 function mermaidCode(children: ReactNode): string | null {
   const child = Children.toArray(children).find(isValidElement);
   if (!child || child.type !== "code") return null;
@@ -54,8 +47,6 @@ function mermaidCode(children: ReactNode): string | null {
   return textOf(props.children);
 }
 
-// Resolve a README-relative URL against its repository location. Absolute
-// URLs, anchors, and protocol-relative URLs are already complete.
 function resolveUrl(
   base: string | undefined,
   value: string | undefined,
@@ -128,9 +119,7 @@ type MarkdownPreviewProps = {
   path: string;
   content: string | undefined;
   dirty: "unsaved" | "saved" | null;
-  /** Base for relative links (e.g. the repository blob directory). */
   linkBaseUrl?: string;
-  /** Base for relative images (e.g. the repository raw directory). */
   imageBaseUrl?: string;
 };
 
@@ -141,8 +130,6 @@ export default function MarkdownPreview({
   linkBaseUrl,
   imageBaseUrl,
 }: MarkdownPreviewProps) {
-  // 300ms debounce keeps typing responsive while diagrams are re-rendered.
-  // startTransition is not needed: source and preview are separate trees.
   const [display, setDisplay] = useState<string | undefined>(content);
   useEffect(() => {
     if (content === undefined) {
