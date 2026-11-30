@@ -1,10 +1,5 @@
 "use client";
 
-// Explorer — portfolio sections only. Repository files are intentionally not
-// listed here; project cards open the documentation-first Projects page.
-// The static workspace root stays on top and carries the view actions, hidden
-// at rest and revealed on pane hover (VS Code paneview.css convention).
-// See DOC/05 §5, skills vscode-tokens.
 import { useEffect, useRef, useState } from "react";
 import { getSectionIconColor } from "@/lib/iconThemes";
 import { ROOT_NAME, useStore } from "@/lib/store";
