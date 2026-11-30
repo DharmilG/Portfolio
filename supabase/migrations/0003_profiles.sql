@@ -1,5 +1,3 @@
--- 0003_profiles: single row rendered as profile.json (avatar = bottom-left logo)
--- Source: DOC/04-data-model.md §1
 
 create table if not exists profiles (
   id uuid primary key default gen_random_uuid(),
