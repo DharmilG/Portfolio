@@ -1,8 +1,5 @@
 "use client";
 
-// ActivityBar — 48px icon rail (store-connected for badge only; rest via props).
-// 2025-refresh look: active item = white icon + rounded pill bg (no left bar).
-// Shared primitives: IconButton + Badge + Codicon. See DOC/05 §4.
 import Image from "next/image";
 import { dirtyCount, useStore, type ActivityId } from "@/lib/store";
 import Badge from "./Badge";
@@ -10,7 +7,6 @@ import IconButton from "./IconButton";
 import Menu from "./Menu";
 import { useTheme } from "./ThemeContext";
 
-// ActivityId now lives in the store (shared with the page + palette).
 export type { ActivityId };
 
 type ActivityBarProps = {
