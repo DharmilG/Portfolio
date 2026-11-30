@@ -1,8 +1,5 @@
 "use client";
 
-// Books — personal bookshelf and reading recommendations. The sections live in
-// site_settings.books so the list can be edited in Supabase Studio without a
-// deploy; this page only renders whatever is stored there.
 import Image from "next/image";
 import { useStore, type ProfileContent } from "@/lib/store";
 import Codicon from "../Codicon";
