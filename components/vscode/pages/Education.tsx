@@ -1,8 +1,5 @@
 "use client";
 
-// Education — the institution timeline.
-// Matches the reference design: timeline track on the left with circular blue nodes,
-// cards containing degree, institution, period, field, location, score pill, and summary.
 import { useStore } from "@/lib/store";
 import Codicon from "../Codicon";
 import { PageShell } from "./PageShell";
@@ -23,7 +20,7 @@ export default function EducationPage() {
         </p>
       ) : (
         <div className="relative pl-8 sm:pl-10">
-          {/* Vertical timeline connector */}
+          {}
           <div
             aria-hidden
             className="absolute left-[5px] sm:left-[7px] top-6 bottom-6 w-[2px] bg-vscode-border"
@@ -31,13 +28,13 @@ export default function EducationPage() {
           <div className="space-y-6">
             {education.map((row) => (
               <div key={row.id} className="relative">
-                {/* Blue timeline node */}
+                {}
                 <span
                   aria-hidden
                   className="absolute -left-[33px] sm:-left-[39px] top-6 h-3 w-3 rounded-full border-2 border-vscode-accent bg-vscode-editor ring-4 ring-vscode-editor"
                 />
 
-                {/* Education Card */}
+                {}
                 <div className="rounded-section border border-vscode-page-border bg-vscode-page-card p-5 sm:p-6 transition-colors hover:border-vscode-accent/40">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div className="flex flex-wrap items-baseline gap-2">
