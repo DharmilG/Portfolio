@@ -10,7 +10,8 @@
     "comments:audit": "node scripts/comment-audit.mjs",
     "comments:baseline:init": "node scripts/comment-ratchet.mjs init",
     "comments:baseline:update": "node scripts/comment-ratchet.mjs update",
-    "lint:comments": "node scripts/comment-ratchet.mjs check"
+    "lint:comments": "node scripts/comment-ratchet.mjs check",
+    "resume:publish": "node private/publish-resume.mjs"
   },
   "dependencies": {
     "@fontsource/cascadia-code": "5.3.0",
