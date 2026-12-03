@@ -35,7 +35,7 @@ export default function EducationPage() {
                 />
 
                 {}
-                <div className="rounded-section border border-vscode-page-border bg-vscode-page-card p-5 sm:p-6 transition-colors hover:border-vscode-accent/40">
+                <div className="rounded-section border border-vscode-page-border bg-vscode-page-card p-5 sm:p-6 hover:border-vscode-accent/40">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div className="flex flex-wrap items-baseline gap-2">
                       <span className="text-page-body font-bold text-vscode-fg-active">
