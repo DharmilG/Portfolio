@@ -145,7 +145,7 @@ export default function WorkInProgressNotice() {
           <button
             type="button"
             onClick={handleCopyLink}
-            className="inline-flex h-8 items-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-3 text-page-micro font-medium text-vscode-muted transition-colors hover:border-vscode-accent/60 hover:text-vscode-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
+            className="inline-flex h-8 items-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-3 text-page-micro font-medium text-vscode-muted hover:border-vscode-accent/60 hover:text-vscode-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
           >
             <Codicon
               name={copied ? "check" : "copy"}
@@ -158,7 +158,7 @@ export default function WorkInProgressNotice() {
             ref={gotItRef}
             type="button"
             onClick={dismiss}
-            className="h-8 rounded-control bg-vscode-accent px-4 text-page-micro font-medium text-vscode-badge-fg transition-colors hover:bg-vscode-accent-hover focus-visible:outline focus-visible:outline-1 focus-visible:outline-white"
+            className="h-8 rounded-control bg-vscode-accent px-4 text-page-micro font-medium text-vscode-badge-fg hover:bg-vscode-accent-hover focus-visible:outline focus-visible:outline-1 focus-visible:outline-white"
           >
             Got it
           </button>
