@@ -83,7 +83,7 @@ export default function Sash({
         {[0, 1, 2].map((i) => (
           <span
             key={i}
-            className={`h-[3px] w-[3px] rounded-full transition-colors ${
+            className={`h-[3px] w-[3px] rounded-full  ${
               dragging
                 ? "bg-vscode-emphasis"
                 : "bg-vscode-dim group-hover:bg-vscode-emphasis"
