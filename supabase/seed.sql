@@ -240,9 +240,9 @@ update experiences
 set phases = $json$[
   {
     "label": "Project 01",
-    "title": "E-commerce backend",
-    "summary": "Schema, APIs, payments and order workflows for a production storefront.",
-    "tags": ["Next.js", "PostgreSQL", "REST APIs"],
+    "title": "E-commerce platform",
+    "summary": "Schema, APIs, payments, print-on-demand fulfillment and storefront UX for a production e-commerce brand.",
+    "tags": ["Next.js", "PostgreSQL", "Razorpay", "Qikink", "E-commerce", "REST APIs"],
     "achievements": [
       {
         "lead": "Production data model",
@@ -253,15 +253,7 @@ set phases = $json$[
         "lead": "Payments with idempotency",
         "body": "Integrated Razorpay payments and verified webhooks so duplicate charges and orders are prevented.",
         "tags": ["Next.js", "REST APIs"]
-      }
-    ]
-  },
-  {
-    "label": "Project 02",
-    "title": "Fulfillment & storefront UX",
-    "summary": "Print-on-demand automation and responsive checkout improvements.",
-    "tags": ["Qikink", "E-commerce"],
-    "achievements": [
+      },
       {
         "lead": "Print-on-demand automation",
         "body": "Connected the Qikink API for product sync, order forwarding, and fulfillment status updates.",
