@@ -77,13 +77,13 @@ export default function ExpandableCard({
   return (
     <div
       style={style}
-      className={`overflow-hidden rounded-control border bg-vscode-page-card transition-colors ${
+      className={`overflow-hidden rounded-control border bg-vscode-page-card  ${
         open
           ? "border-vscode-accent/60 shadow-[0_0_0_1px_rgba(0,120,212,0.18)]"
           : "border-vscode-page-border hover:border-vscode-accent/40"
       } ${className}`}
     >
-      <div className="flex items-start gap-3 p-5 transition-colors hover:bg-vscode-page-card-hover">
+      <div className="flex items-start gap-3 p-5 hover:bg-vscode-page-card-hover">
         <button
           ref={headerRef}
           type="button"
@@ -135,7 +135,7 @@ export default function ExpandableCard({
             aria-label={open ? "Collapse details" : "Expand details"}
             aria-controls={panelId}
             onClick={toggle}
-            className="flex h-6 w-6 items-center justify-center rounded-control text-vscode-dim transition-colors hover:bg-vscode-page-card-hover hover:text-vscode-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
+            className="flex h-6 w-6 items-center justify-center rounded-control text-vscode-dim hover:bg-vscode-page-card-hover hover:text-vscode-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
           >
             <Codicon
               name="chevron-down"
