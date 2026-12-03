@@ -123,7 +123,7 @@ export function PageCard({
   return (
     <div
       onClick={onClick}
-      className={`rounded-control border border-vscode-page-border bg-vscode-page-card p-4 transition-colors ${
+      className={`rounded-control border border-vscode-page-border bg-vscode-page-card p-4  ${
         onClick ? "cursor-pointer hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover" : ""
       } ${className}`}
     >
