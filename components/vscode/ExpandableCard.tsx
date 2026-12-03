@@ -1,14 +1,12 @@
 "use client";
 
 import {
-  useCallback,
   useEffect,
   useId,
   useRef,
   useState,
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
-  type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
 import Codicon from "./Codicon";
@@ -26,7 +24,6 @@ type ExpandableCardProps = {
   width?: string | number;
   maxHeight?: string | number;
   defaultOpen?: boolean;
-  openOnHover?: boolean;
   className?: string;
 };
 
@@ -47,68 +44,26 @@ export default function ExpandableCard({
   width,
   maxHeight,
   defaultOpen = false,
-  openOnHover = true,
   className = "",
 }: ExpandableCardProps) {
   const [open, setOpen] = useState(defaultOpen);
-  const [pinned, setPinned] = useState(defaultOpen);
   const headerRef = useRef<HTMLButtonElement>(null);
-  const enterTimer = useRef<number | null>(null);
-  const leaveTimer = useRef<number | null>(null);
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const panelId = `expandable-panel-${id}`;
   const headerId = `expandable-header-${id}`;
 
-  const clearTimers = useCallback(() => {
-    if (enterTimer.current !== null) window.clearTimeout(enterTimer.current);
-    if (leaveTimer.current !== null) window.clearTimeout(leaveTimer.current);
-    enterTimer.current = null;
-    leaveTimer.current = null;
-  }, []);
+  const toggle = () => setOpen((current) => !current);
 
-  useEffect(() => clearTimers, [clearTimers]);
-
-  const onPointerEnter = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!openOnHover || event.pointerType !== "mouse") return;
-    if (leaveTimer.current !== null) window.clearTimeout(leaveTimer.current);
-    leaveTimer.current = null;
-    if (pinned || enterTimer.current !== null) return;
-    enterTimer.current = window.setTimeout(() => {
-      setOpen(true);
-      enterTimer.current = null;
-    }, 160);
-  };
-
-  const onPointerLeave = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!openOnHover || event.pointerType !== "mouse") return;
-    if (enterTimer.current !== null) window.clearTimeout(enterTimer.current);
-    enterTimer.current = null;
-    if (pinned) return;
-    leaveTimer.current = window.setTimeout(() => {
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== "Escape") return;
       setOpen(false);
-      leaveTimer.current = null;
-    }, 220);
-  };
-
-  const toggle = () => {
-    clearTimers();
-    if (pinned) {
-      setPinned(false);
-      setOpen(false);
-      return;
-    }
-    setPinned(true);
-    setOpen(true);
-  };
-
-  const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "Escape" || !open) return;
-    event.preventDefault();
-    clearTimers();
-    setPinned(false);
-    setOpen(false);
-    headerRef.current?.focus();
-  };
+      headerRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   const style = {
     width: cssValue(width, "100%"),
@@ -121,9 +76,6 @@ export default function ExpandableCard({
 
   return (
     <div
-      onPointerEnter={onPointerEnter}
-      onPointerLeave={onPointerLeave}
-      onKeyDown={onKeyDown}
       style={style}
       className={`overflow-hidden rounded-control border bg-vscode-page-card transition-colors ${
         open
