@@ -41,7 +41,7 @@ export default function TreeRow({
       title={title}
       onClick={onClick}
       onDoubleClick={onDoubleClick}
-      className={`group relative flex h-[38px] cursor-pointer items-center gap-2 py-[5px] text-[14px] transition-all duration-150 ${indent} ${right} ${state} ${className}`}
+      className={`group relative flex h-[38px] cursor-pointer items-center gap-2 py-[5px] text-[14px]   ${indent} ${right} ${state} ${className}`}
     >
       {activeIndicator ? (
         <span
