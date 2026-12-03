@@ -25,12 +25,12 @@ export default function ThemeToggle() {
       role="radiogroup"
       aria-label="Color Theme Switcher"
       title={isLight ? "Active: Light Modern (Click Moon for Dark Modern)" : "Active: Dark Modern (Click Sun for Light Modern)"}
-      className="relative flex h-[24px] w-[50px] items-center rounded-control border border-vscode-border bg-vscode-input-bg/40 p-[2px] transition-colors"
+      className="relative flex h-[24px] w-[50px] items-center rounded-control border border-vscode-border bg-vscode-input-bg/40 p-[2px]"
     >
       {}
       <span
         aria-hidden="true"
-        className={`absolute top-[2px] bottom-[2px] w-[22px] rounded-control bg-vscode-accent shadow-sm transition-all duration-200 ease-out ${
+        className={`absolute top-[2px] bottom-[2px] w-[22px] rounded-control bg-vscode-accent shadow-sm transition-[left] duration-200 ease-out ${
           isLight ? "left-[2px]" : "left-[24px]"
         }`}
       />
@@ -42,7 +42,7 @@ export default function ThemeToggle() {
         aria-checked={isLight}
         aria-label="Switch to Light Theme"
         onClick={() => handleSelect("light")}
-        className={`relative z-10 flex h-[20px] w-[22px] items-center justify-center rounded-control transition-colors duration-150 focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent ${
+        className={`relative z-10 flex h-[20px] w-[22px] items-center justify-center rounded-control focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent ${
           isLight
             ? "text-white"
             : "text-vscode-dim hover:text-vscode-fg"
@@ -58,7 +58,7 @@ export default function ThemeToggle() {
         aria-checked={!isLight}
         aria-label="Switch to Dark Theme"
         onClick={() => handleSelect("dark")}
-        className={`relative z-10 flex h-[20px] w-[22px] items-center justify-center rounded-control transition-colors duration-150 focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent ${
+        className={`relative z-10 flex h-[20px] w-[22px] items-center justify-center rounded-control focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent ${
           !isLight
             ? "text-white"
             : "text-vscode-dim hover:text-vscode-fg"
