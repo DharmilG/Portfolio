@@ -70,7 +70,7 @@ export default function BooksPage({
                 {section.books.map((book, bookIndex) => (
                   <div
                     key={book.title}
-                    className="group flex flex-col overflow-hidden rounded-control border border-vscode-page-border bg-vscode-page-card transition-all duration-200 hover:border-vscode-accent/50 hover:bg-vscode-page-card-hover"
+                    className="group flex flex-col overflow-hidden rounded-control border border-vscode-page-border bg-vscode-page-card hover:border-vscode-accent/50 hover:bg-vscode-page-card-hover"
                   >
                     <div className="relative aspect-[3/4] w-full overflow-hidden bg-vscode-editor">
                       <Image
