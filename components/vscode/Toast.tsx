@@ -58,7 +58,7 @@ export default function Toast() {
             type="button"
             aria-label="Dismiss notification"
             onClick={() => dismissToast(t.id)}
-            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-control text-vscode-dim hover:bg-vscode-list-hover hover:text-vscode-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent transition-colors"
+            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-control text-vscode-dim hover:bg-vscode-list-hover hover:text-vscode-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
           >
             <Codicon name="close" size={14} />
           </button>
