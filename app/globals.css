@@ -440,7 +440,6 @@ body {
   border: 2px solid transparent;
   background-clip: padding-box;
   border-radius: var(--radius-scrollbar);
-  transition: background-color 120ms ease;
 }
 
 *::-webkit-scrollbar-thumb:hover {
