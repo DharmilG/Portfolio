@@ -84,7 +84,7 @@ export default function ProjectHealth({ projectKey }: { projectKey: string }) {
       onClick={() => void load()}
       aria-label="Refresh service status"
       title="Refresh service status"
-      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-control text-vscode-dim transition-colors hover:bg-vscode-page-card-hover hover:text-vscode-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
+      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-control text-vscode-dim hover:bg-vscode-page-card-hover hover:text-vscode-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
     >
       <Codicon name="sync" size={12} />
     </button>
@@ -149,7 +149,7 @@ export default function ProjectHealth({ projectKey }: { projectKey: string }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 title={`Open ${link.name}`}
-                className="inline-flex items-center gap-1 transition-colors hover:text-vscode-quick-match hover:underline"
+                className="inline-flex items-center gap-1 hover:text-vscode-quick-match hover:underline"
               >
                 <span>{link.name}</span>
                 <Codicon name="link-external" size={10} />
