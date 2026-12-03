@@ -124,7 +124,7 @@ export default function ExperienceCard({ experience }: { experience: Experience 
               {group.items.map((item) => (
                 <div
                   key={item.id}
-                  className="flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 transition-colors hover:border-vscode-accent/50 hover:bg-vscode-page-card-hover"
+                  className="flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 hover:border-vscode-accent/50 hover:bg-vscode-page-card-hover"
                 >
                   <div>
                     <h4 className="text-page-body font-bold text-vscode-fg-active">
