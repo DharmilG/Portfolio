@@ -41,7 +41,7 @@ function ProjectCard({
     : `https://github.com/${repo}`;
 
   return (
-    <article className="group flex h-full flex-col rounded-control border border-vscode-page-border bg-vscode-page-card p-5 transition-colors hover:border-vscode-accent/50">
+    <article className="group flex h-full flex-col rounded-control border border-vscode-page-border bg-vscode-page-card p-5 hover:border-vscode-accent/50">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="text-page-lead font-bold text-vscode-fg-active">
@@ -63,7 +63,7 @@ function ProjectCard({
                 ? "View E-Commerce-BDA organization repositories"
                 : `View ${title} on GitHub`
             }
-            className="flex h-7 w-7 items-center justify-center rounded-control border border-vscode-page-border bg-vscode-page-chip text-vscode-dim transition-colors hover:border-vscode-accent/60 hover:text-white"
+            className="flex h-7 w-7 items-center justify-center rounded-control border border-vscode-page-border bg-vscode-page-chip text-vscode-dim hover:border-vscode-accent/60 hover:text-white"
           >
             <BrandIcon name="github" size={14} />
           </a>
@@ -75,7 +75,7 @@ function ProjectCard({
               title="Open live preview"
               aria-label={`Open ${title} live preview`}
               onClick={() => trackEvent("project_preview_open", { repo })}
-              className="flex h-7 w-7 items-center justify-center rounded-control border border-vscode-page-border bg-vscode-page-chip text-vscode-dim transition-colors hover:border-vscode-accent/60 hover:text-vscode-quick-match"
+              className="flex h-7 w-7 items-center justify-center rounded-control border border-vscode-page-border bg-vscode-page-chip text-vscode-dim hover:border-vscode-accent/60 hover:text-vscode-quick-match"
             >
               <Codicon name="link-external" size={13} />
             </a>
@@ -113,7 +113,7 @@ function ProjectCard({
               trackEvent("project_readme_open", { repo });
               onOpen(project, "readme");
             }}
-            className="inline-flex h-7 flex-1 items-center justify-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-2.5 text-page-micro font-medium text-vscode-muted transition-colors hover:border-vscode-accent/60 hover:text-vscode-fg-active focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
+            className="inline-flex h-7 flex-1 items-center justify-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-2.5 text-page-micro font-medium text-vscode-muted hover:border-vscode-accent/60 hover:text-vscode-fg-active focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
           >
             <Codicon name="markdown" size={13} className="text-[#60a5fa]" />
             <span className="whitespace-nowrap">README.md</span>
@@ -124,7 +124,7 @@ function ProjectCard({
               trackEvent("project_overview_open", { repo });
               onOpen(project, "overview");
             }}
-            className="inline-flex h-7 flex-1 items-center justify-center gap-1.5 rounded-control bg-vscode-accent px-2.5 text-page-micro font-medium text-vscode-badge-fg transition-colors hover:bg-vscode-accent-hover focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
+            className="inline-flex h-7 flex-1 items-center justify-center gap-1.5 rounded-control bg-vscode-accent px-2.5 text-page-micro font-medium text-vscode-badge-fg hover:bg-vscode-accent-hover focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
           >
             <span className="whitespace-nowrap">View More</span>
             <Codicon name="arrow-right" size={13} />
