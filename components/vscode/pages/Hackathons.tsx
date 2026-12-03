@@ -29,7 +29,7 @@ export default function HackathonsPage() {
             return (
               <div
                 key={event.id}
-                className="flex flex-col justify-between rounded-section border border-vscode-page-border bg-vscode-page-card p-6 transition-colors hover:border-vscode-accent/40"
+                className="flex flex-col justify-between rounded-section border border-vscode-page-border bg-vscode-page-card p-6 hover:border-vscode-accent/40"
               >
                 {}
                 <div>
@@ -43,7 +43,7 @@ export default function HackathonsPage() {
                         href={previewHref}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className="inline-flex items-center gap-1.5 rounded-control border border-vscode-accent/40 bg-vscode-accent/15 px-2.5 py-1 text-page-micro font-medium text-vscode-quick-match transition-colors hover:bg-vscode-accent/25"
+                        className="inline-flex items-center gap-1.5 rounded-control border border-vscode-accent/40 bg-vscode-accent/15 px-2.5 py-1 text-page-micro font-medium text-vscode-quick-match hover:bg-vscode-accent/25"
                       >
                         <Codicon name="globe" size={13} />
                         <span>Preview</span>
