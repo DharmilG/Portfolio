@@ -543,7 +543,7 @@ function PanelAction({
         onClick={onClick}
         disabled={disabled}
         aria-label={label}
-        className={`flex items-center justify-center text-vscode-muted transition-colors hover:bg-vscode-toolbar-hover hover:text-vscode-fg disabled:pointer-events-none disabled:opacity-40 ${
+        className={`flex items-center justify-center text-vscode-muted  hover:bg-vscode-toolbar-hover hover:text-vscode-fg disabled:pointer-events-none disabled:opacity-40 ${
           compact
             ? "h-[22px] w-[22px] rounded-control"
             : "h-7 w-7 rounded-none"
@@ -1078,7 +1078,7 @@ export default function TerminalPanel() {
                   }
                 }}
                 title={`${label}${shownRight ? " — split pane" : ""}`}
-                className={`relative flex h-full max-w-[180px] min-w-[88px] cursor-default items-center gap-[6px] border-r border-vscode-panel-tab-border px-[10px] text-[12px] transition-colors hover:bg-vscode-toolbar-hover ${
+                className={`relative flex h-full max-w-[180px] min-w-[88px] cursor-default items-center gap-[6px] border-r border-vscode-panel-tab-border px-[10px] text-[12px]  hover:bg-vscode-toolbar-hover ${
                   isActive
                     ? "text-vscode-panel-tab-active"
                     : "text-vscode-panel-tab-inactive"
@@ -1157,7 +1157,7 @@ export default function TerminalPanel() {
                 const r = e.currentTarget.getBoundingClientRect();
                 setMenu({ kind: "profile", x: r.right, y: r.bottom });
               }}
-              className="-ml-[3px] flex h-[22px] w-[14px] items-center justify-center text-vscode-muted transition-colors hover:bg-vscode-toolbar-hover hover:text-vscode-fg"
+              className="-ml-[3px] flex h-[22px] w-[14px] items-center justify-center text-vscode-muted hover:bg-vscode-toolbar-hover hover:text-vscode-fg"
             >
               <Codicon name="chevron-down" size={12} />
             </button>
@@ -1196,7 +1196,7 @@ export default function TerminalPanel() {
                 const r = e.currentTarget.getBoundingClientRect();
                 setMenu({ kind: "overflow", x: r.right, y: r.bottom });
               }}
-              className="flex h-[22px] w-[22px] items-center justify-center rounded-control text-vscode-muted transition-colors hover:bg-vscode-toolbar-hover hover:text-vscode-fg"
+              className="flex h-[22px] w-[22px] items-center justify-center rounded-control text-vscode-muted hover:bg-vscode-toolbar-hover hover:text-vscode-fg"
             >
               <Codicon name="more" size={16} />
             </button>
