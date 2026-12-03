@@ -52,7 +52,7 @@ export default function ContactPage() {
               <button
                 type="button"
                 onClick={() => copy(email, "email")}
-                className="flex shrink-0 items-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-3 py-1 text-page-micro text-vscode-fg transition-colors hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+                className="flex shrink-0 items-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-3 py-1 text-page-micro text-vscode-fg hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
               >
                 <Codicon
                   name={copied === "email" ? "check" : "copy"}
@@ -82,7 +82,7 @@ export default function ContactPage() {
                 <button
                   type="button"
                   onClick={() => copy(phone, "phone")}
-                  className="flex shrink-0 items-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-3 py-1 text-page-micro text-vscode-fg transition-colors hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+                  className="flex shrink-0 items-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-3 py-1 text-page-micro text-vscode-fg hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
                 >
                   <Codicon
                     name={copied === "phone" ? "check" : "copy"}
@@ -127,7 +127,7 @@ export default function ContactPage() {
                     href={social.url}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="flex items-center gap-3 rounded-control border border-vscode-page-border bg-vscode-page-chip px-4 py-2.5 text-page-body text-vscode-fg transition-colors hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+                    className="flex items-center gap-3 rounded-control border border-vscode-page-border bg-vscode-page-chip px-4 py-2.5 text-page-body text-vscode-fg hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
                   >
                     {isGitHub ? (
                       <BrandIcon name="github" size={16} />
