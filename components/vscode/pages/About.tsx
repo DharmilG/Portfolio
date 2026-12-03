@@ -83,7 +83,7 @@ export default function AboutPage() {
                 href={resumeHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-control bg-vscode-accent px-4 py-1.5 text-page-meta font-medium text-white transition-colors hover:bg-vscode-accent-hover"
+                className="inline-flex items-center gap-2 rounded-control bg-vscode-accent px-4 py-1.5 text-page-meta font-medium text-white hover:bg-vscode-accent-hover"
               >
                 <Codicon name="file-pdf" size={15} />
                 <span>Resume</span>
@@ -92,7 +92,7 @@ export default function AboutPage() {
               <button
                 type="button"
                 onClick={() => openTab({ kind: "page", path: "contact", sha: null })}
-                className="inline-flex items-center gap-2 rounded-control border border-vscode-page-border bg-vscode-page-chip px-4 py-1.5 text-page-meta font-medium text-vscode-fg transition-colors hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+                className="inline-flex items-center gap-2 rounded-control border border-vscode-page-border bg-vscode-page-chip px-4 py-1.5 text-page-meta font-medium text-vscode-fg hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
               >
                 <Codicon name="mail" size={15} />
                 <span>Contact</span>
@@ -125,7 +125,7 @@ export default function AboutPage() {
           <button
             type="button"
             onClick={() => openTab({ kind: "page", path: "experience", sha: null })}
-            className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left transition-all hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+            className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
           >
             <div className="flex items-center justify-between">
               <Codicon
@@ -150,7 +150,7 @@ export default function AboutPage() {
           <button
             type="button"
             onClick={() => openTab({ kind: "page", path: "skills", sha: null })}
-            className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left transition-all hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+            className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
           >
             <div className="flex items-center justify-between">
               <Codicon name="code" size={18} className="text-[#4ade80]" />
@@ -171,7 +171,7 @@ export default function AboutPage() {
           <button
             type="button"
             onClick={() => openTab({ kind: "page", path: "hackathons", sha: null })}
-            className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left transition-all hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+            className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
           >
             <div className="flex items-center justify-between">
               <Codicon
@@ -196,7 +196,7 @@ export default function AboutPage() {
           <button
             type="button"
             onClick={() => openTab({ kind: "page", path: "projects", sha: null })}
-            className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left transition-all hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+            className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
           >
             <div className="flex items-center justify-between">
               <Codicon
