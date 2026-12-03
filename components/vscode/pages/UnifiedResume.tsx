@@ -221,7 +221,7 @@ export default function UnifiedResume({
                   onClick={() =>
                     trackEvent("resume_download", { source: "hero" })
                   }
-                  className="inline-flex items-center gap-2 rounded-control bg-vscode-accent px-4 py-1.5 text-page-meta font-medium text-white transition-colors hover:bg-vscode-accent-hover"
+                  className="inline-flex items-center gap-2 rounded-control bg-vscode-accent px-4 py-1.5 text-page-meta font-medium text-white hover:bg-vscode-accent-hover"
                 >
                   <Codicon name="file-pdf" size={15} />
                   <span>Resume</span>
@@ -230,7 +230,7 @@ export default function UnifiedResume({
                 <button
                   type="button"
                   onClick={() => scrollToAnchor("contact")}
-                  className="inline-flex items-center gap-2 rounded-control border border-vscode-page-border bg-vscode-page-chip px-4 py-1.5 text-page-meta font-medium text-vscode-fg transition-colors hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+                  className="inline-flex items-center gap-2 rounded-control border border-vscode-page-border bg-vscode-page-chip px-4 py-1.5 text-page-meta font-medium text-vscode-fg hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
                 >
                   <Codicon name="mail" size={15} />
                   <span>Contact</span>
@@ -263,7 +263,7 @@ export default function UnifiedResume({
             <button
               type="button"
               onClick={() => scrollToAnchor("experience")}
-              className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left transition-all hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+              className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
             >
               <div className="flex items-center justify-between">
                 <Codicon
@@ -288,7 +288,7 @@ export default function UnifiedResume({
             <button
               type="button"
               onClick={() => scrollToAnchor("skills")}
-              className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left transition-all hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+              className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
             >
               <div className="flex items-center justify-between">
                 <Codicon name="code" size={18} className="text-[#4ade80]" />
@@ -309,7 +309,7 @@ export default function UnifiedResume({
             <button
               type="button"
               onClick={() => scrollToAnchor("hackathons")}
-              className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left transition-all hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+              className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
             >
               <div className="flex items-center justify-between">
                 <Codicon
@@ -334,7 +334,7 @@ export default function UnifiedResume({
             <button
               type="button"
               onClick={() => openTab({ kind: "page", path: "projects", sha: null })}
-              className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left transition-all hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+              className="group flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-4 text-left hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
             >
               <div className="flex items-center justify-between">
                 <Codicon
@@ -413,7 +413,7 @@ export default function UnifiedResume({
                   />
 
                   {}
-                  <div className="rounded-control border border-vscode-page-border bg-vscode-page-card p-5 sm:p-6 transition-colors hover:border-vscode-accent/40">
+                  <div className="rounded-control border border-vscode-page-border bg-vscode-page-card p-5 sm:p-6 hover:border-vscode-accent/40">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <div className="flex flex-wrap items-baseline gap-2">
                         <span className="text-page-body font-bold text-vscode-fg-active">
@@ -493,7 +493,7 @@ export default function UnifiedResume({
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5">
                   {group.items.map((item) => (
                     <Tooltip key={item} text={item} position="top" delay={true} className="w-full">
-                      <div className="flex w-full items-center gap-2.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-3.5 py-2.5 transition-colors hover:border-vscode-accent/50 hover:bg-vscode-page-card-hover">
+                      <div className="flex w-full items-center gap-2.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-3.5 py-2.5 hover:border-vscode-accent/50 hover:bg-vscode-page-card-hover">
                         <SkillIcon name={item} size={16} />
                         <span className="truncate text-page-meta font-medium text-vscode-fg-active">
                           {item}
@@ -531,7 +531,7 @@ export default function UnifiedResume({
               return (
                 <div
                   key={event.id}
-                  className="flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-6 transition-colors hover:border-vscode-accent/40"
+                  className="flex flex-col justify-between rounded-control border border-vscode-page-border bg-vscode-page-card p-6 hover:border-vscode-accent/40"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
@@ -543,7 +543,7 @@ export default function UnifiedResume({
                           href={previewHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-control border border-vscode-accent/40 bg-vscode-accent/15 px-2.5 py-1 text-page-micro font-medium text-vscode-quick-match transition-colors hover:bg-vscode-accent/25"
+                          className="inline-flex items-center gap-1.5 rounded-control border border-vscode-accent/40 bg-vscode-accent/15 px-2.5 py-1 text-page-micro font-medium text-vscode-quick-match hover:bg-vscode-accent/25"
                         >
                           <Codicon name="globe" size={13} />
                           <span>Preview</span>
@@ -639,7 +639,7 @@ export default function UnifiedResume({
                   <button
                     type="button"
                     onClick={() => copyToClipboard(email, "email")}
-                    className="flex shrink-0 items-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-3 py-1 text-page-micro text-vscode-fg transition-colors hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+                    className="flex shrink-0 items-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-3 py-1 text-page-micro text-vscode-fg hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
                   >
                     <Codicon
                       name={copiedKind === "email" ? "check" : "copy"}
@@ -664,7 +664,7 @@ export default function UnifiedResume({
                     <button
                       type="button"
                       onClick={() => copyToClipboard(phone, "phone")}
-                      className="flex shrink-0 items-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-3 py-1 text-page-micro text-vscode-fg transition-colors hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+                      className="flex shrink-0 items-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-3 py-1 text-page-micro text-vscode-fg hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
                     >
                       <Codicon
                         name={copiedKind === "phone" ? "check" : "copy"}
@@ -705,7 +705,7 @@ export default function UnifiedResume({
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-control border border-vscode-page-border bg-vscode-page-chip px-4 py-2.5 text-page-body text-vscode-fg transition-colors hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
+                      className="flex items-center gap-3 rounded-control border border-vscode-page-border bg-vscode-page-chip px-4 py-2.5 text-page-body text-vscode-fg hover:border-vscode-accent/60 hover:bg-vscode-page-card-hover"
                     >
                       {isGitHub ? (
                         <BrandIcon name="github" size={16} />
