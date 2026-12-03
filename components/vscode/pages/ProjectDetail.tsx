@@ -306,7 +306,7 @@ function ReadmeFallback({
         href={githubRepoUrl(project)}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex h-7 items-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-2.5 text-page-micro font-medium text-vscode-muted transition-colors hover:border-vscode-accent/60 hover:text-vscode-fg-active"
+        className="inline-flex h-7 items-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-2.5 text-page-micro font-medium text-vscode-muted hover:border-vscode-accent/60 hover:text-vscode-fg-active"
       >
         <BrandIcon name="github" size={13} />
         <span>View repository on GitHub</span>
@@ -389,7 +389,7 @@ function ReadmePanel({ project }: { project: Project }) {
         <button
           type="button"
           onClick={() => setAttempt((value) => value + 1)}
-          className="inline-flex h-7 items-center gap-1.5 rounded-control bg-vscode-accent px-3 text-page-micro font-medium text-vscode-badge-fg transition-colors hover:bg-vscode-accent-hover focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
+          className="inline-flex h-7 items-center gap-1.5 rounded-control bg-vscode-accent px-3 text-page-micro font-medium text-vscode-badge-fg hover:bg-vscode-accent-hover focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
         >
           <Codicon name="refresh" size={12} />
           <span>Retry</span>
@@ -450,7 +450,7 @@ function ReadmePanel({ project }: { project: Project }) {
         <div className="ml-auto flex shrink-0 items-center gap-1">
           {headings.length > 0 ? (
             <details className="relative">
-              <summary className="flex h-6 cursor-pointer list-none items-center gap-1 rounded-control px-1.5 text-[11px] text-vscode-dim transition-colors hover:bg-vscode-list-hover hover:text-vscode-fg [&::-webkit-details-marker]:hidden">
+              <summary className="flex h-6 cursor-pointer list-none items-center gap-1 rounded-control px-1.5 text-[11px] text-vscode-dim hover:bg-vscode-list-hover hover:text-vscode-fg [&::-webkit-details-marker]:hidden">
                 <Codicon name="list-tree" size={12} />
                 <span className="hidden sm:inline">On this page</span>
                 <Codicon name="chevron-down" size={10} />
@@ -469,7 +469,7 @@ function ReadmePanel({ project }: { project: Project }) {
                         .getElementById(heading.id)
                         ?.scrollIntoView({ behavior: "smooth", block: "start" });
                     }}
-                    className="block w-full truncate py-1.5 pr-3 text-left text-vscode-muted transition-colors hover:bg-vscode-list-hover hover:text-vscode-fg"
+                    className="block w-full truncate py-1.5 pr-3 text-left text-vscode-muted hover:bg-vscode-list-hover hover:text-vscode-fg"
                     style={{ paddingLeft: `${12 + (heading.level - 1) * 10}px` }}
                     title={heading.text}
                   >
@@ -484,7 +484,7 @@ function ReadmePanel({ project }: { project: Project }) {
             type="button"
             onClick={copyMarkdown}
             aria-label="Copy README markdown"
-            className="inline-flex h-6 items-center gap-1 rounded-control px-1.5 text-[11px] text-vscode-dim transition-colors hover:bg-vscode-list-hover hover:text-vscode-fg"
+            className="inline-flex h-6 items-center gap-1 rounded-control px-1.5 text-[11px] text-vscode-dim hover:bg-vscode-list-hover hover:text-vscode-fg"
           >
             <Codicon
               name={copyState === "copied" ? "check" : "copy"}
@@ -511,7 +511,7 @@ function ReadmePanel({ project }: { project: Project }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View raw README on GitHub"
-            className="inline-flex h-6 items-center gap-1 rounded-control px-1.5 text-[11px] text-vscode-dim transition-colors hover:bg-vscode-list-hover hover:text-vscode-fg"
+            className="inline-flex h-6 items-center gap-1 rounded-control px-1.5 text-[11px] text-vscode-dim hover:bg-vscode-list-hover hover:text-vscode-fg"
           >
             <Codicon name="file-code" size={12} />
             <span className="hidden sm:inline">View Raw</span>
@@ -521,7 +521,7 @@ function ReadmePanel({ project }: { project: Project }) {
             href={githubBlobUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-6 items-center gap-1 rounded-control px-1.5 text-[11px] text-vscode-dim transition-colors hover:bg-vscode-list-hover hover:text-vscode-fg"
+            className="inline-flex h-6 items-center gap-1 rounded-control px-1.5 text-[11px] text-vscode-dim hover:bg-vscode-list-hover hover:text-vscode-fg"
           >
             <span className="hidden sm:inline">Open on GitHub</span>
             <Codicon name="link-external" size={11} />
@@ -577,7 +577,7 @@ function OverviewPanel({ project }: { project: Project }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open ${title} live demo`}
-                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-control text-vscode-dim transition-colors hover:bg-vscode-list-hover hover:text-vscode-fg"
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-control text-vscode-dim hover:bg-vscode-list-hover hover:text-vscode-fg"
                 >
                   <Codicon name="link-external" size={12} />
                 </a>
@@ -633,7 +633,7 @@ function OverviewPanel({ project }: { project: Project }) {
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-3 text-page-micro font-medium text-vscode-muted transition-colors hover:border-vscode-accent/60 hover:text-vscode-fg-active"
+              className="inline-flex h-8 items-center gap-1.5 rounded-control border border-vscode-page-border bg-vscode-page-chip px-3 text-page-micro font-medium text-vscode-muted hover:border-vscode-accent/60 hover:text-vscode-fg-active"
             >
               <BrandIcon name="github" size={14} />
               <span>View source on GitHub</span>
@@ -644,7 +644,7 @@ function OverviewPanel({ project }: { project: Project }) {
                 href={project.preview_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 rounded-control bg-vscode-accent px-3 text-page-micro font-medium text-vscode-badge-fg transition-colors hover:bg-vscode-accent-hover"
+                className="inline-flex h-8 items-center gap-1.5 rounded-control bg-vscode-accent px-3 text-page-micro font-medium text-vscode-badge-fg hover:bg-vscode-accent-hover"
               >
                 <Codicon name="link-external" size={12} />
                 <span>Open live demo</span>
@@ -758,7 +758,7 @@ export default function ProjectDetail({
               rel="noopener noreferrer"
               title="View on GitHub"
               aria-label={`View ${title} on GitHub`}
-              className="flex h-7 w-7 items-center justify-center rounded-control border border-vscode-page-border bg-vscode-page-chip text-vscode-dim transition-colors hover:border-vscode-accent/60 hover:text-white"
+              className="flex h-7 w-7 items-center justify-center rounded-control border border-vscode-page-border bg-vscode-page-chip text-vscode-dim hover:border-vscode-accent/60 hover:text-white"
             >
               <BrandIcon name="github" size={14} />
             </a>
@@ -769,7 +769,7 @@ export default function ProjectDetail({
                 rel="noopener noreferrer"
                 title="Open live preview"
                 aria-label={`Open ${title} live preview`}
-                className="flex h-7 w-7 items-center justify-center rounded-control border border-vscode-page-border bg-vscode-page-chip text-vscode-dim transition-colors hover:border-vscode-accent/60 hover:text-vscode-quick-match"
+                className="flex h-7 w-7 items-center justify-center rounded-control border border-vscode-page-border bg-vscode-page-chip text-vscode-dim hover:border-vscode-accent/60 hover:text-vscode-quick-match"
               >
                 <Codicon name="link-external" size={13} />
               </a>
@@ -779,7 +779,7 @@ export default function ProjectDetail({
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="ml-1 flex h-7 w-7 items-center justify-center rounded-control text-vscode-dim transition-colors hover:bg-vscode-list-hover hover:text-vscode-fg-active focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
+              className="ml-1 flex h-7 w-7 items-center justify-center rounded-control text-vscode-dim hover:bg-vscode-list-hover hover:text-vscode-fg-active focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent"
             >
               <Codicon name="close" size={14} />
             </button>
@@ -804,7 +804,7 @@ export default function ProjectDetail({
               });
               setView("overview");
             }}
-            className={`-mb-px inline-flex h-9 items-center gap-1.5 border-b-2 px-3 text-page-micro font-medium transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent ${
+            className={`-mb-px inline-flex h-9 items-center gap-1.5 border-b-2 px-3 text-page-micro font-medium  focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent ${
               view === "overview"
                 ? "border-vscode-accent text-vscode-fg-active"
                 : "border-transparent text-vscode-muted hover:text-vscode-fg"
@@ -826,7 +826,7 @@ export default function ProjectDetail({
               });
               setView("readme");
             }}
-            className={`-mb-px inline-flex h-9 items-center gap-1.5 border-b-2 px-3 text-page-micro font-medium transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent ${
+            className={`-mb-px inline-flex h-9 items-center gap-1.5 border-b-2 px-3 text-page-micro font-medium  focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-accent ${
               view === "readme"
                 ? "border-vscode-accent text-vscode-fg-active"
                 : "border-transparent text-vscode-muted hover:text-vscode-fg"
