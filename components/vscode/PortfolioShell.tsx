@@ -35,13 +35,12 @@ function PaneLoading({ label }: { label: string }) {
   );
 }
 
-const EditorLoading = () => <PaneLoading label="Loading editor…" />;
 const TerminalLoading = () => <PaneLoading label="Loading terminal…" />;
 const SideViewLoading = () => <PaneLoading label="Loading view…" />;
 
 const FileViewer = dynamic(() => import("@/components/vscode/FileViewer"), {
   ssr: false,
-  loading: EditorLoading,
+  loading: () => null,
 });
 const TerminalPanel = dynamic(
   () => import("@/components/vscode/TerminalPanel"),
